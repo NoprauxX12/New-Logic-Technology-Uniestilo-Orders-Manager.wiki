@@ -1,5 +1,3 @@
-# Wiki del proyecto
-
 ## Contexto
 
 Uniestilo es una empresa de confección que opera con un taller propio y una red de talleres satélite (madres cabeza de hogar) que confeccionan desde sus casas. El seguimiento de cada pedido depende de que un documento físico pase por 7 a 8 personas, sin registro digital de quién hizo qué ni cuándo.
