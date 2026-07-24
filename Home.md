@@ -12,7 +12,7 @@ El único que conoce el estado real de cada pedido es Néstor, el dueño. Esto g
 - **Información dispersa**: fichas técnicas en Excel, diseños en Illustrator, listados en papel, seguimiento de satélites por WhatsApp — nada vinculado a la orden.
 
 
-## Flujo actual del pedido
+- Flujo actual del pedido
 
 | # | Etapa | Responsable | Herramienta actual |
 |---|---|---|---|
