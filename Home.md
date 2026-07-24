@@ -55,3 +55,5 @@ Aplicativo donde cada orden se registra una sola vez y avanza por etapas, con ca
 - **Juan José Escobar**
 - **Juan Sebastián Lizcano**
 
+## [Weekly](https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Weekly)
+
