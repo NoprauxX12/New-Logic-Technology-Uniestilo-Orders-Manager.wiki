@@ -46,3 +46,12 @@ Aplicativo donde cada orden se registra una sola vez y avanza por etapas, con ca
 - Registro fotográfico del avance de cada prenda.
 **Componente de IA**: asistente conversacional de solo lectura para Néstor, sobre los datos del tablero (ej. "¿cómo van los pedidos de esta semana?", informes semanales). No ejecuta acciones, solo informa.
 
+---
+
+#Integrantes del proyecto
+- **Juan José Diaz
+- **Jerónimo Campuzano
+- **Leidy D. Roldán
+- **Juan José Escobar
+- **Juan Sebastián Lizcano
+
