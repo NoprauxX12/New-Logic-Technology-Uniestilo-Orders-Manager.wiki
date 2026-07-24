@@ -48,7 +48,7 @@ Aplicativo donde cada orden se registra una sola vez y avanza por etapas, con ca
 
 ---
 
-# Integrantes del proyecto
+## Integrantes del proyecto
 - **Juan José Diaz**
 - **Jerónimo Campuzano**
 - **Leidy D. Roldán**
