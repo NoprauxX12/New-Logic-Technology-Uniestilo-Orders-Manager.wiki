@@ -1,0 +1,3 @@
+Las siguientes reglas de programación definen las prácticas de desarrollo que deben seguirse durante la implementación del proyecto. Estas reglas se basan en los principios de código limpio y las mejores prácticas de Laravel para mantener un sistema bien estructurado, mantenible y escalable.
+
+Si un miembro del equipo envía código que no cumple con estas reglas, deberá corregirlo según las directrices definidas en esta documentación.
