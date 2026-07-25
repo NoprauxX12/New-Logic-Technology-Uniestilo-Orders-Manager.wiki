@@ -18,3 +18,32 @@ npx prettier --write .
 
 ### Recomendación
 Antes de subir cualquier commit a una rama debes hacer uso de prittier para poder dejar organizado el código limpio.
+
+
+# Conversiones de nombramiento 
+## Componentes de react
+Se usará PascalCase
+```bash
+UserCard.tsx
+NavBar.tsx
+```
+
+## Solicitudes de API's, funciones y variables normales
+En este caso se usará camelCase
+```bash
+useAuth.ts
+formatData.ts
+getUserData()
+getOrdersData()
+```
+
+## Variables de entorno
+Para las variables de entorno se usará UPPER_SNAKE_CASE
+```bash
+NEXT_PUBLIC_API_URL
+SUPABASE_SECRET_KEY
+```
+
+
+
+
