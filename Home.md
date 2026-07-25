@@ -57,5 +57,5 @@ Aplicativo donde cada orden se registra una sola vez y avanza por etapas, con ca
 
 ---
 
-- [Weekly](https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Weekly): Aquí se podrá el progreso semanal del proyecto
+- [Weekly](https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Weekly): Aquí se pondrá el progreso semanal del proyecto
 
