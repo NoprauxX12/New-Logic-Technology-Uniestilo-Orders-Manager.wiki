@@ -12,7 +12,7 @@ UniEstilo es una empresa dedicada a la confección de prendas textiles que actua
 
 La información relacionada con cada pedido se encuentra distribuida entre diferentes personas, archivos y medios de comunicación, lo que incrementa la dependencia del administrador de la empresa, quien concentra gran parte del conocimiento sobre el estado de las órdenes. Como consecuencia, la empresa presenta dificultades para identificar retrasos, priorizar pedidos, detectar inconsistencias y acceder rápidamente a información confiable para la toma de decisiones.
 
-Como solución se propone desarrollar una plataforma web para la gestión y seguimiento de órdenes de producción, basada en las capacidades de un sistema ERP y adaptada al flujo de trabajo de UniEstilos. La plataforma permitirá centralizar toda la información de cada orden en un único sistema, controlar el avance de las diferentes etapas del proceso, gestionar usuarios según sus responsabilidades, almacenar documentos y evidencias, generar notificaciones y facilitar la consulta del estado de la producción mediante un tablero general.
+Como solución se propone desarrollar una plataforma web para la gestión y seguimiento de órdenes de producción, basada en las capacidades de un sistema ERP y adaptada al flujo de trabajo de UniEstilo. La plataforma permitirá centralizar toda la información de cada orden en un único sistema, controlar el avance de las diferentes etapas del proceso, gestionar usuarios según sus responsabilidades, almacenar documentos y evidencias, generar notificaciones y facilitar la consulta del estado de la producción mediante un tablero general.
 
 Adicionalmente, se integrará un asistente basado en inteligencia artificial que permitirá al administrador realizar consultas sobre el estado de la producción y generar reportes de manera rápida utilizando la información almacenada en el sistema.
 
@@ -30,7 +30,7 @@ Adicionalmente, se integrará un asistente basado en inteligencia artificial que
 
 La solución está dirigida principalmente a pequeñas y medianas empresas del sector textil y de confección que requieren mejorar el seguimiento y la gestión de sus órdenes de producción mediante herramientas digitales.
 
-En su primera versión, el sistema será desarrollado específicamente para UniEstilos, cuyos principales usuarios serán:
+En su primera versión, el sistema será desarrollado específicamente para UniEstilo, cuyos principales usuarios serán:
 
 - **Administrador de la empresa:** responsable de registrar las órdenes, supervisar el estado general de la producción, consultar reportes y realizar seguimiento a los pedidos.
 - **Secretaria:** encargada de registrar información administrativa relacionada con las órdenes y apoyar la gestión documental.
@@ -43,7 +43,7 @@ El sistema también interactuará con una base de datos central para almacenar t
 
 - ### Descripción del proceso de interacción:
 
-El sistema propuesto digitaliza el flujo de producción de UniEstilos permitiendo que cada orden avance de forma controlada entre las diferentes áreas de la empresa. Cada usuario interactúa únicamente con las actividades correspondientes a su rol, mientras que toda la información permanece centralizada y disponible para consulta según los permisos asignados.
+El sistema propuesto digitaliza el flujo de producción de UniEstilo permitiendo que cada orden avance de forma controlada entre las diferentes áreas de la empresa. Cada usuario interactúa únicamente con las actividades correspondientes a su rol, mientras que toda la información permanece centralizada y disponible para consulta según los permisos asignados.
 
 El proceso inicia cuando el administrador registra una nueva orden de producción, ingresando la información general del pedido, como cliente, productos solicitados, precios y fecha de entrega. Posteriormente, la orden es asignada para su programación y continúa hacia el área de diseño, donde se adjuntan la ficha técnica y las especificaciones necesarias para la fabricación.
 
@@ -61,15 +61,15 @@ Durante todo el ciclo de vida de la orden, el administrador puede consultar un t
 
 - ### Acuerdo con el Cliente:
 
-El desarrollo del sistema para UniEstilos se realiza en el marco de la asignatura Proyecto de Ingeniería de Software, con fines académicos y sin costo durante el semestre. El alcance corresponde a lo definido en el levantamiento de requisitos: gestión centralizada de órdenes, trazabilidad por etapas, roles y permisos, documentación y evidencias por pedido, notificaciones, tablero de seguimiento y el asistente de IA para consultas y reportes.
+El desarrollo del sistema para UniEstilo se realiza en el marco de la asignatura Proyecto de Ingeniería de Software, con fines académicos y sin costo durante el semestre. El alcance corresponde a lo definido en el levantamiento de requisitos: gestión centralizada de órdenes, trazabilidad por etapas, roles y permisos, documentación y evidencias por pedido, notificaciones, tablero de seguimiento y el asistente de IA para consultas y reportes.
 
-Por su parte, UniEstilos se compromete a facilitar la información necesaria durante el levantamiento de requisitos, designar un representante que atienda las consultas del equipo a lo largo del proyecto, y brindar retroalimentación oportuna sobre el funcionamiento del software a medida que avanza el desarrollo.
+Por su parte, UniEstilo se compromete a facilitar la información necesaria durante el levantamiento de requisitos, designar un representante que atienda las consultas del equipo a lo largo del proyecto, y brindar retroalimentación oportuna sobre el funcionamiento del software a medida que avanza el desarrollo.
 
-Al finalizar el desarrollo, UniEstilos tendrá un período de prueba de algunas semanas para usar el sistema en su operación real e integrarlo a su flujo de trabajo. Durante ese tiempo se compromete a probar el sistema activamente y reportar oportunamente los errores o inconvenientes que encuentre, mientras el equipo estará disponible para corregirlos y resolver dudas sobre lo entregado dentro del alcance acordado; solicitudes de funcionalidades nuevas se evaluarán aparte y no hacen parte de esta corrección.
+Al finalizar el desarrollo, UniEstilo tendrá un período de prueba de algunas semanas para usar el sistema en su operación real e integrarlo a su flujo de trabajo. Durante ese tiempo se compromete a probar el sistema activamente y reportar oportunamente los errores o inconvenientes que encuentre, mientras el equipo estará disponible para corregirlos y resolver dudas sobre lo entregado dentro del alcance acordado; solicitudes de funcionalidades nuevas se evaluarán aparte y no hacen parte de esta corrección.
 
 Terminado el período de prueba, cualquier soporte adicional, mantenimiento o nuevas funcionalidades pasan a ser un servicio pagado, acordado por separado — este es el punto donde el proyecto podría recibir financiación. Hasta ahí, todo el desarrollo es gratuito por ser parte del curso.
 
-Dos aclaraciones importantes: si el sistema se despliega en un servidor o servicio contratado por UniEstilos (por ejemplo un VPS con Odoo), el equipo no responde por fallas del proveedor de hosting, cortes de energía o de Internet, ni por daños físicos del servidor; y una vez cerrado el proyecto, UniEstilos es responsable de mantener sus propias copias de seguridad, salvo que contrate un servicio de mantenimiento posterior. El software y la documentación quedan para uso de UniEstilos, y el equipo conserva el derecho de usar el código fuente como evidencia académica sin divulgar información confidencial de la empresa.
+Dos aclaraciones importantes: si el sistema se despliega en un servidor o servicio contratado por UniEstilo (por ejemplo un VPS con Odoo), el equipo no responde por fallas del proveedor de hosting, cortes de energía o de Internet, ni por daños físicos del servidor; y una vez cerrado el proyecto, UniEstilo es responsable de mantener sus propias copias de seguridad, salvo que contrate un servicio de mantenimiento posterior. El software y la documentación quedan para uso de UniEstilo, y el equipo conserva el derecho de usar el código fuente como evidencia académica sin divulgar información confidencial de la empresa.
 
 [ACUERDO DE COLABORACIÓN PARA EL DESARROLLO DEL PROYECTO INTEGRADOR 2.pdf](https://github.com/user-attachments/files/30754543/ACUERDO.DE.COLABORACION.PARA.EL.DESARROLLO.DEL.PROYECTO.INTEGRADOR.2.pdf)
 
@@ -131,7 +131,7 @@ Como resultado de esta reunión, se consolidó el alcance funcional inicial del 
 |----------|------------|
 | **ERP (Enterprise Resource Planning)** | Sistema de planificación de recursos empresariales que integra y centraliza diferentes procesos de una organización en una única plataforma. |
 | **Trazabilidad** | Capacidad de conocer el recorrido, estado, responsables y cambios realizados sobre una orden durante todo su ciclo de vida. |
-| **Taller satélite** | Taller externo encargado de confeccionar las prendas asignadas por UniEstilos. |
+| **Taller satélite** | Taller externo encargado de confeccionar las prendas asignadas por UniEstilo. |
 | **Ficha técnica** | Documento que contiene las especificaciones necesarias para fabricar una prenda, incluyendo materiales, medidas y características de diseño. |
 | **Tablero de seguimiento** | Vista general que permite consultar el estado y avance de todas las órdenes registradas en el sistema. |
 | **Asistente de inteligencia artificial** | Componente del sistema que permite realizar consultas y generar reportes utilizando la información almacenada en la plataforma mediante lenguaje natural. |
