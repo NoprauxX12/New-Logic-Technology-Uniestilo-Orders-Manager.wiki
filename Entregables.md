@@ -429,6 +429,9 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
 **Enlace:** https://guitar-insert-95761565.figma.site/
 
 - ### Prueba de prototipo:
+<img width="1512" height="860" alt="Screenshot 2026-08-05 at 15 48 10" src="https://github.com/user-attachments/assets/aabb146b-3e42-4c33-bd80-197f9aa49032" />
+<img width="1512" height="861" alt="Screenshot 2026-08-05 at 15 49 14" src="https://github.com/user-attachments/assets/d9f7c807-0760-43db-9a42-8757cab2d01f" />
+
 
 </details>
 
