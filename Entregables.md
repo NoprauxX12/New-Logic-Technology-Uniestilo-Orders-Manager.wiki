@@ -1,8 +1,8 @@
 <details>
 
-<summary>Entregable - Sprint 0</summary>
+<summary>Entregable - Sprint #0</summary>
 
-# Sprint 0
+# Sprint #0
 
 ## 1. Generalidades del Proyecto
 
