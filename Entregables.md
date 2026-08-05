@@ -92,7 +92,9 @@ Durante todo el ciclo de vida de la orden, el administrador puede consultar un t
 
 <img width="1018" height="1080" alt="Story Mapping Uniestilo - tablero v1" src="https://github.com/user-attachments/assets/85595350-b649-4e7c-b972-d1eed83ddbda" />
 
-- ### Backlog: https://github.com/users/NoprauxX12/projects/7/views/3
+- ### Backlog: 
+
+**Enlace:** https://github.com/users/NoprauxX12/projects/7/views/3
 
 **Reparto:** 8 / 8 / 7 · Must 11 (48%), Should 6, Could 6.
 
@@ -154,7 +156,9 @@ Durante todo el ciclo de vida de la orden, el administrador puede consultar un t
 
 ## 5. Diseño de Interfaces
 
-- ### Prototipo: https://guitar-insert-95761565.figma.site/
+- ### Prototipo: 
+
+**Enlace:** https://guitar-insert-95761565.figma.site/
 
 - ### Prueba de prototipo:
 
