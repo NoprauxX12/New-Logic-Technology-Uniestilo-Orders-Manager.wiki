@@ -1,3 +1,7 @@
+<details>
+
+<summary>Entregable - Sprint 0</summary>
+
 # Sprint 0
 
 ## 1. Generalidades del Proyecto
@@ -45,6 +49,8 @@
 - Prototipo:
 
 - Prueba de prototipo:
+
+</details>
 
 ---
 
