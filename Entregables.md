@@ -142,6 +142,32 @@ Como resultado de esta reunión, se consolidó el alcance funcional inicial del 
 
 ## 2. Determinación de Necesidades
 
+La información fue recopilada mediante reuniones con el cliente, análisis del proceso actual, elaboración de diagramas de flujo y validación conjunta de la información obtenida. A partir de estas actividades se identificaron las necesidades del negocio y los requisitos funcionales iniciales que deberá cubrir la solución propuesta.
+
+## Técnicas de elicitación utilizadas
+
+Para recopilar, analizar y validar la información proporcionada por la empresa se utilizaron diferentes técnicas de elicitación de requerimientos.
+
+| Técnica | Descripción | Objetivo | Resultado obtenido |
+|---|---|---|---|
+| Entrevista semiestructurada | Se realizaron reuniones con preguntas previamente definidas y preguntas adicionales que surgieron durante la conversación con los representantes de la empresa. | Conocer el funcionamiento general de Uniestilo, comprender sus procesos e identificar las principales dificultades del negocio. | Se obtuvo información sobre la gestión actual de los pedidos, las áreas involucradas, el trabajo realizado por los talleres satélite y las necesidades iniciales de la empresa. |
+| Análisis del proceso actual | El equipo analizó la información suministrada por el cliente para comprender el recorrido de un pedido a través de las diferentes etapas del proceso de confección. | Identificar el orden de las actividades, los responsables, las validaciones y los puntos críticos del proceso. | Se identificó que gran parte de la información se gestiona manualmente y que el propietario concentra el conocimiento sobre el estado de los pedidos. |
+| Modelado de procesos | A partir de la información recopilada se elaboró un diagrama de flujo para representar gráficamente el proceso actual de la empresa. | Facilitar la comprensión del flujo de trabajo y comprobar que el equipo hubiera interpretado correctamente la información proporcionada. | Se obtuvo una representación inicial del proceso de confección, la cual posteriormente fue revisada por el cliente. |
+| Validación con el cliente | El diagrama de flujo y la información recopilada fueron presentados a los representantes de la empresa para recibir observaciones y correcciones. | Confirmar que la documentación representara correctamente el funcionamiento real de la empresa. | Se corrigieron y complementaron algunas etapas del proceso y se aclararon las necesidades específicas de cada área. |
+| Análisis de necesidades | Después de validar el proceso, el equipo examinó las dificultades mencionadas por el cliente y las relacionó con posibles funcionalidades del sistema. | Transformar las necesidades del negocio en requisitos funcionales iniciales. | Se identificaron funcionalidades relacionadas con la gestión de pedidos, seguimiento de etapas, control de talleres satélite, usuarios, permisos, alertas y consulta del estado de la producción. |
+
+Las técnicas utilizadas permitieron obtener la información de manera progresiva. Inicialmente se conoció el contexto general de la empresa; posteriormente se profundizó en cada una de las etapas del proceso y, finalmente, se validó la información con el cliente para identificar los requisitos de la solución.
+
+## Participantes en el proceso de elicitación
+
+En las actividades de elicitación participaron representantes de la empresa Uniestilo y los integrantes del equipo encargado del desarrollo del proyecto.
+
+| Participante | Rol dentro del proceso | Responsabilidad |
+|---|---|---|
+| Néstor | Propietario de Uniestilo y principal interesado del proyecto | Explicar el funcionamiento general de la empresa, detallar el proceso de producción, comunicar las principales dificultades y validar las necesidades que deberá atender el sistema. |
+| Laura | Representante de Uniestilo e hija del propietario | Presentar el contexto general de la empresa, apoyar la explicación de los procesos y participar en la validación de la información recopilada. |
+| Equipo del proyecto | Equipo de análisis y desarrollo | Preparar y realizar las entrevistas, recopilar la información, analizar los procesos, elaborar el diagrama de flujo, identificar las necesidades y documentar los requisitos funcionales iniciales. |
+
 - ### Requisitos Funcionales:
 
 - ### Análisis de la competencia:
