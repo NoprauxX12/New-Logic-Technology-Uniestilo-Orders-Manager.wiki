@@ -6,49 +6,158 @@
 
 ## 1. Generalidades del Proyecto
 
-- Descripción del problema y su solución software:
+- ### Descripción del problema y su solución software:
 
-- Personas y roles del proyecto:
+UniEstilos es una empresa dedicada a la confección de prendas textiles que actualmente gestiona gran parte de sus procesos mediante documentos físicos, hojas de cálculo y comunicación verbal entre las diferentes áreas de trabajo. Esta forma de operar genera dificultades para conocer el estado real de cada pedido, realizar seguimiento a las actividades pendientes, mantener la trazabilidad de las órdenes y coordinar eficientemente el trabajo entre los distintos responsables del proceso productivo.
 
-- Público objetivo y contexto:
+La información relacionada con cada pedido se encuentra distribuida entre diferentes personas, archivos y medios de comunicación, lo que incrementa la dependencia del administrador de la empresa, quien concentra gran parte del conocimiento sobre el estado de las órdenes. Como consecuencia, la empresa presenta dificultades para identificar retrasos, priorizar pedidos, detectar inconsistencias y acceder rápidamente a información confiable para la toma de decisiones.
 
-- Descripción del proceso de integración:
+Como solución se propone desarrollar una plataforma web para la gestión y seguimiento de órdenes de producción, basada en las capacidades de un sistema ERP y adaptada al flujo de trabajo de UniEstilos. La plataforma permitirá centralizar toda la información de cada orden en un único sistema, controlar el avance de las diferentes etapas del proceso, gestionar usuarios según sus responsabilidades, almacenar documentos y evidencias, generar notificaciones y facilitar la consulta del estado de la producción mediante un tablero general.
 
-- Acuerdos con el cliente:
+Adicionalmente, se integrará un asistente basado en inteligencia artificial que permitirá al administrador realizar consultas sobre el estado de la producción y generar reportes de manera rápida utilizando la información almacenada en el sistema.
 
-- Glosario de términos:
+- ### Personas y roles del proyecto:
+
+| Integrante | Correo institucional | Rol |
+|------------|----------------------|-----|
+| Juan José Diaz | jjdiazr@eafit.edu.co |  |
+| Jerónimo Campuzano | jcampuzanc@eafit.edu.co |  |
+| Leidy D. Roldán | ldroldano@eafit.edu.co |  |
+| Juan José Escobar | jjescobars@eafit.edu.co |  |
+| Juan Sebastián Lizcano | jslizcanou@eafit.edu.co |  |
+
+- ### Público objetivo y contexto:
+
+La solución está dirigida principalmente a pequeñas y medianas empresas del sector textil y de confección que requieren mejorar el seguimiento y la gestión de sus órdenes de producción mediante herramientas digitales.
+
+En su primera versión, el sistema será desarrollado específicamente para UniEstilos, cuyos principales usuarios serán:
+
+- **Administrador de la empresa:** responsable de registrar las órdenes, supervisar el estado general de la producción, consultar reportes y realizar seguimiento a los pedidos.
+- **Secretaria:** encargada de registrar información administrativa relacionada con las órdenes y apoyar la gestión documental.
+- **Diseñadora:** responsable de elaborar y adjuntar las fichas técnicas, diseños y especificaciones de cada pedido.
+- **Responsables de producción:** personal encargado de las etapas de corte, logística, terminación y despacho, quienes actualizarán el avance de cada orden.
+
+Todos estos usuarios interactuarán con una plataforma web centralizada mediante computadores o dispositivos móviles con acceso a Internet, dependiendo de sus funciones dentro de la empresa.
+
+El sistema también interactuará con una base de datos central para almacenar toda la información de las órdenes, un sistema de almacenamiento de documentos y un módulo de inteligencia artificial encargado de facilitar consultas e informes sobre el estado de la producción.
+
+- ### Descripción del proceso de interacción:
+
+El sistema propuesto digitaliza el flujo de producción de UniEstilos permitiendo que cada orden avance de forma controlada entre las diferentes áreas de la empresa. Cada usuario interactúa únicamente con las actividades correspondientes a su rol, mientras que toda la información permanece centralizada y disponible para consulta según los permisos asignados.
+
+El proceso inicia cuando el administrador registra una nueva orden de producción, ingresando la información general del pedido, como cliente, productos solicitados, precios y fecha de entrega. Posteriormente, la orden es asignada para su programación y continúa hacia el área de diseño, donde se adjuntan la ficha técnica y las especificaciones necesarias para la fabricación.
+
+A continuación, la secretaria registra la validación de insumos y verifica la disponibilidad de materiales. En caso de que existan faltantes, el sistema genera una alerta para realizar los ajustes necesarios antes de continuar con la producción.
+
+Una vez validada la disponibilidad de insumos, la orden avanza por las diferentes etapas de producción (corte, procesos de logística y despacho hacia los talleres satélite), donde cada responsable registra el avance de las actividades bajo su responsabilidad.
+
+Los talleres satélite realizan la confección de las prendas y posteriormente reportan el retorno del trabajo a la empresa. Una vez recibidas las prendas, se realiza la verificación de calidad. Si se detectan inconsistencias o defectos, la orden puede regresar a una etapa anterior para su corrección, manteniendo siempre el historial de cambios y responsables.
+
+Cuando la producción finaliza satisfactoriamente, el área de terminación registra la finalización del proceso y la secretaria genera la documentación necesaria para el despacho y la facturación correspondiente. Finalmente, la orden cambia a estado Despachada, quedando almacenado todo su historial dentro del sistema.
+
+Durante todo el ciclo de vida de la orden, el administrador puede consultar un tablero general que muestra el estado de cada pedido en tiempo real, así como utilizar un asistente basado en inteligencia artificial para realizar consultas e informes sobre la producción sin necesidad de revisar manualmente cada orden.
+
+<img width="5584" height="800" alt="to_be_2" src="https://github.com/user-attachments/assets/9f77e24b-571f-4275-b84f-03dd8a0e1903" />
+
+- ### Acuerdos con el cliente:
+
+
+
+- ### Glosario de términos:
+
+| Término | Definición |
+|----------|------------|
+| **ERP (Enterprise Resource Planning)** | Sistema de planificación de recursos empresariales que integra y centraliza diferentes procesos de una organización en una única plataforma. |
+| **Trazabilidad** | Capacidad de conocer el recorrido, estado, responsables y cambios realizados sobre una orden durante todo su ciclo de vida. |
+| **Taller satélite** | Taller externo encargado de confeccionar las prendas asignadas por UniEstilos. |
+| **Ficha técnica** | Documento que contiene las especificaciones necesarias para fabricar una prenda, incluyendo materiales, medidas y características de diseño. |
+| **Tablero de seguimiento** | Vista general que permite consultar el estado y avance de todas las órdenes registradas en el sistema. |
+| **Asistente de inteligencia artificial** | Componente del sistema que permite realizar consultas y generar reportes utilizando la información almacenada en la plataforma mediante lenguaje natural. |
+| **Orden de producción** | Registro que contiene toda la información necesaria para fabricar un pedido solicitado por un cliente. |
+| **Rol** | Conjunto de permisos y responsabilidades asignados a un usuario dentro del sistema. |
+
+---
 
 ## 2. Determinación de Necesidades
 
-- Requisitos Funcionales:
+- ### Requisitos Funcionales:
 
-- Análisis de la competencia:
+- ### Análisis de la competencia:
+
+---
 
 ## 3. User Story Mapping y Backlog del Producto
 
-- User Story Mapping:
+- ### User Story Mapping:
 
-- Backlog: 
+<img width="1018" height="1080" alt="Story Mapping Uniestilo - tablero v1" src="https://github.com/user-attachments/assets/85595350-b649-4e7c-b972-d1eed83ddbda" />
 
-- Sprint 1 Planning:
+- ### Backlog: https://github.com/users/NoprauxX12/projects/7/views/3
+
+**Reparto:** 8 / 8 / 7 · Must 11 (48%), Should 6, Could 6.
+
+| ID | Historia | Épica | Prioridad | Sprint |
+|---|---|---|---|---|
+| HU-01 | Como **administrador**, cuando ingrese una orden, el sistema me debe pedir: # orden de compra, razón social, NIT, fecha de ingreso, fecha de entrega, contacto, celular, descripción, cantidad, tallas, valor y observaciones | Registro | Must | 1 |
+| HU-08 | Como **corte**, cuando termine el proceso, el sistema debe permitirme marcar la sección como completada | Producción | Must | 1 |
+| HU-10 | Como **logística**, cuando despache un lote a un taller —que es lo mismo que la orden entre a confección—, debo poder registrar en texto libre a qué taller fue y la descripción de las prendas | Producción | Must | 1 |
+| HU-11 | Como **logística**, cuando reciba las prendas del taller, debo poder marcar que llegaron todas según lo enviado | Producción | Must | 1 |
+| HU-12 | Como **marcación**, cuando llegue una orden, debo poder marcar que ya llegó | Despacho | Must | 1 |
+| HU-19 | Como **terminación** (Marcela), cuando la orden esté lista, debo poder marcar que está preparada para despachar | Despacho | Must | 1 |
+| HU-13 | Como **secretaria**, cuando la orden pase marcación, debo poder reportar las etiquetas, generar los documentos de despacho y marcar que ya se generó la factura. Con eso la orden queda completada | Despacho | Must | 1 |
+| HU-14 | Como **administrador**, en el tablero debo poder ver todos los avances de cada sector sobre una orden | Tablero | Must | 1 |
+| HU-16 | Como **usuario**, cuando ingrese debo poder hacerlo con mi propio usuario y mi rol, para que lo que reporte quede a mi nombre | Acceso | Must | 2 |
+| HU-17 | Como **administrador**, el sistema debe mostrarle a cada usuario solo lo de su rol; únicamente yo veo todas las órdenes y etapas | Acceso | Must | 2 |
+| HU-15 | Como **administrador**, cuando le pregunte al asistente en lenguaje natural por un pedido, debe responderme en qué etapa va. No toma decisiones: solo informa | Tablero | Must | 2 |
+| HU-02 | Como **secretaria**, cuando envíe la cotización, debo poder marcar que se envió y que el cliente la aprobó. Sin adjuntar archivos | Registro | Should | 2 |
+| HU-04 | Como **diseño**, cuando termine la ficha técnica, debo poder subir el archivo de Excel a la orden y marcar la sección completada | Diseño | Should | 2 |
+| HU-06 | Como **secretaria**, cuando valide telas y falte material, debo poder enviar una alerta con el número de orden y detalles al administrador | Telas | Should | 2 |
+| HU-07 | Como **administrador**, la alerta de tela me debe aparecer en el tablero dentro de la aplicación (no por correo), y debo poder marcarla como resuelta | Telas | Should | 2 |
+| HU-22 | Como **secretaria**, cuando lleguen las telas pedidas, debo poder marcar que ya están en la empresa para liberar la orden hacia corte | Telas | Should | 2 |
+| HU-18 | Como **administrador**, cuando el chequeo de calidad detecte un defecto y el contrato lo permita, debo poder crear una nueva orden de corrección enlazada a la original | Producción | Should | 3 |
+| HU-03 | Como **secretaria**, en la programación a diseño debo poder armar una lista de 5 o 6 clientes en orden, con # de programación, razón social, referencias y totales por referencia | Diseño | Could | 3 |
+| HU-05 | Como **secretaria**, cuando programe una orden, debo poder tomar la descripción de cada ítem y programar la cantidad de tela | Diseño | Could | 3 |
+| HU-09 | Como **logística**, cuando reciba el lote clasificado tras el corte (sublimado, bordado o estampado), debo poder marcar si está recogido y si está bordado | Producción | Could | 3 |
+| HU-23 | Como **secretaria**, cuando valide los insumos, debo poder sacar el listado según la orden de compra y marcarlos como validados. Sin alerta | Telas | Could | 3 |
+| HU-20 | Como **administrador**, cuando una orden se acerque a su fecha de entrega, el sistema debe alertarme a mí y al área donde está parada | Despacho | Could | 3 |
+| HU-21 | Como **administrador**, el asistente me debe señalar las órdenes atrasadas, notificaciones pendientes y sugerencias, sin decidir por mí | Tablero | Could | 3 |
+
+- ### Sprint 1 Planning:
+
+**Objetivo:** Que una orden atraviese el sistema de punta a punta. Se crea el pedido → corte marca → logística despacha al taller y recibe de vuelta → marcación → terminación → secretaría cierra con etiquetas, despacho y factura → todo visible en el tablero.
+
+| ID | Historia | Criterios de Aceptación | Esfuerzo | Responsable |
+|---|---|---|---|---|
+| HU-01 | Como **administrador**, cuando ingrese una orden, el sistema me debe pedir: # orden de compra, razón social, NIT, fecha de ingreso, fecha de entrega, contacto, celular, descripción, cantidad, tallas, valor y observaciones |  |  | Juan José Díaz |
+| HU-08 | Como **corte**, cuando termine el proceso, el sistema debe permitirme marcar la sección como completada |  |  | Leidy Roldán |
+| HU-10 | Como **logística**, cuando despache un lote a un taller —que es lo mismo que la orden entre a confección—, debo poder registrar en texto libre a qué taller fue y la descripción de las prendas |  |  | Juan José Escobar |
+| HU-11 | Como **logística**, cuando reciba las prendas del taller, debo poder marcar que llegaron todas según lo enviado |  |  | Juan José Díaz |
+| HU-12 | Como **marcación**, cuando llegue una orden, debo poder marcar que ya llegó |  |  | Leidy Roldán |
+| HU-13 | Como **secretaria**, cuando la orden pase marcación, debo poder reportar las etiquetas, generar los documentos de despacho y marcar que ya se generó la factura. Con eso la orden queda completada |  |  | Juan José Escobar |
+| HU-14 | Como **administrador**, en el tablero debo poder ver todos los avances de cada sector sobre una orden |  |  | Juan Sebastián Lizcano |
+| HU-19 | Como **terminación** (Marcela), cuando la orden esté lista, debo poder marcar que está preparada para despachar |  |  | Jerónimo Campuzano |
+
+---
 
 ## 4. Diseño de Arquitectura
 
-- Alcance: 
+- ### Alcance: 
 
-- Dimensiones del sistema y Requisitos no funcionales:
+- ### Dimensiones del sistema y Requisitos no funcionales:
 
-- Modelado del dominio:
+- ### Modelado del dominio:
 
-- Descripción de los componentes:
+- ### Descripción de los componentes:
 
-- Diagrama de componentes del sistema:
+- ### Diagrama de componentes del sistema:
+
+---
 
 ## 5. Diseño de Interfaces
 
-- Prototipo:
+- ### Prototipo: https://guitar-insert-95761565.figma.site/
 
-- Prueba de prototipo:
+- ### Prueba de prototipo:
 
 </details>
 
