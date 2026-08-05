@@ -170,6 +170,15 @@ En las actividades de elicitación participaron representantes de la empresa Uni
 
 - ### Requisitos Funcionales:
 
+| Requisito Funcional | Módulo | Descripción | Historias de Usuario Relacionadas | 
+|:--------------------|:-------|:------------|:----------------------------------|
+| **RF-01** | Gestión de pedidos | Registrar y administrar la información de las órdenes de producción desde su creación hasta su finalización. | HU-01, HU-02 |
+| **RF-02** | Gestión de diseño | Gestionar la programación del área de diseño, la ficha técnica y la planificación de materiales. | HU-03, HU-04, HU-05 |
+| **RF-03** | Gestión de telas e insumos | Controlar la disponibilidad de telas e insumos necesarios para iniciar la producción y gestionar alertas cuando exista material faltante. | HU-06, HU-07, HU-22, HU-23 |
+| **RF-04** | Gestión de producción | Registrar y realizar el seguimiento de las diferentes etapas del proceso de confección, incluyendo corte, logística y talleres satélite. | HU-08, HU-09, HU-10, HU-11, HU-18 |
+| **RF-05** | Gestión de despacho | Administrar las actividades finales del proceso, incluyendo marcación, terminación, documentación de despacho y facturación. | HU-12, HU-13, HU-19, HU-20 |
+| **RF-06** | Tablero de seguimiento | Visualizar el estado de todas las órdenes, consultar su avance, mostrar alertas y permitir consultas mediante un asistente en lenguaje natural. | HU-14, HU-15, HU-21 | 
+| **RF-07** | Gestión de usuarios y permisos | Controlar el acceso al sistema mediante autenticación y permisos según el rol de cada usuario. | HU-16, HU-17 | 
 - ### Análisis de la competencia:
 
 ---
