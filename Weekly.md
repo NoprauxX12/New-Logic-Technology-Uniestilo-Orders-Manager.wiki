@@ -1,9 +1,7 @@
 # Weekly
 <details>
 <summary>Weeklies - Sprint #0</summary>
-
 # Sprint #0
-
 ## Semana #1
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
@@ -15,8 +13,14 @@
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * No aplica, ya que esta fue la primera semana del proyecto.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Buscar una empresa con la que pudiéramos trabajar durante el semestre.
+>>   * Establecer contacto con Uniestilo S.A.S. y presentarles la propuesta de trabajo.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Lo más difícil fue lograr el contacto inicial con la empresa; una vez conseguimos la reunión, la propuesta se dio de forma fácil y aceptaron trabajar con nosotros.
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
@@ -54,7 +58,6 @@
 >> * **¿Encontraste algún obstáculo en el camino?**
 >>    * El principal reto fue no contar con contactos de empresas potenciales con las cuales trabajar el proyecto.
 ---
-
 ## Semana #2
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
@@ -66,8 +69,14 @@
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * Buscamos la empresa con la que íbamos a trabajar y establecimos contacto con Uniestilo S.A.S., que aceptó la propuesta.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Contactar al cliente y realizar la primera reunión con la empresa.
+>>   * Empezar a recopilar sus necesidades y entender cómo funciona su operación actual.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * No hubo obstáculos mayores; lo que más costó fue organizar los horarios para que la reunión coincidiera con la disponibilidad del cliente.
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
@@ -106,7 +115,6 @@
 >> * **¿Encontraste algún obstáculo en el camino?**
 >>   * Como teníamos poco conocimiento sobre la industria textil, entender el flujo de trabajo de la empresa fue difícil al principio.
 ---
-
 ## Semana #3
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
@@ -118,8 +126,14 @@
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * Contactamos al cliente y empezamos a recopilar sus necesidades en la primera reunión con la empresa.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Realizar el mapa de procesos de la empresa con la información recopilada.
+>>   * Confirmar con el cliente que nuestro entendimiento de la necesidad es el correcto y ajustar lo que haga falta.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Al pasar lo que nos contaron a un mapa de procesos aparecieron vacíos y supuestos que no habíamos notado, y tocó devolverse a preguntarle al cliente para poder cerrarlos.
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
@@ -160,7 +174,6 @@
 >> * **¿Encontraste algún obstáculo en el camino?**
 >>   * Comprender por completo el flujo de trabajo de cada área e identificar en detalle los principales puntos de dolor del dueño del negocio.
 ---
-
 ## Semana #4
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
@@ -172,8 +185,15 @@
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * Realizamos el mapa de procesos de la empresa y confirmamos con el cliente que nuestro entendimiento de la necesidad era el correcto.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Plantear la arquitectura del sistema y el stack tecnológico con el que vamos a trabajar.
+>>   * Estructurar la wiki del proyecto para centralizar la documentación.
+>>   * Definir los requerimientos no funcionales del sistema.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Definir la arquitectura fue lo más complejo, porque había que escoger una que respondiera a las necesidades del cliente sin volverse demasiado ambiciosa para el tiempo que tenemos.
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
