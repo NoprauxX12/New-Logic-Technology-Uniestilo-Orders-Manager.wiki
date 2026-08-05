@@ -17,8 +17,15 @@
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * No aplica, ya que esta fue la primera semana del proyecto.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Conformar el equipo de desarrollo y participar en la definición de los roles.
+>>   * Proponer y evaluar empresas candidatas para el proyecto del semestre.
+>>   * Establecer contacto con Uniestilo S.A.S. para presentar la propuesta de trabajo.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Sí. Conseguir una empresa dispuesta a abrir sus procesos internos a un equipo de estudiantes fue lo más difícil de la semana, porque implica confianza sobre información que las empresas normalmente no comparten.
 ---
 >> **Juan José Escobar**
 >> * **¿Qué hiciste la semana pasada?**
@@ -58,8 +65,15 @@
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * Conformamos el equipo, definimos los roles y seleccionamos a Uniestilo S.A.S. como la empresa para el proyecto del semestre.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Participar en la primera reunión de descubrimiento con Néstor y Laura, los representantes de la empresa.
+>>   * Levantar el flujo de producción actual, desde que entra una orden de compra hasta que se despacha el pedido.
+>>   * Documentar el problema principal y acordar con la cliente el alcance del proyecto: qué entra y qué queda por fuera.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * El proceso de la empresa está documentado únicamente en la cabeza del dueño y en cuadernos físicos, así que reconstruirlo dependió por completo de la entrevista. Además, al no conocer la industria textil, buena parte del vocabulario del proceso —satélites, fichas técnicas, insumos— era nuevo para nosotros.
 ---
 >> **Juan José Escobar**
 >> * **¿Qué hiciste la semana pasada?**
@@ -100,8 +114,16 @@
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * Realizamos la reunión de descubrimiento con Uniestilo y levantamos el flujo completo de producción.
+>>   * Acordamos con la cliente el alcance del proyecto y documenté lo que queda dentro y fuera de él.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Participar en la segunda reunión con la empresa para validar y corregir nuestra comprensión del proceso.
+>>   * Construir el User Story Mapping del sistema a partir del flujo validado.
+>>   * Empezar a redactar las historias de usuario, agrupadas por épicas según las etapas del proceso.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * La segunda reunión corrigió supuestos que ya teníamos escritos. Dos ejemplos: las telas y los insumos, que habíamos tratado como una sola cosa, son procesos distintos y solo las telas necesitan alerta; y cuando una prenda sale defectuosa no se devuelve la orden, sino que se crea una orden nueva de corrección. Ambas cosas obligaron a reescribir historias ya redactadas.
 ---
 >> **Juan José Escobar**
 >> * **¿Qué hiciste la semana pasada?**
@@ -143,8 +165,17 @@
 ---
 >> **Juan José Diaz**
 >> * **¿Qué hiciste la semana pasada?**
+>>   * Validamos el proceso con la cliente en la segunda reunión y corregimos los supuestos que resultaron equivocados.
+>>   * Construí el User Story Mapping y redacté el backlog del producto: 23 historias de usuario organizadas en 7 épicas.
+>>
 >> * **¿Qué vas a hacer esta semana?**
+>>   * Priorizar el backlog con MoSCoW y repartir las historias entre los tres sprints de desarrollo.
+>>   * Detallar el Sprint 1 Planning: criterios de aceptación, estimación en puntos de historia y responsable para cada una de las 8 historias del sprint.
+>>   * Cargar el backlog como issues en GitHub, con sus épicas, milestones y responsables.
+>>   * Presentarle a la cliente la arquitectura y el stack tecnológico con el que vamos a construir el sistema.
+>>
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Definir el alcance del Sprint 1 fue la decisión más difícil: un MVP no es lo más fácil ni lo más importante, sino la porción más delgada que permita que una orden atraviese el sistema de punta a punta. Quedaron ocho historias. También quedó identificado un riesgo del sprint: seis de las ocho dependen del motor de estados, que es transversal y hay que construir primero.
 ---
 >> **Juan José Escobar**
 >> * **¿Qué hiciste la semana pasada?**
