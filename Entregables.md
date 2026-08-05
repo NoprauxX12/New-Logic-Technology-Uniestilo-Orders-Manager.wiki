@@ -22,9 +22,9 @@ Adicionalmente, se integrará un asistente basado en inteligencia artificial que
 |------------|----------------------|-----|
 | Juan José Diaz | jjdiazr@eafit.edu.co | Ingeniero de Datos & Backend |
 | Jerónimo Campuzano | jcampuzanc@eafit.edu.co | Scrum Master & Ingeniero IA |
-| Leidy D. Roldán | ldroldano@eafit.edu.co | Ingeniera QA & Testing |
-| Juan José Escobar | jjescobars@eafit.edu.co | Ingeniero Backend & Frontend |
-| Juan Sebastián Lizcano | jslizcanou@eafit.edu.co | Ingeniero Frontend & Testing |
+| Leidy D. Roldán | ldroldano@eafit.edu.co | Ingeniera Frontend & Testing |
+| Juan José Escobar | jjescobars@eafit.edu.co | Ingeniero de Infraestructura & Backend |
+| Juan Sebastián Lizcano | jslizcanou@eafit.edu.co | Ingeniero Backend & Frontend |
 
 - ### Público objetivo y contexto:
 
