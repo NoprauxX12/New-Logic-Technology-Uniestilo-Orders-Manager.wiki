@@ -7,8 +7,11 @@
 ## Semana #1
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
+>>> No aplica, al ser la primera semana del proyecto.
 >> * **¿Qué vas a hacer esta semana?**
+>>> Participar en la conformación del equipo de desarrollo y en la definición de roles y responsabilidades; apoyar la búsqueda de una empresa y proyecto adecuados para trabajar durante el semestre.
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>> No se presentaron obstáculos significativos durante esta semana.
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
@@ -55,8 +58,11 @@
 ## Semana #2
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
+>>> Se conformó el equipo, se asignaron los roles y se seleccionó a UniEstilos como la empresa para el proyecto del semestre.
 >> * **¿Qué vas a hacer esta semana?**
+>>> Reunirse con los representantes de la empresa, recopilar información sobre sus procesos y flujo de trabajo actual, e identificar los problemas principales y los requerimientos iniciales del proyecto.
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>> El desconocimiento inicial del sector textil dificultó un poco la comprensión del flujo de trabajo de la empresa.
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
@@ -104,8 +110,11 @@
 ## Semana #3
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
+>>> Se realizaron reuniones con los representantes de la empresa y se obtuvo un entendimiento inicial del flujo de producción y de los problemas que enfrentan actualmente.
 >> * **¿Qué vas a hacer esta semana?**
+>>> Validar el entendimiento del proceso productivo con el dueño de la empresa, refinar el flujo con base en su retroalimentación, y comenzar a redactar historias de usuario para cada etapa del proceso.
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>> No se presentaron obstáculos significativos durante esta semana.
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
@@ -155,8 +164,11 @@
 ## Semana #4
 >> **Juan Sebastián Lizcano Urrea**
 >> * **¿Qué hiciste la semana pasada?**
+>>> Organicé el mockup en Figma para el aplicativo, tomando como base el entendimiento del flujo de producción y los requerimientos identificados en las semanas anteriores.
 >> * **¿Qué vas a hacer esta semana?**
+>>> Refinar el mockup con base en retroalimentación, y consolidar la información para los entregables del Sprint 1.
 >> * **¿Encontraste algún obstáculo en el camino?**
+>>> No hubo obstáculos identificados esta semana.
 ---
 >> **Jerónimo Campuzano**
 >> * **¿Qué hiciste la semana pasada?**
