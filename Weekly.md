@@ -1,230 +1,270 @@
 # Weekly
+
 <details>
-<summary>Weeklies - Sprint #0</summary>
-# Sprint #0
-## Semana #1
->> **Juan Sebastián Lizcano Urrea**
->> * **¿Qué hiciste la semana pasada?**
->>> No aplica, al ser la primera semana del proyecto.
->> * **¿Qué vas a hacer esta semana?**
->>> Participar en la conformación del equipo de desarrollo y en la definición de roles y responsabilidades; apoyar la búsqueda de una empresa y proyecto adecuados para trabajar durante el semestre.
->> * **¿Encontraste algún obstáculo en el camino?**
->>> No se presentaron obstáculos significativos durante esta semana.
+<summary><b>Weeklies - Sprint #0</b></summary>
+
+## Sprint #0
+
+### Semana #1
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * No aplica, al ser la primera semana del proyecto.
+> * **¿Qué vas a hacer esta semana?**
+>   * Participar en la conformación del equipo de desarrollo y en la definición de roles y responsabilidades.
+>   * Apoyar la búsqueda de una empresa y un proyecto adecuados para trabajar durante el semestre.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos significativos durante esta semana.
+
 ---
->> **Jerónimo Campuzano**
->> * **¿Qué hiciste la semana pasada?**
->>   * No aplica, ya que esta fue la primera semana del proyecto.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Buscar una empresa con la que pudiéramos trabajar durante el semestre.
->>   * Establecer contacto con Uniestilo S.A.S. y presentarles la propuesta de trabajo.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Lo más difícil fue lograr el contacto inicial con la empresa; una vez conseguimos la reunión, la propuesta se dio de forma fácil y aceptaron trabajar con nosotros.
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * No aplica, ya que esta fue la primera semana del proyecto.
+> * **¿Qué vas a hacer esta semana?**
+>   * Buscar una empresa con la que pudiéramos trabajar durante el semestre.
+>   * Establecer contacto con Uniestilo S.A.S. y presentarles la propuesta de trabajo.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Lo más difícil fue lograr el contacto inicial con la empresa; una vez conseguimos la reunión, la propuesta se dio de forma fácil y aceptaron trabajar con nosotros.
+
 ---
->> **Juan José Diaz**
->> * **¿Qué hiciste la semana pasada?**
->>   * No aplica, ya que esta fue la primera semana del proyecto.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Conformar el equipo de desarrollo y participar en la definición de los roles.
->>   * Proponer y evaluar empresas candidatas para el proyecto del semestre.
->>   * Establecer contacto con Uniestilo S.A.S. para presentar la propuesta de trabajo.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Sí. Conseguir una empresa dispuesta a abrir sus procesos internos a un equipo de estudiantes fue lo más difícil de la semana, porque implica confianza sobre información que las empresas normalmente no comparten.
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * No aplica, ya que esta fue la primera semana del proyecto.
+> * **¿Qué vas a hacer esta semana?**
+>   * Conformar el equipo de desarrollo y participar en la definición de los roles.
+>   * Proponer y evaluar empresas candidatas para el proyecto del semestre.
+>   * Establecer contacto con Uniestilo S.A.S. para presentar la propuesta de trabajo.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Sí. Conseguir una empresa dispuesta a abrir sus procesos internos a un equipo de estudiantes fue lo más difícil de la semana, porque implica confianza sobre información que las empresas normalmente no comparten.
+
 ---
->> **Juan José Escobar**
->> * **¿Qué hiciste la semana pasada?**
->>   * Al ser la primera semana del proyecto, no se había realizado ningún trabajo previo.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Ayudar a conformar el equipo de desarrollo.
->>   * Participar en la definición de los roles y responsabilidades del equipo.
->>   * Buscar una empresa y un proyecto adecuados para trabajar durante el semestre.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Sí. No tenía contactos directos con empresas que pudieran estar interesadas en colaborar en un proyecto de desarrollo de software, lo que dificultó encontrar un cliente.
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Al ser la primera semana del proyecto, no se había realizado ningún trabajo previo.
+> * **¿Qué vas a hacer esta semana?**
+>   * Ayudar a conformar el equipo de desarrollo.
+>   * Participar en la definición de los roles y responsabilidades del equipo.
+>   * Buscar una empresa y un proyecto adecuados para trabajar durante el semestre.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Sí. No tenía contactos directos con empresas que pudieran estar interesadas en colaborar en un proyecto de desarrollo de software, lo que dificultó encontrar un cliente.
+
 ---
->> **Leidy Roldán**
->> * **¿Qué hiciste la semana pasada?**
->>   * No aplica, ya que esta fue la primera semana del proyecto.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Conformar el equipo de trabajo del proyecto para el semestre.
->>   * Proponer y evaluar posibles empresas para el proyecto.
->>   * Conocer la experiencia, habilidades y fortalezas de cada integrante para organizar mejor el trabajo del equipo.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>    * El principal reto fue no contar con contactos de empresas potenciales con las cuales trabajar el proyecto.
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * No aplica, ya que esta fue la primera semana del proyecto.
+> * **¿Qué vas a hacer esta semana?**
+>   * Conformar el equipo de trabajo del proyecto para el semestre.
+>   * Proponer y evaluar posibles empresas para el proyecto.
+>   * Conocer la experiencia, habilidades y fortalezas de cada integrante para organizar mejor el trabajo del equipo.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * El principal reto fue no contar con contactos de empresas potenciales con las cuales trabajar el proyecto.
+
 ---
-## Semana #2
->> **Juan Sebastián Lizcano Urrea**
->> * **¿Qué hiciste la semana pasada?**
->>> Se conformó el equipo, se asignaron los roles y se seleccionó a UniEstilos como la empresa para el proyecto del semestre.
->> * **¿Qué vas a hacer esta semana?**
->>> Reunirse con los representantes de la empresa, recopilar información sobre sus procesos y flujo de trabajo actual, e identificar los problemas principales y los requerimientos iniciales del proyecto.
->> * **¿Encontraste algún obstáculo en el camino?**
->>> El desconocimiento inicial del sector textil dificultó un poco la comprensión del flujo de trabajo de la empresa.
+
+### Semana #2
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Se conformó el equipo, se asignaron los roles y se seleccionó a UniEstilos como la empresa para el proyecto del semestre.
+> * **¿Qué vas a hacer esta semana?**
+>   * Reunirse con los representantes de la empresa y recopilar información sobre sus procesos y flujo de trabajo actual.
+>   * Identificar los problemas principales y los requerimientos iniciales del proyecto.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * El desconocimiento inicial del sector textil dificultó un poco la comprensión del flujo de trabajo de la empresa.
+
 ---
->> **Jerónimo Campuzano**
->> * **¿Qué hiciste la semana pasada?**
->>   * Buscamos la empresa con la que íbamos a trabajar y establecimos contacto con Uniestilo S.A.S., que aceptó la propuesta.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Contactar al cliente y realizar la primera reunión con la empresa.
->>   * Empezar a recopilar sus necesidades y entender cómo funciona su operación actual.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * No hubo obstáculos mayores; lo que más costó fue organizar los horarios para que la reunión coincidiera con la disponibilidad del cliente.
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Buscamos la empresa con la que íbamos a trabajar y establecimos contacto con Uniestilo S.A.S., que aceptó la propuesta.
+> * **¿Qué vas a hacer esta semana?**
+>   * Contactar al cliente y realizar la primera reunión con la empresa.
+>   * Empezar a recopilar sus necesidades y entender cómo funciona su operación actual.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * No hubo obstáculos mayores; lo que más costó fue organizar los horarios para que la reunión coincidiera con la disponibilidad del cliente.
+
 ---
->> **Juan José Diaz**
->> * **¿Qué hiciste la semana pasada?**
->>   * Conformamos el equipo, definimos los roles y seleccionamos a Uniestilo S.A.S. como la empresa para el proyecto del semestre.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Participar en la primera reunión de descubrimiento con Néstor y Laura, los representantes de la empresa.
->>   * Levantar el flujo de producción actual, desde que entra una orden de compra hasta que se despacha el pedido.
->>   * Documentar el problema principal y acordar con la cliente el alcance del proyecto: qué entra y qué queda por fuera.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * El proceso de la empresa está documentado únicamente en la cabeza del dueño y en cuadernos físicos, así que reconstruirlo dependió por completo de la entrevista. Además, al no conocer la industria textil, buena parte del vocabulario del proceso —satélites, fichas técnicas, insumos— era nuevo para nosotros.
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Conformamos el equipo, definimos los roles y seleccionamos a Uniestilo S.A.S. como la empresa para el proyecto del semestre.
+> * **¿Qué vas a hacer esta semana?**
+>   * Participar en la primera reunión de descubrimiento con Néstor y Laura, los representantes de la empresa.
+>   * Levantar el flujo de producción actual, desde que entra una orden de compra hasta que se despacha el pedido.
+>   * Documentar el problema principal y acordar con la cliente el alcance del proyecto: qué entra y qué queda por fuera.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * El proceso de la empresa está documentado únicamente en la cabeza del dueño y en cuadernos físicos, así que reconstruirlo dependió por completo de la entrevista. Además, al no conocer la industria textil, buena parte del vocabulario del proceso —satélites, fichas técnicas, insumos— era nuevo para nosotros.
+
 ---
->> **Juan José Escobar**
->> * **¿Qué hiciste la semana pasada?**
->>   * Conformamos exitosamente el equipo, asignamos los roles y seleccionamos a UniEstilos como la empresa para nuestro proyecto del semestre.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Reunirnos con los representantes de la empresa.
->>   * Recopilar información sobre su flujo de trabajo actual y sus procesos de negocio.
->>   * Comprender los principales problemas e identificar los requisitos iniciales del proyecto.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * No se presentaron obstáculos significativos durante esta semana.
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Conformamos exitosamente el equipo, asignamos los roles y seleccionamos a UniEstilos como la empresa para nuestro proyecto del semestre.
+> * **¿Qué vas a hacer esta semana?**
+>   * Reunirnos con los representantes de la empresa.
+>   * Recopilar información sobre su flujo de trabajo actual y sus procesos de negocio.
+>   * Comprender los principales problemas e identificar los requisitos iniciales del proyecto.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos significativos durante esta semana.
+
 ---
->> **Leidy Roldán**
->> * **¿Qué hiciste la semana pasada?**
->>   * Se conformó el equipo de trabajo del proyecto.
->>   * Discutimos diferentes empresas que podrían ser seleccionadas para el proyecto.
->>   * Elegimos una empresa para iniciar el proceso de recolección de información.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Reunirnos con la empresa para conocer su operación, su estructura organizacional y sus principales procesos de negocio.
->>   * Realizar investigación independiente sobre los procesos tratados durante la reunión.
->>   * Comprender mejor las necesidades y los requisitos de la empresa.
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Como teníamos poco conocimiento sobre la industria textil, entender el flujo de trabajo de la empresa fue difícil al principio.
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Se conformó el equipo de trabajo del proyecto.
+>   * Discutimos diferentes empresas que podrían ser seleccionadas para el proyecto.
+>   * Elegimos una empresa para iniciar el proceso de recolección de información.
+> * **¿Qué vas a hacer esta semana?**
+>   * Reunirnos con la empresa para conocer su operación, su estructura organizacional y sus principales procesos de negocio.
+>   * Realizar investigación independiente sobre los procesos tratados durante la reunión.
+>   * Comprender mejor las necesidades y los requisitos de la empresa.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Como teníamos poco conocimiento sobre la industria textil, entender el flujo de trabajo de la empresa fue difícil al principio.
+
 ---
-## Semana #3
->> **Juan Sebastián Lizcano Urrea**
->> * **¿Qué hiciste la semana pasada?**
->>> Se realizaron reuniones con los representantes de la empresa y se obtuvo un entendimiento inicial del flujo de producción y de los problemas que enfrentan actualmente.
->> * **¿Qué vas a hacer esta semana?**
->>> Validar el entendimiento del proceso productivo con el dueño de la empresa, refinar el flujo con base en su retroalimentación, y comenzar a redactar historias de usuario para cada etapa del proceso.
->> * **¿Encontraste algún obstáculo en el camino?**
->>> No se presentaron obstáculos significativos durante esta semana.
+
+### Semana #3
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Se realizaron reuniones con los representantes de la empresa y se obtuvo un entendimiento inicial del flujo de producción y de los problemas que enfrentan actualmente.
+> * **¿Qué vas a hacer esta semana?**
+>   * Validar el entendimiento del proceso productivo con el dueño de la empresa y refinar el flujo con base en su retroalimentación.
+>   * Comenzar a redactar historias de usuario para cada etapa del proceso.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos significativos durante esta semana.
+
 ---
->> **Jerónimo Campuzano**
->> * **¿Qué hiciste la semana pasada?**
->>   * Contactamos al cliente y empezamos a recopilar sus necesidades en la primera reunión con la empresa.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Realizar el mapa de procesos de la empresa con la información recopilada.
->>   * Confirmar con el cliente que nuestro entendimiento de la necesidad es el correcto y ajustar lo que haga falta.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Al pasar lo que nos contaron a un mapa de procesos aparecieron vacíos y supuestos que no habíamos notado, y tocó devolverse a preguntarle al cliente para poder cerrarlos.
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Contactamos al cliente y empezamos a recopilar sus necesidades en la primera reunión con la empresa.
+> * **¿Qué vas a hacer esta semana?**
+>   * Realizar el mapa de procesos de la empresa con la información recopilada.
+>   * Confirmar con el cliente que nuestro entendimiento de la necesidad es el correcto y ajustar lo que haga falta.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Al pasar lo que nos contaron a un mapa de procesos aparecieron vacíos y supuestos que no habíamos notado, y tocó devolverse a preguntarle al cliente para poder cerrarlos.
+
 ---
->> **Juan José Diaz**
->> * **¿Qué hiciste la semana pasada?**
->>   * Realizamos la reunión de descubrimiento con Uniestilo y levantamos el flujo completo de producción.
->>   * Acordamos con la cliente el alcance del proyecto y documenté lo que queda dentro y fuera de él.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Participar en la segunda reunión con la empresa para validar y corregir nuestra comprensión del proceso.
->>   * Construir el User Story Mapping del sistema a partir del flujo validado.
->>   * Empezar a redactar las historias de usuario, agrupadas por épicas según las etapas del proceso.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * La segunda reunión corrigió supuestos que ya teníamos escritos. Dos ejemplos: las telas y los insumos, que habíamos tratado como una sola cosa, son procesos distintos y solo las telas necesitan alerta; y cuando una prenda sale defectuosa no se devuelve la orden, sino que se crea una orden nueva de corrección. Ambas cosas obligaron a reescribir historias ya redactadas.
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Realizamos la reunión de descubrimiento con Uniestilo y levantamos el flujo completo de producción.
+>   * Acordamos con la cliente el alcance del proyecto y documenté lo que queda dentro y fuera de él.
+> * **¿Qué vas a hacer esta semana?**
+>   * Participar en la segunda reunión con la empresa para validar y corregir nuestra comprensión del proceso.
+>   * Construir el User Story Mapping del sistema a partir del flujo validado.
+>   * Empezar a redactar las historias de usuario, agrupadas por épicas según las etapas del proceso.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * La segunda reunión corrigió supuestos que ya teníamos escritos. Dos ejemplos: las telas y los insumos, que habíamos tratado como una sola cosa, son procesos distintos y solo las telas necesitan alerta; y cuando una prenda sale defectuosa no se devuelve la orden, sino que se crea una orden nueva de corrección. Ambas cosas obligaron a reescribir historias ya redactadas.
+
 ---
->> **Juan José Escobar**
->> * **¿Qué hiciste la semana pasada?**
->>   * Realizamos reuniones con los representantes de la empresa y obtuvimos una comprensión inicial de su flujo de producción y de los problemas que enfrentan actualmente.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Reunirnos con el dueño de la empresa para validar nuestra comprensión del proceso de producción.
->>   * Refinar el flujo de trabajo con base en su retroalimentación.
->>   * Comenzar a escribir las historias de usuario para cada etapa del proceso de producción.
->>   * Contribuir a la documentación inicial del proyecto redactando secciones como la visión, el público objetivo y otra información general del proyecto.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * No se presentaron obstáculos significativos durante esta semana.
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Realizamos reuniones con los representantes de la empresa y obtuvimos una comprensión inicial de su flujo de producción y de los problemas que enfrentan actualmente.
+> * **¿Qué vas a hacer esta semana?**
+>   * Reunirnos con el dueño de la empresa para validar nuestra comprensión del proceso de producción.
+>   * Refinar el flujo de trabajo con base en su retroalimentación.
+>   * Comenzar a escribir las historias de usuario para cada etapa del proceso de producción.
+>   * Contribuir a la documentación inicial del proyecto redactando secciones como la visión, el público objetivo y otra información general del proyecto.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos significativos durante esta semana.
+
 ---
->> **Leidy Roldán**
->> * **¿Qué hiciste la semana pasada?**
->>   * Nos reunimos con la empresa para comprender con mayor detalle su flujo de trabajo y las responsabilidades de cada área.
->>   * Identificamos las principales necesidades y los retos actuales de la empresa.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Crear diagramas de procesos y flujogramas para cada área.
->>   * Analizar la secuencia de actividades y validaciones que involucra cada proceso.
->>   * Identificar con mayor precisión los requisitos y necesidades de cada área.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Comprender por completo el flujo de trabajo de cada área e identificar en detalle los principales puntos de dolor del dueño del negocio.
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Nos reunimos con la empresa para comprender con mayor detalle su flujo de trabajo y las responsabilidades de cada área.
+>   * Identificamos las principales necesidades y los retos actuales de la empresa.
+> * **¿Qué vas a hacer esta semana?**
+>   * Crear diagramas de procesos y flujogramas para cada área.
+>   * Analizar la secuencia de actividades y validaciones que involucra cada proceso.
+>   * Identificar con mayor precisión los requisitos y necesidades de cada área.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Comprender por completo el flujo de trabajo de cada área e identificar en detalle los principales puntos de dolor del dueño del negocio.
+
 ---
-## Semana #4
->> **Juan Sebastián Lizcano Urrea**
->> * **¿Qué hiciste la semana pasada?**
->>> Organicé el mockup en Figma para el aplicativo, tomando como base el entendimiento del flujo de producción y los requerimientos identificados en las semanas anteriores.
->> * **¿Qué vas a hacer esta semana?**
->>> Refinar el mockup con base en retroalimentación, y consolidar la información para los entregables del Sprint 1.
->> * **¿Encontraste algún obstáculo en el camino?**
->>> No hubo obstáculos identificados esta semana.
+
+### Semana #4
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Organicé el mockup en Figma para el aplicativo, tomando como base el entendimiento del flujo de producción y los requerimientos identificados en las semanas anteriores.
+> * **¿Qué vas a hacer esta semana?**
+>   * Refinar el mockup con base en la retroalimentación recibida.
+>   * Consolidar la información para los entregables del Sprint 1.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * No hubo obstáculos identificados esta semana.
+
 ---
->> **Jerónimo Campuzano**
->> * **¿Qué hiciste la semana pasada?**
->>   * Realizamos el mapa de procesos de la empresa y confirmamos con el cliente que nuestro entendimiento de la necesidad era el correcto.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Plantear la arquitectura del sistema y el stack tecnológico con el que vamos a trabajar.
->>   * Estructurar la wiki del proyecto para centralizar la documentación.
->>   * Definir los requerimientos no funcionales del sistema.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Definir la arquitectura fue lo más complejo, porque había que escoger una que respondiera a las necesidades del cliente sin volverse demasiado ambiciosa para el tiempo que tenemos.
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Realizamos el mapa de procesos de la empresa y confirmamos con el cliente que nuestro entendimiento de la necesidad era el correcto.
+> * **¿Qué vas a hacer esta semana?**
+>   * Plantear la arquitectura del sistema y el stack tecnológico con el que vamos a trabajar.
+>   * Estructurar la wiki del proyecto para centralizar la documentación.
+>   * Definir los requerimientos no funcionales del sistema.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Definir la arquitectura fue lo más complejo, porque había que escoger una que respondiera a las necesidades del cliente sin volverse demasiado ambiciosa para el tiempo que tenemos.
+
 ---
->> **Juan José Diaz**
->> * **¿Qué hiciste la semana pasada?**
->>   * Validamos el proceso con la cliente en la segunda reunión y corregimos los supuestos que resultaron equivocados.
->>   * Construí el User Story Mapping y redacté el backlog del producto: 23 historias de usuario organizadas en 7 épicas.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Priorizar el backlog con MoSCoW y repartir las historias entre los tres sprints de desarrollo.
->>   * Detallar el Sprint 1 Planning: criterios de aceptación, estimación en puntos de historia y responsable para cada una de las 8 historias del sprint.
->>   * Cargar el backlog como issues en GitHub, con sus épicas, milestones y responsables.
->>   * Presentarle a la cliente la arquitectura y el stack tecnológico con el que vamos a construir el sistema.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * Definir el alcance del Sprint 1 fue la decisión más difícil: un MVP no es lo más fácil ni lo más importante, sino la porción más delgada que permita que una orden atraviese el sistema de punta a punta. Quedaron ocho historias. También quedó identificado un riesgo del sprint: seis de las ocho dependen del motor de estados, que es transversal y hay que construir primero.
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Validamos el proceso con la cliente en la segunda reunión y corregimos los supuestos que resultaron equivocados.
+>   * Construí el User Story Mapping y redacté el backlog del producto: 23 historias de usuario organizadas en 7 épicas.
+> * **¿Qué vas a hacer esta semana?**
+>   * Priorizar el backlog con MoSCoW y repartir las historias entre los tres sprints de desarrollo.
+>   * Detallar el Sprint 1 Planning: criterios de aceptación, estimación en puntos de historia y responsable para cada una de las 8 historias del sprint.
+>   * Cargar el backlog como issues en GitHub, con sus épicas, milestones y responsables.
+>   * Presentarle a la cliente la arquitectura y el stack tecnológico con el que vamos a construir el sistema.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Definir el alcance del Sprint 1 fue la decisión más difícil: un MVP no es lo más fácil ni lo más importante, sino la porción más delgada que permita que una orden atraviese el sistema de punta a punta. Quedaron ocho historias. También quedó identificado un riesgo del sprint: seis de las ocho dependen del motor de estados, que es transversal y hay que construir primero.
+
 ---
->> **Juan José Escobar**
->> * **¿Qué hiciste la semana pasada?**
->> * **¿Qué vas a hacer esta semana?**
->> * **¿Encontraste algún obstáculo en el camino?**
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+> * **¿Qué vas a hacer esta semana?**
+> * **¿Encontraste algún obstáculo en el camino?**
+
 ---
->> **Leidy Roldán**
->> * **¿Qué hiciste la semana pasada?**
->>   * Completamos la recolección y validación de la información suministrada por la empresa.
->>   * Analizamos los procesos de negocio para establecer una base sólida en la planeación del desarrollo del proyecto.
->>
->> * **¿Qué vas a hacer esta semana?**
->>   * Organizar toda la información recolectada para los entregables del Sprint 0.
->>   * Realizar una reunión final con la empresa para definir con mayor claridad el alcance del proyecto y presentar nuestra propuesta inicial de desarrollo.
->>   * Completar y organizar cada sección requerida para la entrega del Sprint 0.
->>
->> * **¿Encontraste algún obstáculo en el camino?**
->>   * El principal reto fue consolidar toda la información recolectada y definir un alcance realista que pudiera completarse en el tiempo disponible.
----
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Completamos la recolección y validación de la información suministrada por la empresa.
+>   * Analizamos los procesos de negocio para establecer una base sólida en la planeación del desarrollo del proyecto.
+> * **¿Qué vas a hacer esta semana?**
+>   * Organizar toda la información recolectada para los entregables del Sprint 0.
+>   * Realizar una reunión final con la empresa para definir con mayor claridad el alcance del proyecto y presentar nuestra propuesta inicial de desarrollo.
+>   * Completar y organizar cada sección requerida para la entrega del Sprint 0.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * El principal reto fue consolidar toda la información recolectada y definir un alcance realista que pudiera completarse en el tiempo disponible.
+
 </details>
