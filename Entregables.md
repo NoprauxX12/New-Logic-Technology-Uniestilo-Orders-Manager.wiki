@@ -57,7 +57,7 @@ Cuando la producción finaliza satisfactoriamente, el área de terminación regi
 
 Durante todo el ciclo de vida de la orden, el administrador puede consultar un tablero general que muestra el estado de cada pedido en tiempo real, así como utilizar un asistente basado en inteligencia artificial para realizar consultas e informes sobre la producción sin necesidad de revisar manualmente cada orden.
 
-<img width="5584" height="800" alt="to_be_2" src="https://github.com/user-attachments/assets/9f77e24b-571f-4275-b84f-03dd8a0e1903" />
+<img width="1619" height="720" alt="to_be_2" src="https://github.com/user-attachments/assets/9f77e24b-571f-4275-b84f-03dd8a0e1903" />
 
 - ### Acuerdos con el cliente:
 
