@@ -245,18 +245,183 @@ En las actividades de elicitación participaron representantes de la empresa Uni
 
 ## 4. Diseño de Arquitectura
 
-- ### Alcance: 
+- ### Alcance:
 
-- ### Dimensiones del sistema y Requisitos no funcionales:
+#### Solución completa
 
-- ### Modelado del dominio:
+La solución planteada digitaliza el ciclo de vida completo de una orden de producción de **Uniestilo S.A.S.**: desde su registro hasta el cierre con etiquetas, documentos de despacho y registro de factura, pasando por cotización, diseño, programación de tela, corte, bordado, talleres satélites y marcación. Incluye además órdenes de corrección por defectos, un sistema de alertas persistentes (falta de tela y proximidad a fecha de entrega) y un **agente de IA asistente del administrador** (órdenes atrasadas, notificaciones pendientes, acciones sugeridas).
 
-- ### Descripción de los componentes:
+> La emisión de factura está **fuera de alcance** de la solución completa: Uniestilo ya tiene contratado un servicio de facturación externo. El sistema solo registra que la factura fue emitida y captura su número para trazabilidad.
 
-- ### Diagrama de componentes del sistema:
+#### Alcance del MVP
+
+El MVP cubre el objetivo central del proyecto: **que cualquier persona de la empresa pueda ver en qué va cada orden, y que cada área marque su parte del proceso**, reemplazando los cuadernos y WhatsApp. Digitaliza la columna vertebral física del proceso — registro → corte → talleres satélites → marcación → despacho → cierre — junto con el tablero de avance y la autenticación por roles.
+
+| Incluido en el MVP | HU |
+|---|---|
+| Registro de nuevas órdenes con sus ítems | HU-01 |
+| Marcar corte como completado | HU-08 |
+| Despachar el lote a un taller satélite | HU-10 |
+| Confirmar recepción de prendas del taller | HU-11 |
+| Marcar llegada a marcación | HU-12 |
+| Marcar la orden lista para despachar | HU-19 |
+| Cerrar la orden: etiquetas, documentos de despacho y registro de factura | HU-13 |
+| Tablero de avance con el estado de todos los sectores sobre cada orden | HU-14 |
+| Autenticación y control de acceso por roles (6 roles, permisos por sección) | HU-21 |
+
+| Fuera del MVP (solución completa) | HU |
+|---|---|
+| Marcar cotización enviada y aprobada | HU-02 |
+| Programar órdenes hacia diseño | HU-03 |
+| Adjuntar la ficha técnica a la orden | HU-04 |
+| Programar la cantidad de tela por ítem | HU-05 |
+| Alerta por falta de tela, visible en el tablero | HU-06, HU-07 |
+| Marcar recogido y bordado | HU-09 |
+| Orden de corrección por defectos | HU-18 |
+| Alerta por proximidad a la fecha de entrega | HU-20 |
+| Agente de IA asistente del administrador | (sin HU asignada) |
+| Catálogo de talleres satélites (en MVP el taller es texto abierto) | — |
+
+**Criterio de corte:** el MVP entrega primero el recorrido físico de las prendas (donde hoy se pierde la información entre secciones) y el tablero que lo hace visible. Los checkpoints administrativos (cotización, diseño, tela), las alertas y la IA se construyen sobre esa base en iteraciones siguientes: el motor de workflow queda diseñado para agregar checkpoints sin remodelar el sistema.
 
 ---
 
+- ### Dimensiones del sistema y Requisitos no funcionales:
+
+#### Dimensiones del sistema
+
+| Dimensión | Valor | Fundamento |
+|---|---|---|
+| Usuarios totales | ~10 (3 administradores + ~7 entre secretaria, diseño, corte, logística y marcación) | Plantilla de ~15 empleados; no todos operan el sistema |
+| Concurrencia pico | 10 usuarios simultáneos | Todo el personal conectado a la vez (inicio de jornada) |
+| Peticiones por segundo (sostenido) | < 1 req/s | 10 usuarios activos × 1 acción cada 10–30 s ≈ 0,3–1 req/s |
+| Peticiones por segundo (ráfaga) | 10–20 req/s | Inicio de jornada: 10 usuarios abren el tablero casi simultáneamente, ~5 peticiones (página + API + assets) cada uno en pocos segundos |
+| Margen de diseño | 50 req/s | ~3–5× la peor ráfaga; trivial para una arquitectura serverless que escala automáticamente |
+| Órdenes nuevas | Decenas por mes (supuesto: ≤ 100/mes, por validar con la Product Owner) | Empresa de ~15 empleados con clientes B2B |
+| Almacenamiento | < 5 GB/año | Documentos de despacho y fichas técnicas: ~2–5 archivos por orden de pocos MB |
+| Dispositivos | Celular y computador, vía navegador web | Los operarios de planta usan principalmente el celular |
+| Horario de uso | Horario laboral, lunes a sábado | Empresa de manufactura |
+
+**Conclusión de dimensionamiento:** es un sistema de carga muy baja. El criterio de diseño no es el rendimiento sino la **trazabilidad, la usabilidad y la disponibilidad**; los planes gratuitos/base de Vercel y Supabase cubren estas dimensiones con más de un orden de magnitud de margen.
+
+#### Requisitos no funcionales
+
+| # | Categoría | Requisito |
+|---|---|---|
+| RNF-01 | Rendimiento | Carga inicial de cualquier página ≤ 2 s (P95) en red móvil 4G; respuesta de acciones (marcar checkpoint, registrar orden) ≤ 500 ms (P95) |
+| RNF-02 | Rendimiento | Los cambios de estado se reflejan en el tablero en ≤ 2 s sin recargar la página (Realtime) |
+| RNF-03 | Seguridad | Autenticación con correo y contraseña. Los roles **Administrador** y **Secretaria** requieren además un código de verificación enviado al correo (MFA), por ser quienes ven y modifican todo el sistema. Los roles operativos ingresan solo con contraseña para no friccionar a usuarios poco digitales |
+| RNF-04 | Seguridad | Autorización por rol aplicada **en la base de datos** (Row Level Security), no solo en la interfaz: cada rol únicamente puede marcar los checkpoints de su sección |
+| RNF-05 | Trazabilidad | Todo avance queda registrado con usuario y fecha/hora, de forma inmutable (no se edita ni borra un avance; se registra una corrección). Es el RNF que ataca directamente el problema de los cuadernos |
+| RNF-06 | Disponibilidad | Objetivo de disponibilidad ≥ 99,5 % en horario laboral. Monitoreo activo con verificación de salud cada 5 minutos y alerta automática al equipo si la aplicación no responde |
+| RNF-07 | Redundancia | Copia de seguridad **diaria y automática** de la base de datos (RPO ≤ 24 h), con restauración probada; objetivo de recuperación ante caída total ≤ 4 h laborales (RTO) |
+| RNF-08 | Usabilidad | Interfaz para personas **no nativas digitales** que vienen de un proceso manual: máximo 1–2 acciones por pantalla por rol, botones grandes, lenguaje del taller (no jerga técnica), todo en español |
+| RNF-09 | Usabilidad | Diseño *responsive*: totalmente operable desde celular (planta) y computador (oficina), como página web sin instalación |
+| RNF-10 | Accesibilidad | Contraste y tamaños de texto conformes a WCAG 2.1 nivel AA en los flujos principales |
+| RNF-11 | Escalabilidad | No es prioridad dado el tamaño (10 usuarios), pero la arquitectura serverless escala sin cambios si la empresa crece (viene creciendo +51,6 % en ingresos) |
+| RNF-12 | Mantenibilidad | El acceso al proveedor de LLM queda aislado tras una interfaz propia (`lib/ai/`), de modo que cambiar de proveedor no toque la lógica de negocio |
+
+---
+
+- ### Modelado del dominio:
+
+#### Entidades principales
+
+| Entidad | Descripción |
+|---|---|
+| **Usuario** | Persona de Uniestilo con acceso al sistema. Tiene uno de 6 roles: Administrador, Secretaria, Diseño, Corte, Logística o Marcación. El rol determina qué checkpoints puede marcar |
+| **Cliente** | Empresa que hace el pedido: razón social, NIT y datos de contacto (HU-01) |
+| **Orden** | Entidad central del dominio. Nace con `# orden de compra`, fechas de ingreso y entrega, y luego acumula: `# orden de programación` (HU-03), número de factura al cierre (HU-13) y su relación con una orden original si es de corrección (HU-18). **Su estado no es un campo: se deriva de los avances registrados** |
+| **Ítem de orden** | Cada prenda pedida dentro de una orden: descripción, cantidad, tallas, valor, observaciones (HU-01) y cantidad de tela programada (HU-05) |
+| **Avance de sección** | Registro de auditoría de cada checkpoint del flujo: qué paso se marcó, en qué orden, quién lo marcó y cuándo. Es la bitácora que reemplaza los cuadernos |
+| **Ficha técnica** | Archivo que Diseño adjunta a la orden (HU-04). Se guarda el archivo en Storage y su metadato (quién, cuándo) en la base |
+| **Lote a taller** | Envío de prendas a un taller satélite externo (HU-10). Una orden puede repartirse en **varios lotes a varios talleres**; en la recepción (HU-11) se compara lo recibido contra lo enviado. El taller es texto abierto en el MVP |
+| **Alerta** | Notificación **persistente** con destinatario y estado de atención (pendiente/atendida). Dos tipos: falta de tela (HU-06) y proximidad a fecha de entrega (HU-20). Persistente porque HU-07 exige verla en el tablero hasta que se resuelva |
+
+#### Diagrama entidad–relación
+<img width="8192" height="2777" alt="Untitled diagram-2026-08-05-201022" src="https://github.com/user-attachments/assets/ba042c66-ea71-490d-b236-9d8ea7279504" />
+
+
+
+**Notas de diseño:**
+
+- El **estado de la orden se deriva** de los registros en `AVANCE_SECCION`, no se guarda como campo editable. Así es imposible que el estado y la bitácora se contradigan, y el tablero (HU-14) se construye agregando los avances.
+- El modelo cubre la **solución completa**. En el MVP solo se activan los checkpoints `corte_completado` (HU-08), `llegada_marcacion` (HU-12), `lista_despacho` (HU-19) y `cerrada` (HU-13), más el ciclo de lotes a taller (HU-10/11); los demás quedan definidos en el enum para habilitarse sin migración de datos.
+- `LOTE_TALLER` es entidad propia (no un checkpoint) porque una orden puede repartirse entre varios talleres y HU-11 exige confrontar recepción contra envío, lote por lote.
+- `ALERTA` es entidad persistente (no notificación efímera) porque HU-07 exige verlas en el tablero con su estado de atención.
+- Una orden de corrección (HU-18) es una `ORDEN` que referencia a la original vía `orden_original_id`: reutiliza todo el flujo sin duplicar el modelo.
+
+---
+
+- ### Descripción de los componentes:
+
+La arquitectura es un **monolito modular en capas**, desplegado como aplicación serverless. Cuatro capas más dos componentes transversales:
+
+#### Capa de presentación *(MVP)*
+
+Interfaz web *responsive* (celular y computador). Una vista por rol: cada sección ve solo sus órdenes pendientes y el botón de marcar su checkpoint; el administrador ve el tablero completo con avances en tiempo real.
+
+- **Tecnología:** Next.js (App Router) + React + TypeScript + Tailwind CSS.
+- **Interfaz:** consume la capa de lógica de negocio vía Server Actions / Route Handlers; se suscribe a Supabase Realtime para el tablero.
+
+#### Capa de lógica de negocio
+
+Concentra las reglas del dominio. Submódulos:
+
+| Submódulo | Función | Alcance |
+|---|---|---|
+| **Motor de workflow** | Valida y registra los checkpoints: verifica que la transición sea válida en el flujo, que el rol del usuario corresponda a la sección, y escribe el avance con usuario y fecha (RNF-05) | MVP |
+| **Gestión de órdenes** | Registro de órdenes e ítems (HU-01) y ciclo de lotes a talleres (HU-10, HU-11) | MVP |
+| **Generador de documentos** | Produce etiquetas y documentos de despacho al cierre (HU-13) | MVP |
+| **Motor de alertas** | Crea alertas de falta de tela (HU-06) y evalúa diariamente la proximidad de fechas de entrega (HU-20); gestiona su ciclo pendiente → atendida | Post-MVP |
+
+- **Tecnología:** TypeScript sobre Next.js (Server Actions / Route Handlers), ejecutado como funciones serverless en Vercel. La evaluación periódica de HU-20 correrá con **Vercel Cron** (post-MVP).
+
+#### Capa de datos *(MVP)*
+
+Persistencia y suscripciones en tiempo real.
+
+- **Tecnología:** **Supabase** — Postgres (modelo del dominio) con **Row Level Security** que aplica los permisos por rol en la propia base (RNF-04); **Storage** para documentos de despacho (y fichas técnicas post-MVP); **Realtime** para empujar cambios al tablero (RNF-02); *backups* diarios automáticos (RNF-07).
+
+#### Autenticación e identidad *(MVP)*
+
+Gestión de sesiones, credenciales y MFA (HU-21).
+
+- **Tecnología:** **Supabase Auth** — correo + contraseña para todos; segundo factor por código al correo (OTP) para Administrador y Secretaria (RNF-03). El rol vive en el perfil del usuario y alimenta las políticas RLS.
+
+#### Agente de IA *(Post-MVP)*
+
+Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acciones sugeridas. Consulta la capa de datos en modo solo lectura.
+
+- **Tecnología:** módulo `lib/ai/` con **interfaz propia que aísla al proveedor de LLM (aún sin decidir)** — el SDK del proveedor no se filtra al resto del código (RNF-12).
+
+#### Despliegue y operación *(MVP)*
+
+- **Tecnología:** **Vercel** (hosting, CDN, funciones serverless, cron) + monitoreo externo de *uptime* con verificación cada 5 min y alerta al equipo (RNF-06).
+
+---
+
+- ### Diagrama de componentes del sistema:
+
+
+<img width="1920" height="1080" alt="Untitled diagram-2026-08-05-201017" src="https://github.com/user-attachments/assets/c5c7bbb4-b88f-4fb1-8c5b-58e337706c96" />
+
+
+*Los componentes punteados en el diagrama (motor de alertas, cron, agente IA, proveedor LLM) son post-MVP.*
+
+#### Justificación del diseño
+
+**Por el tipo de aplicación.** Es una aplicación web transaccional de flujo de trabajo (workflow), de carga muy baja: ~10 usuarios, < 1 req/s sostenido. Un **monolito modular serverless** es la arquitectura correcta para esta escala: microservicios o colas de mensajería agregarían complejidad operativa sin ningún requisito que los justifique. La modularidad interna (workflow, documentos, alertas e IA como módulos separados) mantiene el código evolucionable sin pagar el costo de sistemas distribuidos.
+
+**Por los RNF prioritarios:**
+
+- **Trazabilidad (RNF-05)** — el motor de workflow es un componente propio y central, no un simple CRUD: toda mutación de estado pasa por él y queda auditada. Es la respuesta directa al problema de los cuadernos.
+- **Seguridad (RNF-03/04)** — la autorización se aplica en dos capas: la UI muestra a cada rol solo lo suyo, y RLS lo garantiza en la base de datos aunque hubiera un error en la aplicación. El MFA se limita a los roles de mayor privilegio para no sacrificar usabilidad de los operarios.
+- **Disponibilidad y redundancia (RNF-06/07)** — se delega en servicios gestionados con SLA (Vercel, Supabase): infraestructura autoreparable, backups diarios automáticos y monitoreo externo que avisa al equipo. Para un equipo estudiantil, operar servidores propios sería el mayor riesgo de disponibilidad, no una mejora.
+- **Usabilidad (RNF-08/09)** — al ser una única app Next.js responsive, celular y computador comparten el mismo código y comportamiento; Realtime permite que el tablero del administrador refleje la planta al instante sin que nadie recargue ni pregunte por WhatsApp.
+- **Mantenibilidad de la IA (RNF-12)** — el agente queda detrás de una interfaz propia y en modo solo lectura sobre los datos: decidir el proveedor de LLM después no bloquea nada del MVP.
+
+**Por el equipo y el contexto.** El stack (Next.js, Supabase, Vercel) es el que el equipo domina, tiene planes gratuitos que cubren las dimensiones del sistema con holgura, y permite entregar el MVP en el semestre concentrando el esfuerzo en el dominio (el flujo de Uniestilo) y no en infraestructura.
 ## 5. Diseño de Interfaces
 
 - ### Prototipo: 
