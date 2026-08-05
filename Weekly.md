@@ -1,172 +1,167 @@
 # Weekly
-
 <details>
-
 <summary>Weeklies - Sprint #0</summary>
 
 # Sprint #0
+
 ## Semana #1
 >> **Juan Sebastián Lizcano Urrea**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Jerónimo Campuzano**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Diaz**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Escobar**
->> * **What did you do the last week?**
->>   * Since this was the first week of the project, no previous work had been completed.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * Al ser la primera semana del proyecto, no se había realizado ningún trabajo previo.
 >>
->> * **What are you going to do this week?**
->>   * Help form the development team.
->>   * Participate in defining team roles and responsibilities.
->>   * Search for a suitable company and project to work on during the semester.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Ayudar a conformar el equipo de desarrollo.
+>>   * Participar en la definición de los roles y responsabilidades del equipo.
+>>   * Buscar una empresa y un proyecto adecuados para trabajar durante el semestre.
 >>
->> * **Did you encounter any obstacles along the way?**
->>   * Yes. I did not have direct contacts with companies that might be interested in collaborating on a software development project, which made finding a client more challenging.
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Sí. No tenía contactos directos con empresas que pudieran estar interesadas en colaborar en un proyecto de desarrollo de software, lo que dificultó encontrar un cliente.
 ---
 >> **Leidy Roldán**
->> * **What did you do the last week?**
->>   * Not applicable, as this was the first week of the project.
->> 
->> * **What are you going to do this week?**
->>   * Form the project team for the semester.
->>   * Propose and evaluate potential companies for the project.
->>   * Get to know each team member's experience, skills, and strengths to better organize the team's work.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * No aplica, ya que esta fue la primera semana del proyecto.
 >>
->> * **Did you encounter any obstacles along the way?**
->>    * The main challenge was not having potential company contacts to work with for the project.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Conformar el equipo de trabajo del proyecto para el semestre.
+>>   * Proponer y evaluar posibles empresas para el proyecto.
+>>   * Conocer la experiencia, habilidades y fortalezas de cada integrante para organizar mejor el trabajo del equipo.
+>>
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>    * El principal reto fue no contar con contactos de empresas potenciales con las cuales trabajar el proyecto.
 ---
 
 ## Semana #2
 >> **Juan Sebastián Lizcano Urrea**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Jerónimo Campuzano**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Diaz**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Escobar**
->> * **What did you do the last week?**
->>   * We successfully formed the team, assigned roles, and selected UniEstilos as the company for our semester project.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * Conformamos exitosamente el equipo, asignamos los roles y seleccionamos a UniEstilos como la empresa para nuestro proyecto del semestre.
 >>
->> * **What are you going to do this week?**
->>   * Meet with the company's representatives.
->>   * Gather information about their current workflow and business processes.
->>   * Understand the main problems and identify the project's initial requirements.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Reunirnos con los representantes de la empresa.
+>>   * Recopilar información sobre su flujo de trabajo actual y sus procesos de negocio.
+>>   * Comprender los principales problemas e identificar los requisitos iniciales del proyecto.
 >>
->> * **Did you encounter any obstacles along the way?**
->>   * No significant obstacles were encountered during this week.
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>   * No se presentaron obstáculos significativos durante esta semana.
 ---
 >> **Leidy Roldán**
->> * **What did you do the last week?**
->>   * The project team was formed.
->>   * We discussed different companies that could be selected for the project.
->>   * We chose a company to begin the information-gathering process.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * Se conformó el equipo de trabajo del proyecto.
+>>   * Discutimos diferentes empresas que podrían ser seleccionadas para el proyecto.
+>>   * Elegimos una empresa para iniciar el proceso de recolección de información.
 >>
->> * **What are you going to do this week?**
->>   * Meet with the company to learn about its operations, organizational structure, and main business processes.
->>   * Conduct independent research on the processes discussed during the meeting.
->>   * Gain a better understanding of the company's needs and requirements.
-
->> * **Did you encounter any obstacles along the way?**
->>   * Since we had little knowledge of the textile industry, understanding the company's workflow was challenging at first.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Reunirnos con la empresa para conocer su operación, su estructura organizacional y sus principales procesos de negocio.
+>>   * Realizar investigación independiente sobre los procesos tratados durante la reunión.
+>>   * Comprender mejor las necesidades y los requisitos de la empresa.
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Como teníamos poco conocimiento sobre la industria textil, entender el flujo de trabajo de la empresa fue difícil al principio.
 ---
 
 ## Semana #3
 >> **Juan Sebastián Lizcano Urrea**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Jerónimo Campuzano**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Diaz**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Escobar**
->> * **What did you do the last week?**
->>   * We held meetings with the company's representatives and obtained an initial understanding of their production workflow and the problems they currently face.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * Realizamos reuniones con los representantes de la empresa y obtuvimos una comprensión inicial de su flujo de producción y de los problemas que enfrentan actualmente.
 >>
->> * **What are you going to do this week?**
->>   * Meet with the company's owner to validate our understanding of the production process.
->>   * Refine the workflow based on his feedback.
->>   * Start writing user stories for each stage of the production process.
->>   * Contribute to the project's initial documentation by drafting sections such as the vision, target audience, and other general project information.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Reunirnos con el dueño de la empresa para validar nuestra comprensión del proceso de producción.
+>>   * Refinar el flujo de trabajo con base en su retroalimentación.
+>>   * Comenzar a escribir las historias de usuario para cada etapa del proceso de producción.
+>>   * Contribuir a la documentación inicial del proyecto redactando secciones como la visión, el público objetivo y otra información general del proyecto.
 >>
->> * **Did you encounter any obstacles along the way?**
->>   * No significant obstacles were encountered during this week.
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>   * No se presentaron obstáculos significativos durante esta semana.
 ---
 >> **Leidy Roldán**
->> * **What did you do the last week?**
->>   * We met with the company to gain a more detailed understanding of its workflow and the responsibilities of each department.
->>   * We identified the company's main needs and current challenges.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * Nos reunimos con la empresa para comprender con mayor detalle su flujo de trabajo y las responsabilidades de cada área.
+>>   * Identificamos las principales necesidades y los retos actuales de la empresa.
 >>
->> * **What are you going to do this week?**
->>   * Create process diagrams and workflow charts for each department.
->>   * Analyze the sequence of activities and validations involved in each process.
->>   * Identify the requirements and needs of each area more accurately.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Crear diagramas de procesos y flujogramas para cada área.
+>>   * Analizar la secuencia de actividades y validaciones que involucra cada proceso.
+>>   * Identificar con mayor precisión los requisitos y necesidades de cada área.
 >>
->> * **Did you encounter any obstacles along the way?**
->>   * Fully understanding the workflow of every department and identifying the business owner's main pain points in detail.
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>   * Comprender por completo el flujo de trabajo de cada área e identificar en detalle los principales puntos de dolor del dueño del negocio.
 ---
 
 ## Semana #4
 >> **Juan Sebastián Lizcano Urrea**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Jerónimo Campuzano**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Diaz**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Juan José Escobar**
->> * **What did you do the last week?**
->> * **What are you going to do this week?**
->> * **Did you encounter any obstacles along the way?**
+>> * **¿Qué hiciste la semana pasada?**
+>> * **¿Qué vas a hacer esta semana?**
+>> * **¿Encontraste algún obstáculo en el camino?**
 ---
 >> **Leidy Roldán**
->> * **What did you do the last week?**
->>   * We completed the collection and validation of the information provided by the company.
->>   * We analyzed the business processes to establish a solid foundation for planning the project's development.
+>> * **¿Qué hiciste la semana pasada?**
+>>   * Completamos la recolección y validación de la información suministrada por la empresa.
+>>   * Analizamos los procesos de negocio para establecer una base sólida en la planeación del desarrollo del proyecto.
 >>
->> * **What are you going to do this week?**
->>   * Organize all the collected information for the Sprint 0 deliverables.
->>   * Hold a final meeting with the company to define the project scope more clearly and present our initial development proposal.
->>   * Complete and organize each section required for the Sprint 0 submission.
+>> * **¿Qué vas a hacer esta semana?**
+>>   * Organizar toda la información recolectada para los entregables del Sprint 0.
+>>   * Realizar una reunión final con la empresa para definir con mayor claridad el alcance del proyecto y presentar nuestra propuesta inicial de desarrollo.
+>>   * Completar y organizar cada sección requerida para la entrega del Sprint 0.
 >>
->> * **Did you encounter any obstacles along the way?**
->>   * The main challenge was consolidating all the collected information and defining a realistic project scope that could be completed within the available time.
+>> * **¿Encontraste algún obstáculo en el camino?**
+>>   * El principal reto fue consolidar toda la información recolectada y definir un alcance realista que pudiera completarse en el tiempo disponible.
 ---
-
 </details>
-
-
