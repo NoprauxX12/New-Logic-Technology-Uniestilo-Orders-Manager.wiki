@@ -59,17 +59,57 @@ Durante todo el ciclo de vida de la orden, el administrador puede consultar un t
 
 <img width="1619" height="720" alt="to_be_2" src="https://github.com/user-attachments/assets/9f77e24b-571f-4275-b84f-03dd8a0e1903" />
 
-- ### Acuerdos con el cliente:
+- ### Evidencias de ceremonias:
 
-El desarrollo del sistema para UniEstilos se realiza en el marco de la asignatura Proyecto de Ingeniería de Software, con fines académicos y sin costo durante el semestre. El alcance corresponde a lo definido en el levantamiento de requisitos: gestión centralizada de órdenes, trazabilidad por etapas, roles y permisos, documentación y evidencias por pedido, notificaciones, tablero de seguimiento y el asistente de IA para consultas y reportes.
+## Evidencia 1 – Reunión de levantamiento de información
 
-Por su parte, UniEstilos se compromete a facilitar la información necesaria durante el levantamiento de requisitos, designar un representante que atienda las consultas del equipo a lo largo del proyecto, y brindar retroalimentación oportuna sobre el funcionamiento del software a medida que avanza el desarrollo.
+Fecha: 22 de julio de 2026
 
-Al finalizar el desarrollo, UniEstilos tendrá un período de prueba de algunas semanas para usar el sistema en su operación real e integrarlo a su flujo de trabajo. Durante ese tiempo el equipo estará disponible para corregir errores y resolver dudas sobre lo entregado dentro del alcance acordado; solicitudes de funcionalidades nuevas se evaluarán aparte y no hacen parte de esta corrección.
+### Descripción de la reunión:
 
-Terminado el período de prueba, cualquier soporte adicional, mantenimiento o nuevas funcionalidades pasan a ser un servicio pagado, acordado por separado — este es el punto donde el proyecto podría recibir financiación. Hasta ahí, todo el desarrollo es gratuito por ser parte del curso.
+Se realizó la reunión de inicio con la empresa Uniestilo, ubicada en Marinilla, liderada por la señora Laura, hija del propietario de la empresa, el señor Néstor.
 
-Dos aclaraciones importantes: si el sistema se despliega en un servidor o servicio contratado por UniEstilos (por ejemplo un VPS con Odoo), el equipo no responde por fallas del proveedor de hosting, cortes de energía o de Internet, ni por daños físicos del servidor; y una vez cerrado el proyecto, UniEstilos es responsable de mantener sus propias copias de seguridad, salvo que contrate un servicio de mantenimiento posterior. El código y la documentación quedan para uso de UniEstilos, y el equipo conserva el derecho de usarlos como evidencia académica sin divulgar información confidencial de la empresa.
+Durante la sesión se presentó la empresa, su actividad principal dentro del sector de confección y el contexto general de su operación. Se explicó el funcionamiento actual de la empresa, haciendo énfasis en la gestión manual de los pedidos y en la forma en que estos avanzan a través de las diferentes etapas del proceso productivo.
+
+Esta reunión permitió al equipo obtener una visión general del negocio, comprender la estructura básica de la organización y conocer el contexto sobre el cual se desarrollará el proyecto.
+
+<img width="799" height="448" alt="image" src="https://github.com/user-attachments/assets/5432938c-fd7b-4fc5-bd48-0d6ec56dc2a6" />
+
+
+## Evidencia 2 – Reunión de análisis del proceso de negocio
+
+Fecha: 27 de julio de 2026
+
+### Descripción de la reunión:
+
+En esta sesión se profundizó en el flujo de trabajo de cada una de las áreas involucradas en el proceso de confección.
+
+La empresa explicó detalladamente cómo se gestionan actualmente los pedidos y las principales dificultades que enfrentan, destacando que el señor Néstor es quien concentra toda la información relacionada con el estado de cada pedido y el seguimiento del proceso productivo.
+
+También se explicó el proceso de distribución de telas e insumos hacia los talleres satélite, conformados principalmente por madres cabeza de hogar, quienes realizan gran parte de la confección de las prendas antes de devolverlas a la empresa para continuar con las etapas posteriores del proceso.
+
+Como resultado de esta reunión, el equipo logró comprender con mayor detalle las funciones de cada área, el flujo operativo de la empresa y las principales oportunidades de mejora que podrían abordarse mediante el desarrollo del sistema.
+
+<img width="793" height="447" alt="image" src="https://github.com/user-attachments/assets/3a374d2e-1bb5-4c4b-b16a-0ae6e602628e" />
+
+## Evidencia 3 – Validación del proceso y levantamiento de requisitos
+
+Fecha: 29 de julio de 2026
+
+### Descripción de la reunión:
+
+Durante esta reunión el equipo presentó a la empresa el diagrama de flujo elaborado a partir de la información recopilada en las sesiones anteriores.
+
+El señor Néstor y la señora Laura realizaron observaciones y correcciones al flujo propuesto, permitiendo validar cada una de las actividades y asegurar que el proceso representara de manera fiel la operación real de la empresa.
+
+Posteriormente, se realizó un análisis conjunto de cada etapa del proceso con el objetivo de identificar los requisitos funcionales y las necesidades específicas de cada área. Se discutieron aspectos relacionados con la gestión de los talleres satélite, el seguimiento de los pedidos y la información que el sistema debería proporcionar para facilitar el control de la producción.
+
+Adicionalmente, se definieron los diferentes perfiles de usuario y los permisos que tendrá cada área dentro de la aplicación. Se estableció que el señor Néstor contará con una visión integral del proceso, permitiéndole monitorear el estado de cada pedido, identificar retrasos, detectar inconvenientes durante la producción y realizar un seguimiento más eficiente de toda la operación.
+
+Como resultado de esta reunión, se consolidó el alcance funcional inicial del sistema y se obtuvieron los insumos necesarios para la definición de los requisitos del Sprint 0.
+
+<img width="802" height="463" alt="image" src="https://github.com/user-attachments/assets/1ed52204-0ff3-4091-8738-667bab7c490f" />
+
 
 - ### Glosario de términos:
 
