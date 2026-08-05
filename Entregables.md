@@ -61,7 +61,15 @@ Durante todo el ciclo de vida de la orden, el administrador puede consultar un t
 
 - ### Acuerdos con el cliente:
 
+El desarrollo del sistema para UniEstilos se realiza en el marco de la asignatura Proyecto de Ingeniería de Software, con fines académicos y sin costo durante el semestre. El alcance corresponde a lo definido en el levantamiento de requisitos: gestión centralizada de órdenes, trazabilidad por etapas, roles y permisos, documentación y evidencias por pedido, notificaciones, tablero de seguimiento y el asistente de IA para consultas y reportes.
 
+Por su parte, UniEstilos se compromete a facilitar la información necesaria durante el levantamiento de requisitos, designar un representante que atienda las consultas del equipo a lo largo del proyecto, y brindar retroalimentación oportuna sobre el funcionamiento del software a medida que avanza el desarrollo.
+
+Al finalizar el desarrollo, UniEstilos tendrá un período de prueba de algunas semanas para usar el sistema en su operación real e integrarlo a su flujo de trabajo. Durante ese tiempo el equipo estará disponible para corregir errores y resolver dudas sobre lo entregado dentro del alcance acordado; solicitudes de funcionalidades nuevas se evaluarán aparte y no hacen parte de esta corrección.
+
+Terminado el período de prueba, cualquier soporte adicional, mantenimiento o nuevas funcionalidades pasan a ser un servicio pagado, acordado por separado — este es el punto donde el proyecto podría recibir financiación. Hasta ahí, todo el desarrollo es gratuito por ser parte del curso.
+
+Dos aclaraciones importantes: si el sistema se despliega en un servidor o servicio contratado por UniEstilos (por ejemplo un VPS con Odoo), el equipo no responde por fallas del proveedor de hosting, cortes de energía o de Internet, ni por daños físicos del servidor; y una vez cerrado el proyecto, UniEstilos es responsable de mantener sus propias copias de seguridad, salvo que contrate un servicio de mantenimiento posterior. El código y la documentación quedan para uso de UniEstilos, y el equipo conserva el derecho de usarlos como evidencia académica sin divulgar información confidencial de la empresa.
 
 - ### Glosario de términos:
 
