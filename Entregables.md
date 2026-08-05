@@ -144,7 +144,7 @@ Como resultado de esta reunión, se consolidó el alcance funcional inicial del 
 
 La información fue recopilada mediante reuniones con el cliente, análisis del proceso actual, elaboración de diagramas de flujo y validación conjunta de la información obtenida. A partir de estas actividades se identificaron las necesidades del negocio y los requisitos funcionales iniciales que deberá cubrir la solución propuesta.
 
-## Técnicas de elicitación utilizadas
+- ## Técnicas de elicitación utilizadas
 
 Para recopilar, analizar y validar la información proporcionada por la empresa se utilizaron diferentes técnicas de elicitación de requerimientos.
 
@@ -158,7 +158,7 @@ Para recopilar, analizar y validar la información proporcionada por la empresa 
 
 Las técnicas utilizadas permitieron obtener la información de manera progresiva. Inicialmente se conoció el contexto general de la empresa; posteriormente se profundizó en cada una de las etapas del proceso y, finalmente, se validó la información con el cliente para identificar los requisitos de la solución.
 
-## Participantes en el proceso de elicitación
+- ## Participantes en el proceso de elicitación
 
 En las actividades de elicitación participaron representantes de la empresa Uniestilo y los integrantes del equipo encargado del desarrollo del proyecto.
 
@@ -179,8 +179,14 @@ En las actividades de elicitación participaron representantes de la empresa Uni
 | **RF-05** | Gestión de despacho | Administrar las actividades finales del proceso, incluyendo marcación, terminación, documentación de despacho y facturación. | HU-12, HU-13, HU-19, HU-20 |
 | **RF-06** | Tablero de seguimiento | Visualizar el estado de todas las órdenes, consultar su avance, mostrar alertas y permitir consultas mediante un asistente en lenguaje natural. | HU-14, HU-15, HU-21 | 
 | **RF-07** | Gestión de usuarios y permisos | Controlar el acceso al sistema mediante autenticación y permisos según el rol de cada usuario. | HU-16, HU-17 | 
+
 - ### Análisis de la competencia:
 
+| Aplicación | Empresa | Costo aproximado | Funcionalidades principales | Diferenciador frente a la solución propuesta |
+|:-----------|:--------|:----------------:|:----------------------------|:--------------------------------------------|
+| **Odoo Manufacturing (MRP)** | Odoo S.A. | Desde **USD 31.10 por usuario/mes** (dependiendo del plan) | Gestión de órdenes de producción, inventario, compras, fabricación, reportes y planificación de recursos. | Es una plataforma ERP muy completa, pero requiere configurar numerosos módulos. La solución propuesta estará enfocada exclusivamente en el proceso de confección de Uniestilo, evitando funcionalidades innecesarias y adaptándose completamente a su flujo de trabajo. |
+| **Katana Cloud Inventory** | Katana Technologies | Desde **USD 179 por mes** | Control de producción, inventario, órdenes de fabricación, materias primas y seguimiento del proceso productivo. | Está orientado a empresas manufactureras de diferentes sectores. El sistema propuesto incorpora el manejo específico de talleres satélite, el seguimiento detallado por áreas y los procesos particulares utilizados por Uniestilo. |
+| **MRPeasy** | MRPeasy | Desde **USD 49 por usuario/mes** | Planeación de producción, órdenes de trabajo, inventario, compras, ventas y reportes. | Aunque ofrece herramientas de manufactura muy completas, su funcionamiento es genérico. La propuesta desarrollada estará diseñada específicamente para las necesidades identificadas durante la elicitación de requerimientos con Uniestilo, incluyendo el seguimiento personalizado de pedidos y la gestión de usuarios según el flujo operativo de la empresa. |
 ---
 
 ## 3. User Story Mapping y Backlog del Producto
