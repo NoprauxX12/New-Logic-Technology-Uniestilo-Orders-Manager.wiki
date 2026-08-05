@@ -8,7 +8,7 @@
 
 - ### Descripción del problema y su solución software:
 
-UniEstilos es una empresa dedicada a la confección de prendas textiles que actualmente gestiona gran parte de sus procesos mediante documentos físicos, hojas de cálculo y comunicación verbal entre las diferentes áreas de trabajo. Esta forma de operar genera dificultades para conocer el estado real de cada pedido, realizar seguimiento a las actividades pendientes, mantener la trazabilidad de las órdenes y coordinar eficientemente el trabajo entre los distintos responsables del proceso productivo.
+UniEstilo es una empresa dedicada a la confección de prendas textiles que actualmente gestiona gran parte de sus procesos mediante documentos físicos, hojas de cálculo y comunicación verbal entre las diferentes áreas de trabajo. Esta forma de operar genera dificultades para conocer el estado real de cada pedido, realizar seguimiento a las actividades pendientes, mantener la trazabilidad de las órdenes y coordinar eficientemente el trabajo entre los distintos responsables del proceso productivo.
 
 La información relacionada con cada pedido se encuentra distribuida entre diferentes personas, archivos y medios de comunicación, lo que incrementa la dependencia del administrador de la empresa, quien concentra gran parte del conocimiento sobre el estado de las órdenes. Como consecuencia, la empresa presenta dificultades para identificar retrasos, priorizar pedidos, detectar inconsistencias y acceder rápidamente a información confiable para la toma de decisiones.
 
