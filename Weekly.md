@@ -250,8 +250,17 @@
 > **Juan José Escobar**
 >
 > * **¿Qué hiciste la semana pasada?**
+>   * Nos reunimos con el gerente de la empresa para validar el flujo de producción que habíamos identificado.
+>   * Refiné el proceso de negocio con base en sus observaciones y continué participando en el levantamiento de requisitos.
+>   * Además, colaboré en la documentación inicial del proyecto redactando secciones como la visión, el público objetivo y otras generalidades del producto.
+>
 > * **¿Qué vas a hacer esta semana?**
+>   * Continuar con la documentación correspondiente al Sprint 0.
+>   * Redactar el acuerdo de colaboración con el cliente, definiendo el alcance del proyecto, los entregables, el período de pruebas y las condiciones del soporte posterior al curso.
+>   * Completar las generalidades del proyecto, incluyendo la descripción del problema, el público objetivo, el proceso de interacción y el glosario de términos.
+>
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos técnicos importantes. El principal reto fue consolidar toda la información obtenida durante las reuniones con la empresa y definir de manera clara el tipo de acuerdo que se establecerá para el soporte una vez finalice el proyecto académico.
 
 ---
 
