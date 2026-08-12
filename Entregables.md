@@ -339,7 +339,7 @@ El MVP cubre el objetivo central del proyecto: **que cualquier persona de la emp
 | **Alerta** | Notificación **persistente** con destinatario y estado de atención (pendiente/atendida). Dos tipos: falta de tela (HU-06) y proximidad a fecha de entrega (HU-20). Persistente porque HU-07 exige verla en el tablero hasta que se resuelva |
 
 #### Diagrama entidad–relación
-<img width="8192" height="2777" alt="Untitled diagram-2026-08-05-201022" src="https://github.com/user-attachments/assets/ba042c66-ea71-490d-b236-9d8ea7279504" />
+<img width="1920" height="1080" alt="Untitled diagram-2026-08-05-201022" src="https://github.com/user-attachments/assets/ba042c66-ea71-490d-b236-9d8ea7279504" />
 
 
 
