@@ -1,9 +1,62 @@
 # Weekly
 
-<details>
-<summary><b>Weeklies - Sprint #0</b></summary>
+<!--
 
-## Sprint #0
+### Semana #
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+-->
+
+<details>
+<summary><b>Weeklies </b></summary>
+
 
 ### Semana #1
 
@@ -275,5 +328,131 @@
 >   * Completar y organizar cada sección requerida para la entrega del Sprint 0.
 > * **¿Encontraste algún obstáculo en el camino?**
 >   * El principal reto fue consolidar toda la información recolectada y definir un alcance realista que pudiera completarse en el tiempo disponible.
+
+---
+
+### Semana #5
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Redefinió el mockup del sistema con base en la retroalimentación recibida.
+>   * Consolidó la información necesaria para los entregables correspondientes al Sprint 1.
+> * **¿Qué vas a hacer esta semana?**
+>   * Revisar la compatibilidad de Next.js con otras herramientas de desarrollo frontend.
+>   * Analizar cómo implementar la arquitectura Modelo-Vista-Controlador (MVC) utilizando las tecnologías seleccionadas para el proyecto.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Es necesario profundizar en el conocimiento de las herramientas frontend compatibles con Next.js para seleccionar las más adecuadas para el proyecto.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>    * Participó en la planeación y selección del stack tecnológico que se utilizará en el proyecto.
+>    * Estructuró la wiki del proyecto con el propósito de centralizar la documentación.
+>    * Apoyó la definición de los requerimientos no funcionales del sistema.
+> * **¿Qué vas a hacer esta semana?**
+>    * Planear y definir con mayor detalle la arquitectura del sistema, tomando como referencia el modelo MVC.
+>    * Distribuir las tareas iniciales entre los integrantes del equipo.
+>    * Establecer las reglas y convenciones de desarrollo que se aplicarán durante el proyecto.
+> * **¿Encontraste algún obstáculo en el camino?**
+>    * Se presentaron dudas al momento de determinar cuál arquitectura sería la más adecuada para las necesidades y características del proyecto.
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>    * Priorizó el backlog mediante el método MoSCoW y distribuyó las historias de usuario entre los tres sprints de desarrollo.
+>    * Detalló la planeación del Sprint 1, incluyendo los criterios de aceptación, la estimación en puntos de historia y el responsable de cada una de las ocho historias.
+>    * Registró el backlog como issues en GitHub, organizándolo mediante épicas, milestones y responsables.
+>    * Presentó a la cliente la arquitectura y el stack tecnológico propuestos para la construcción del sistema.
+> * **¿Qué vas a hacer esta semana?**
+>    * Socializar con los demás integrantes del equipo los requisitos, las historias de usuario y sus respectivos criterios de aceptación.
+>    * Asegurar que todos comprendan las funcionalidades que deben desarrollarse durante el primer sprint.
+> * **¿Encontraste algún obstáculo en el camino?**
+>    * No se presentaron obstáculos durante la semana.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>    * Redactó el acuerdo de colaboración con la cliente, definiendo el alcance del proyecto, los entregables, el periodo de pruebas y las condiciones del soporte posterior al curso.
+>    * Completó las generalidades del proyecto, incluyendo la descripción del problema, el público objetivo, el proceso de interacción y el glosario de términos.
+>    * Finalizó la organización de la información del Sprint 0 para su presentación.
+> * **¿Qué vas a hacer esta semana?**
+>    * Investigar el funcionamiento y la implementación de la arquitectura MVC propuesta para el proyecto.
+>    * Evaluar su compatibilidad y efectividad al utilizar Next.js y Docker, con el propósito de prevenir dificultades durante el desarrollo.
+> * **¿Encontraste algún obstáculo en el camino?**
+>    * Aún no se cuenta con un dominio completo de la arquitectura propuesta, especialmente en relación con el desarrollo del backend utilizando Next.js.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>    * Organizó la información recolectada para preparar los entregables del Sprint 0.
+>    * Completó y estructuró cada una de las secciones requeridas para la entrega.
+>    * Apoyó la consolidación de la documentación necesaria para finalizar el Sprint 0.
+> * **¿Qué vas a hacer esta semana?**
+>    * Participar en una reunión con el equipo para definir la arquitectura que se utilizará en el sistema.
+>    * Establecer junto con los compañeros la metodología y la dinámica de trabajo que se aplicarán durante el desarrollo del proyecto.
+>    * Familiarizarse con las tecnologías seleccionadas y con las responsabilidades asignadas para el primer sprint.
+> * **¿Encontraste algún obstáculo en el camino?**
+>    * El principal reto es la falta de experiencia con algunos de los frameworks, lenguajes y herramientas que se utilizarán en el desarrollo. Para superarlo, será necesario estudiar las tecnologías seleccionadas y apoyarse en el conocimiento de los demás integrantes del equipo.
+
+---
+
+### Semana #6
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
 
 </details>
