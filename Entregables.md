@@ -441,6 +441,73 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
 
 <!-- # Sprint 1 -->
 
+<details>
+
+<summary>Entregable - Sprint #1</summary>
+
+# Sprint 1
+
+## 1. Caso de Negocio
+
+- ### Sección 1. Descripción del Negocio
+  - #### Descripción del Negocio:
+    _(Descripción breve del negocio: organización, proceso e información relevante para el desarrollo del producto)_
+  - #### Misión y Visión:
+    _(Dirección a largo plazo del negocio; coherencia con la solución propuesta y claridad de la propuesta de valor)_
+
+- ### Sección 2. Análisis del Mercado
+  - #### Investigación de Mercado:
+    _(Qué otras soluciones similares existen ya en el mercado; fuentes fiables y actualizadas)_
+  - #### Segmentación del Mercado:
+    _(Segmentos de mercado específicos y sus necesidades particulares)_
+  - #### Clientes Objetivo:
+    _(Quiénes preferirían esta solución sobre la competencia, y por qué)_
+
+- ### Sección 3. Producto o Servicio
+  - #### Descripción del Producto / Servicio:
+    _(Características y funcionalidades; cómo resuelve el problema del cliente)_
+  - #### Propuesta de Valor:
+    _(Beneficios clave conectados con las épicas e historias de usuario)_
+
+## 2. Casos de Prueba
+
+- ### Diseño de Casos de Prueba:
+  _(HU del Sprint 1 con sus CA y CP asociados en la herramienta de gestión; mínimo 2 CP por HU — happy path y flujo alternativo)_
+- ### Ejecución de las Pruebas y Reporte de Errores:
+  _(Evidencia de ejecución de los casos de prueba; bugs reportados en la herramienta de gestión)_
+- ### Conexión HU-CA-CP-Errores:
+  _(Trazabilidad entre historias de usuario, criterios de aceptación, casos de prueba y errores)_
+
+## 3. Calidad del Software
+
+- ### Estándares de Nombramiento:
+  _(Estándar seguido, justificación y referencias)_
+- ### Análisis Estático de Código:
+  _(Herramienta(s) usada(s), configuración y justificación)_
+- ### Extras
+  - #### Branching Strategy:
+    _(Estrategia de Git usada — GitFlow, GitHub Flow, Trunk Based, etc. — y justificación)_
+  - #### Pipeline de Integración Continua:
+    _(Automatización de calidad conectada al repo; bloqueo de merge sin pipeline "green" y aprobación de pares)_
+  - #### Análisis de Vulnerabilidades de Seguridad:
+    _(Herramienta(s) usada(s) y hallazgos, si aplica)_
+
+## 4. Desarrollo de Código (MVP Sprint 1)
+
+- ### Cumplimiento Funcional:
+  _(HU planeadas para el Sprint 1 implementadas en el MVP)_
+
+## 5. Sustentación
+
+- ### Video de la Review:
+  _(Enlace al video — sprint goal, avances y pendientes, máx. ~15 min)_
+- ### Acta de la Review y Compromisos:
+  _(Enlace al acta subida al repositorio)_
+
+</details>
+
+---
+
 <!-- # Sprint 2 -->
 
 <!-- # Sprint 3 -->
