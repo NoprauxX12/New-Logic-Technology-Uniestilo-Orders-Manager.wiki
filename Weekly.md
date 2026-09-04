@@ -52,10 +52,12 @@
 >
 > * **¿Encontraste algún obstáculo en el camino?**
 
+---
+
 -->
 
 <details>
-<summary><b>Weeklies </b></summary>
+<summary><b>Weeklies - Sprint 0</b></summary>
 
 
 ### Semana #1
@@ -329,7 +331,12 @@
 > * **¿Encontraste algún obstáculo en el camino?**
 >   * El principal reto fue consolidar toda la información recolectada y definir un alcance realista que pudiera completarse en el tiempo disponible.
 
+</details>
+
 ---
+
+<details>
+<summary><b>Weeklies - Sprint 1</b></summary>
 
 ### Semana #5
 
@@ -454,5 +461,110 @@
 >
 > * **¿Encontraste algún obstáculo en el camino?**
 
+---
+
+### Semana 7
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+### Semana 8
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
 
 </details>
