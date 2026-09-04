@@ -463,7 +463,7 @@
 
 ---
 
-### Semana 7
+### Semana #7
 
 > **Juan Sebastián Lizcano Urrea**
 >
@@ -515,7 +515,7 @@
 
 ---
 
-### Semana 8
+### Semana #8
 
 > **Juan Sebastián Lizcano Urrea**
 >
