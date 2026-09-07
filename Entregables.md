@@ -480,17 +480,21 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
 
 ## 3. Calidad del Software
 
+La documentación completa, con justificación de cada decisión y sus referencias, está en la wiki: [Guía de Estilos de Programación](https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Gu%C3%ADa-de-Estilos-de-Programaci%C3%B3n).
+
 - ### Estándares de Nombramiento:
-  _(Estándar seguido, justificación y referencias)_
+  El proyecto no define un estándar propio, sino que adopta las convenciones oficiales de cada tecnología usada (React, TypeScript, PostgreSQL/Supabase) y solo agrega una regla propia para el idioma de los identificadores (español, sin tildes ni eñes, por ser el vocabulario real del taller). Cubre nombramiento de componentes, funciones, hooks, tipos, carpetas, variables de entorno, tablas/columnas SQL y ramas/commits de Git, cada uno con su justificación y referencia a la documentación oficial correspondiente.
+
 - ### Análisis Estático de Código:
-  _(Herramienta(s) usada(s), configuración y justificación)_
+  Se usa ESLint 9 (flat config) con los presets `eslint-config-next/core-web-vitals` y `eslint-config-next/typescript`, más TypeScript en modo strict, con las reglas `no-explicit-any` y `ban-ts-comment` en nivel error. Prettier se encarga del formato (incluyendo el orden de clases de Tailwind), separando "qué tan bien está escrito el código" (ESLint) de "cómo se ve" (Prettier). Ambas corren en tres momentos: al guardar en el editor, en pre-commit vía Husky + lint-staged, y como paso obligatorio del pipeline de CI.
+
 - ### Extras
   - #### Branching Strategy:
-    _(Estrategia de Git usada — GitFlow, GitHub Flow, Trunk Based, etc. — y justificación)_
+    El equipo sigue un Git Flow simplificado: dos ramas de larga vida (`main` para producción, `develop` para integración del sprint) y una rama efímera por historia de usuario (`feature/HU-XX-...`, `fix/HU-XX-...`), con merge a `develop` por squash y de `develop` a `main` por merge commit en cada cierre de sprint. La decisión completa, con alternativas consideradas, está en `docs/adr/0002-flujo-de-ramas-main-develop.md`.
   - #### Pipeline de Integración Continua:
-    _(Automatización de calidad conectada al repo; bloqueo de merge sin pipeline "green" y aprobación de pares)_
+    GitHub Actions (`.github/workflows/ci.yml`) corre en cada pull request y push a `develop`/`main`: instalación, `format:check`, `lint`, `typecheck`, tests y build de producción, en ese orden. Un ruleset de GitHub bloquea el merge a ambas ramas mientras el pipeline no esté en verde, falte al menos una aprobación de otra persona, o queden hilos de revisión sin resolver.
   - #### Análisis de Vulnerabilidades de Seguridad:
-    _(Herramienta(s) usada(s) y hallazgos, si aplica)_
+    Pendiente por implementar: la propia guía identifica como siguiente paso agregar Dependabot y CodeQL para cubrir el análisis de vulnerabilidades de dependencias, algo que hoy ninguna herramienta del proyecto revisa.
 
 ## 4. Desarrollo de Código (MVP Sprint 1)
 
