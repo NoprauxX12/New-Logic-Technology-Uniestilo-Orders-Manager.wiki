@@ -476,9 +476,38 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
 
 - ### Sección 3. Producto o Servicio
   - #### Descripción del Producto / Servicio:
-    _(Características y funcionalidades; cómo resuelve el problema del cliente)_
+    La solución propuesta es una plataforma web para gestionar y hacer seguimiento a las órdenes de producción de UniEstilo. Su propósito es centralizar en un mismo lugar la información que actualmente se encuentra distribuida entre documentos físicos, hojas de cálculo, conversaciones de WhatsApp y el conocimiento de diferentes personas de la empresa.
+
+    El producto de software apoya la prestación del servicio de confección que UniEstilo ofrece a otras empresas. También facilita la distribución y el movimiento de telas, insumos, lotes y prendas entre la planta de UniEstilo, sus diferentes áreas de trabajo y los talleres satélite encargados de realizar parte de la confección. Aunque el sistema no transporta directamente estos bienes, sí permite registrar y hacer seguimiento a las entregas y recepciones que ocurren durante el proceso productivo.
+
+    La plataforma permitirá registrar cada orden con la información del cliente, las prendas solicitadas, cantidades, tallas, fechas y observaciones. A medida que la orden avance por las áreas de corte, logística, talleres satélite, marcación, terminación y despacho, los responsables podrán registrar la finalización de las actividades correspondientes a su trabajo.
+
+    Cada avance conservará la fecha, la hora y la persona que realizó la marcación. Esto permitirá consultar el recorrido de una orden, identificar la etapa en la que se encuentra y conocer cuáles actividades siguen pendientes, evitando que el seguimiento dependa únicamente de llamadas, mensajes o consultas al propietario de la empresa.
+
+    La solución también contará con un tablero general para visualizar el estado de las órdenes y detectar aquellas que requieren atención. En versiones posteriores se incorporarán funcionalidades relacionadas con alertas, gestión de documentos, control de acceso según el rol y consultas mediante un asistente de inteligencia artificial. Este asistente tendrá una función informativa y no tomará decisiones ni modificará las órdenes.
+
+    Para la primera versión del producto, correspondiente al Sprint 1, se implementará el recorrido básico de una orden de principio a fin: su registro, la finalización del corte, el despacho de prendas a un taller satélite, la confirmación de su retorno, la llegada a marcación, la preparación para el despacho y el cierre de la orden. Los avances realizados durante este proceso podrán consultarse en el tablero del sistema.
+
+    De esta manera, el producto responde al principal problema identificado en UniEstilo: la dificultad para conocer de forma rápida y confiable el estado real de cada pedido. Al centralizar la información y registrar cada cambio, la empresa podrá tener mayor trazabilidad, reducir la dependencia de la memoria de una sola persona y mejorar la coordinación entre sus áreas y talleres satélite.
+
   - #### Propuesta de Valor:
-    _(Beneficios clave conectados con las épicas e historias de usuario)_
+     La plataforma ofrece a UniEstilo una forma sencilla y adaptada a su propio proceso de confección para saber en qué etapa se encuentra cada orden, qué actividades ya fueron realizadas, cuáles siguen pendientes y quién registró cada avance.
+
+    A diferencia de una solución empresarial genérica, el sistema se construye a partir del flujo de trabajo real de UniEstilo, incluyendo la participación de sus áreas internas y de los talleres satélite. Esto permite que la empresa digitalice su proceso sin tener que adaptarse a una herramienta compleja o alejada de su forma de trabajar.
+
+    La propuesta de valor se relaciona con las épicas definidas en el backlog de la siguiente manera:
+
+    - **Registro:** centraliza la información de las órdenes, los clientes y las prendas desde el inicio del proceso.
+    - **Producción:** permite seguir el avance de las órdenes por corte, logística y talleres satélite, conservando la trazabilidad de cada actividad.
+    - **Despacho:** registra la llegada de las prendas a marcación, su preparación final y el cierre de la orden.
+    - **Tablero:** proporciona una visión general y actualizada del estado de los pedidos, sus avances y actividades pendientes.
+    - **Acceso:** busca que cada persona ingrese con su propio usuario y consulte o actualice únicamente la información correspondiente a su rol.
+    - **Diseño:** permitirá gestionar la programación y las fichas técnicas necesarias para fabricar las prendas.
+    - **Telas:** permitirá controlar la llegada y disponibilidad de los materiales necesarios para iniciar la producción.
+
+    Estas épicas se desarrollan mediante historias de usuario que representan acciones reales del personal de UniEstilo. Por ejemplo, registrar una orden, marcar el corte como completado, registrar el despacho hacia un taller, confirmar el retorno de las prendas, marcar su llegada a marcación y consultar todos estos avances desde el tablero.
+
+    Los beneficios principales de la solución son centralizar la información, mantener la trazabilidad de las órdenes, mejorar la coordinación entre las áreas y los talleres satélite, disminuir el uso de documentos físicos y mensajes dispersos, facilitar la detección de actividades pendientes y reducir la dependencia del propietario para conocer el estado de la producción.
 
 ## 2. Casos de Prueba
 
