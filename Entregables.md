@@ -450,11 +450,22 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
 ## 1. Caso de Negocio
 
 - ### Sección 1. Descripción del Negocio
-  - #### Descripción del Negocio:
-    _(Descripción breve del negocio: organización, proceso e información relevante para el desarrollo del producto)_
-  - #### Misión y Visión:
-    _(Dirección a largo plazo del negocio; coherencia con la solución propuesta y claridad de la propuesta de valor)_
 
+  - #### Descripción del Negocio:
+
+    Uniestilo S.A.S. es una empresa de confección textil de Marinilla, Antioquia, con una planta de unas quince personas. Produce por encargo para otras empresas —no vende al consumidor final— y sus clientes llegan por redes sociales y por recomendación de clientes anteriores. Los pedidos van desde dotaciones de un centenar de prendas hasta lotes de dos mil o más, que exigen semanas de programación previa.
+
+    La confección se reparte entre un taller propio pequeño en planta y una red de talleres satélite: mujeres, en su mayoría madres cabeza de hogar, que cosen desde su casa siguiendo la ficha técnica y a las que se les paga por prenda confeccionada. La empresa no mantiene inventario de telas: las compra pedido por pedido, a propósito, para no asumir el costo de almacenarlas. Como la tela es cerca del 60 % del costo de una prenda y conseguirla puede tomar hasta dos meses, su disponibilidad es lo que gobierna el calendario de toda la producción.
+
+    Un pedido recorre trece etapas y pasa por siete u ocho personas —recepción de la orden, validación de telas e insumos, diseño, corte, logística, confección, terminación y facturación—. Cada entrega entre áreas es hoy una hoja que cambia de manos, el seguimiento de los talleres ocurre por WhatsApp, y la factura se genera en el software de un proveedor externo.
+
+  - #### Misión y Visión:
+
+    **Misión.** Confeccionar prendas por encargo para empresas, cumpliendo la fecha pactada y sosteniendo la calidad pedido a pedido, a través de una red de talleres satélite que genera trabajo desde el hogar en el Oriente antioqueño.
+
+    **Visión.** Ser una confección de referencia en la región por su cumplimiento, capaz de crecer en volumen y en número de clientes sin que el control de la producción siga dependiendo de que una sola persona lleve el estado de todo en la cabeza.
+
+    La solución propuesta se alinea con esa dirección en un punto concreto: hoy el techo de crecimiento de Uniestilo no es su capacidad de producir, sino su capacidad de hacerle seguimiento a lo que produce. El estado real de cada orden vive en la memoria del dueño y en hojas que circulan entre áreas, de modo que aceptar más pedidos aumenta la carga sobre la única persona que tiene el panorama completo. La propuesta de valor del sistema es exactamente esa: que cualquiera pueda saber en qué va cualquier orden sin tener que preguntarle a nadie, y que el dueño recupere para decisiones de negocio el tiempo que hoy gasta en averiguar en qué va cada pedido.
 - ### Sección 2. Análisis del Mercado
   - #### Investigación de Mercado:
     _(Qué otras soluciones similares existen ya en el mercado; fuentes fiables y actualizadas)_
