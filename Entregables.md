@@ -471,7 +471,7 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
      El mercado relevante no es "el software de gestión" en general, sino un nicho estrecho: **sistemas de seguimiento de órdenes de producción y trazabilidad de proceso para empresas de confección de menos de 50 empleados, que trabajan contra orden de cliente, tercerizan parte de la producción en talleres satélite y cuyo personal de planta tiene baja alfabetización digital.** No se quiso hacer tan enfocado en el entorno textil.
 Esa delimitación es la que hace visible el vacío: las soluciones existentes atienden bien el eje "moda" o el eje "manufactura", pero casi ninguna atiende a la vez el tamaño, el modelo de taller satélite y la restricción de usabilidad.
 
- ##### Tamaño y dinámica del mercado
+- ##### Tamaño y dinámica del mercado
 **Colombia.** El sector textil-confección aporta cerca del **9,4 % del PIB industrial** y emplea a unas **600.000 personas**. Se registran más de **35.000 empresas dedicadas a la confección** y más de 7.000 a la producción textil (ProColombia, datos 2021). Las exportaciones llegaron a **US$962,6 millones** entre enero y noviembre de 2022, con un alza del 6,5 % interanual.
  **Antioquia — el mercado natural del proyecto.** El **Clúster Moda y Fabricación Avanzada** de la Cámara de Comercio de Medellín agrupa **14.262 empresas** (8,5 % del tejido empresarial de su jurisdicción) y genera más de **233.000 empleos**: el **7 % de los ocupados del departamento** y **uno de cada cuatro empleos industriales** de la región. Marinilla, sede de Uniestilo, pertenece al Oriente antioqueño, subregión con fuerte presencia de talleres de confección y satélites.
 
