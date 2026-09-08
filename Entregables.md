@@ -472,7 +472,7 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
 Esa delimitación es la que hace visible el vacío: las soluciones existentes atienden bien el eje "moda" o el eje "manufactura", pero casi ninguna atiende a la vez el tamaño, el modelo de taller satélite y la restricción de usabilidad.
 
   - #### Tamaño y dinámica del mercado
-**Colombia.** El sector textil-confección aporta cerca del **9,4 % del PIB industrial** y emplea a unas **600.000 personas**. Se registran más de **35.000 empresas dedicadas a la confección** y más de 7.000 a la producción textil (ProColombia, datos 2021). Las exportaciones llegaron a **US$962,6 millones** entre enero y noviembre de 2022, con un alza del 6,5 % interanual.
+     **Colombia.** El sector textil-confección aporta cerca del **9,4 % del PIB industrial** y emplea a unas **600.000 personas**. Se registran más de **35.000 empresas dedicadas a la confección** y más de 7.000 a la producción textil (ProColombia, datos 2021). Las exportaciones llegaron a **US$962,6 millones** entre enero y noviembre de 2022, con un alza del 6,5 % interanual.
  **Antioquia — el mercado natural del proyecto.** El **Clúster Moda y Fabricación Avanzada** de la Cámara de Comercio de Medellín agrupa **14.262 empresas** (8,5 % del tejido empresarial de su jurisdicción) y genera más de **233.000 empleos**: el **7 % de los ocupados del departamento** y **uno de cada cuatro empleos industriales** de la región. Marinilla, sede de Uniestilo, pertenece al Oriente antioqueño, subregión con fuerte presencia de talleres de confección y satélites.
 
   - #### Segmentación del Mercado:
