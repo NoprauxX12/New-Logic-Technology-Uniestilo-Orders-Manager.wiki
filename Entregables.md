@@ -473,12 +473,26 @@ Esa delimitación es la que hace visible el vacío: las soluciones existentes at
 
   - #### Tamaño y dinámica del mercado
      **Colombia.** El sector textil-confección aporta cerca del **9,4 % del PIB industrial** y emplea a unas **600.000 personas**. Se registran más de **35.000 empresas dedicadas a la confección** y más de 7.000 a la producción textil (ProColombia, datos 2021). Las exportaciones llegaron a **US$962,6 millones** entre enero y noviembre de 2022, con un alza del 6,5 % interanual.
- **Antioquia — el mercado natural del proyecto.** El **Clúster Moda y Fabricación Avanzada** de la Cámara de Comercio de Medellín agrupa **14.262 empresas** (8,5 % del tejido empresarial de su jurisdicción) y genera más de **233.000 empleos**: el **7 % de los ocupados del departamento** y **uno de cada cuatro empleos industriales** de la región. Marinilla, sede de Uniestilo, pertenece al Oriente antioqueño, subregión con fuerte presencia de talleres de confección y satélites.
+ **Antioquia es el mercado natural del proyecto.** El **Clúster Moda y Fabricación Avanzada** de la Cámara de Comercio de Medellín agrupa **14.262 empresas** (8,5 % del tejido empresarial de su jurisdicción) y genera más de **233.000 empleos**: el **7 % de los ocupados del departamento** y **uno de cada cuatro empleos industriales** de la región. Marinilla, sede de Uniestilo, pertenece al Oriente antioqueño, subregión con fuerte presencia de talleres de confección y satélites.
+
+  - #### Competencia en el mercado
+      | Solución | Origen | Alcance | Precio de referencia |
+    |---|---|---|---|
+    | **AIMS360** | EE. UU. | ERP completo de moda: producción, inventario, órdenes omnicanal, CRM, contabilidad | Sin precio público. Planes Bronze/Silver/Gold desde **3 usuarios mínimo**, módulos aparte |
+    | **ApparelMagic** | EE. UU. | ERP para marcas con catálogo propio y mayoreo | Sin precio público; por usuario |
+    | **Gestión QBS Moda** | España | La más cercana: módulo de **gestión de talleres** (envío, entrada y costeo de prendas confeccionadas por terceros) | Sin precio público |
+    | **Audaces / Modaris / Optitex** | Brasil / Francia / Israel | CAD-CAM y PLM: patronaje, trazo, corte automatizado | Licencias de alto costo |
 
   - #### Segmentación del Mercado:
-    _(Segmentos de mercado específicos y sus necesidades particulares)_
+     | Segmento | Descripción | Necesidad clave | Prioridad |
+    |---|---|---|:---:|
+    | **S1 — empresas pequeñas con satélites** *(Uniestilo)* | 10–50 empleados, produce contra orden y reparte lotes a talleres satélite | Estado de la orden, trazabilidad y confrontación enviado/recibido | **1** |
+    | **S2 — Microtaller satélite** | 2–10 empleados, solo ejecuta lotes de terceros | Registrar y liquidar lotes recibidos/devueltos | 3 |
+    | **S3 — Marca con colección propia** | Diseña, terceriza y vende al detal u online | Catálogo, tallas e inventario — otro eje (PLM), no trazabilidad de proceso | 4 |
+    | **S4 — empresas medianas/grandes** | Más de 50 empleados, ya tiene presupuesto de TI | MRP, costeo y planeación de capacidad — cliente natural de un ERP comercial | 2 (largo plazo) |
+    | **S5 — Otros sectores por etapas** | Metalmecánica, calzado, marroquinería | Misma estructura de checkpoints y subcontratación, distinto vocabulario | 2 (expansión) |
   - #### Clientes Objetivo:
-    _(Quiénes preferirían esta solución sobre la competencia, y por qué)_
+     **Empresas pequeñas del Valle de Aburrá, de 10 a 50 empleados, que producen contra orden de cliente, reparten lotes en talleres satélite y hoy gestionan la producción en cuadernos y WhatsApp.**  Uniestilo S.A.S. es el caso fundacional y el cliente real del proyecto: es representativa de su segmento, no una excepción.
 
 - ### Sección 3. Producto o Servicio
   - #### Descripción del Producto / Servicio:
