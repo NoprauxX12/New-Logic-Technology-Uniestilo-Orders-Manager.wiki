@@ -468,7 +468,7 @@ Asistente del administrador: órdenes atrasadas, notificaciones pendientes, acci
     La solución propuesta se alinea con esa dirección en un punto concreto: hoy el techo de crecimiento de Uniestilo no es su capacidad de producir, sino su capacidad de hacerle seguimiento a lo que produce. El estado real de cada orden vive en la memoria del dueño y en hojas que circulan entre áreas, de modo que aceptar más pedidos aumenta la carga sobre la única persona que tiene el panorama completo. La propuesta de valor del sistema es exactamente esa: que cualquiera pueda saber en qué va cualquier orden sin tener que preguntarle a nadie, y que el dueño recupere para decisiones de negocio el tiempo que hoy gasta en averiguar en qué va cada pedido.
 - ### Sección 2. Análisis del Mercado
   - #### Investigación de Mercado:
-    _(Qué otras soluciones similares existen ya en el mercado; fuentes fiables y actualizadas)_
+     El mercado relevante no es "el software de gestión" en general, sino un nicho estrecho: **sistemas de seguimiento de órdenes de producción y trazabilidad de proceso para empresas de confección de menos de 50 empleados, que trabajan contra orden de cliente, tercerizan parte de la producción en talleres satélite y cuyo personal de planta tiene baja alfabetización digital.**
   - #### Segmentación del Mercado:
     _(Segmentos de mercado específicos y sus necesidades particulares)_
   - #### Clientes Objetivo:
