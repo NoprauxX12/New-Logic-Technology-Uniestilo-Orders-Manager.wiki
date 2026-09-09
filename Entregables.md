@@ -559,7 +559,25 @@ La documentación completa, con justificación de cada decisión y sus referenci
 ## 4. Desarrollo de Código (MVP Sprint 1)
 
 - ### Cumplimiento Funcional:
-  _(HU planeadas para el Sprint 1 implementadas en el MVP)_
+
+  De las ocho historias comprometidas para el Sprint 1, siete están implementadas y seis ya integradas en `develop`. La única que no se desarrolló es HU-11, que depende del ciclo de lotes que abre HU-10 y pasa al siguiente sprint.
+
+  | HU | Historia | Responsable | Dónde se usa | Estado |
+  |---|---|---|---|---|
+  | HU-01 | Registrar una nueva orden | Juan José Díaz | `/ordenes/nueva` | Integrada en `develop` |
+  | HU-08 | Marcar corte completado | Leidy D. Roldán | `/ordenes/corte` | Integrada en `develop` |
+  | HU-10 | Despachar un lote a un taller | Juan José Escobar | `/ordenes/{id}` | Integrada en `develop` |
+  | HU-11 | Confirmar recepción del taller | — | — | No desarrollada; pasa al Sprint 2 |
+  | HU-12 | Marcar llegada a marcación | Leidy D. Roldán | `/ordenes/marcacion` | Integrada en `develop` |
+  | HU-13 | Cerrar la orden: etiquetas, despacho y factura | Juan José Escobar | `/ordenes/cierre` | Integrada en `develop` |
+  | HU-14 | Tablero de avance | Juan Sebastián Lizcano | `/tablero` y `/tablero/{id}` | Integrada en `develop` |
+  | HU-19 | Marcar la orden lista para despachar | Jerónimo Campuzano | Detalle de la orden en el tablero | En revisión, pendiente de mezclar |
+
+  Además de las historias, el sprint construyó tres piezas de base sin las cuales ninguna de las anteriores era posible: la estructura del repositorio con sus estándares y su pipeline, el modelo de datos compartido —usuarios, avances por checkpoint, lotes a taller, fichas técnicas y alertas, con su seed de siete órdenes escalonadas por el flujo—, y la resolución provisional de quién está marcando mientras no exista el login, que llega en HU-16.
+
+- ### Gestión Técnica del Desarrollo:
+
+  Todo el código del MVP está en el repositorio, en una rama por historia y bajo el flujo acordado en `CONTRIBUTING.md`: nadie escribe directo en `develop` ni en `main`, cada cambio entra por pull request con una aprobación y el pipeline en verde, y los mensajes de commit siguen Conventional Commits con el HU como alcance, validados por `commitlint`. La trazabilidad entre backlog y código es directa: el identificador de la historia aparece en el nombre de la rama, en el alcance de cada commit y en el título del pull request.
 
 ## 5. Sustentación
 
