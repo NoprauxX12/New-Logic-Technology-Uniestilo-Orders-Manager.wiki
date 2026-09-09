@@ -533,6 +533,128 @@ Esa delimitación es la que hace visible el vacío: las soluciones existentes at
 
 - ### Diseño de Casos de Prueba:
   _(HU del Sprint 1 con sus CA y CP asociados en la herramienta de gestión; mínimo 2 CP por HU — happy path y flujo alternativo)_
+
+  #### HU-08 — Marcar corte como completado
+
+  **Responsable:** Leidy Roldán
+
+  ##### CP-HU08-01 — Marcar corte correctamente
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Hay una acción para marcar Corte como completado.
+  * El tablero refleja el avance.
+  * Se registra quién marcó y cuándo.
+
+  **Precondiciones:**
+
+  * La orden OC-5002 tiene completadas las etapas anteriores.
+  * El usuario seleccionado es Jorge Cardona, con rol Corte.
+  * La etapa Corte todavía está pendiente.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/corte`.
+  2. Seleccionar `Jorge Cardona · Corte`.
+  3. Localizar la orden OC-5002.
+  4. Pulsar `Marcar corte completado`.
+  5. Consultar OC-5002 en el tablero.
+  6. Abrir la trazabilidad completa.
+
+  **Resultado esperado:**
+
+  Dada una orden preparada para Corte, cuando el usuario marca la etapa como completada, el sistema debe mostrar una confirmación, reflejar el avance en el tablero y registrar el responsable junto con la fecha y hora.
+
+  ---
+
+  ##### CP-HU08-02 — Evitar repetir la marcación de Corte
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * Una etapa ya marcada no se puede volver a marcar.
+
+  **Precondiciones:**
+
+  * La orden OC-5002 ya tiene Corte completado.
+  * El usuario seleccionado es Jorge Cardona, con rol Corte.
+
+  **Pasos:**
+
+  1. Ingresar nuevamente a `/ordenes/corte`.
+  2. Actualizar la página.
+  3. Localizar la orden OC-5002.
+  4. Revisar las acciones disponibles.
+
+  **Resultado esperado:**
+
+  Dada una orden con Corte completado, cuando el usuario vuelve a consultarla, el sistema debe conservar el estado `Corte completado` y no debe mostrar nuevamente el botón para marcar la etapa.
+
+  ---
+
+  #### HU-12 — Marcar llegada a Marcación
+
+  **Responsable:** Leidy Roldán
+
+  ##### CP-HU12-01 — Marcar correctamente la llegada a Marcación
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Hay una acción para marcar que la orden llegó a Marcación.
+  * La acción está disponible si Logística confirmó la recepción.
+  * El tablero refleja el avance.
+  * Se registra quién marcó y cuándo.
+
+  **Precondiciones:**
+
+  * La orden OC-5004 tiene confirmada la recepción por Logística.
+  * La llegada a Marcación todavía está pendiente.
+  * El usuario seleccionado es Sandra Vélez, con rol Marcación.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/marcacion`.
+  2. Seleccionar `Sandra Vélez · Marcación`.
+  3. Localizar la orden OC-5004.
+  4. Pulsar `Marcar llegada a marcación`.
+  5. Consultar OC-5004 en el tablero.
+  6. Abrir la trazabilidad completa.
+
+  **Resultado esperado:**
+
+  Dada una orden cuya recepción fue confirmada por Logística, cuando el usuario registra su llegada a Marcación, el sistema debe mostrar una confirmación, reflejar el avance en el tablero y registrar el responsable junto con la fecha y hora.
+
+  ---
+
+  ##### CP-HU12-02 — Bloquear una orden sin recepción de Logística
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La acción solo está disponible si Logística confirmó previamente la recepción.
+
+  **Precondiciones:**
+
+  * La orden OC-5003 no tiene confirmada la recepción por Logística.
+  * El usuario seleccionado es Sandra Vélez, con rol Marcación.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/marcacion`.
+  2. Seleccionar `Sandra Vélez · Marcación`.
+  3. Localizar la orden OC-5003.
+  4. Revisar el botón y el mensaje presentado.
+
+  **Resultado esperado:**
+
+  Dada una orden cuya recepción no fue confirmada por Logística, cuando el usuario de Marcación la consulta, el sistema debe mostrar la acción deshabilitada e indicar que Logística debe confirmar primero la recepción de las prendas.
+
 - ### Ejecución de las Pruebas y Reporte de Errores:
   _(Evidencia de ejecución de los casos de prueba; bugs reportados en la herramienta de gestión)_
 - ### Conexión HU-CA-CP-Errores:
