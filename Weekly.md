@@ -456,10 +456,15 @@
 > **Leidy Roldán**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Participé en la definición de la arquitectura, la metodología de trabajo y las herramientas que se utilizarían durante el desarrollo.
+>   * Revisé las historias de usuario asignadas para el Sprint 1: HU-08, relacionada con la finalización del corte, y HU-12, correspondiente a la llegada de una orden a marcación.
+>   * Me familiaricé con Next.js, TypeScript, Supabase, Docker y la organización general del repositorio.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Configurar el proyecto en el entorno local.
+>   * Comprender el funcionamiento de la base de datos, las migraciones y los datos de prueba.
+>   * Revisar los criterios de aceptación y dependencias de HU-08 y HU-12 antes de comenzar su implementación.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * El principal obstáculo fue la falta de experiencia previa con varias de las tecnologías del proyecto y con el flujo de trabajo mediante ramas y pull requests en GitHub.
 
 ---
 
@@ -508,10 +513,17 @@
 > **Leidy Roldán**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Configuré y ejecuté el proyecto localmente con Next.js, Supabase y Docker.
+>   * Revisé las migraciones, el seed y el motor común encargado de controlar el orden de las etapas de producción.
+>   * Sincronicé mi rama de trabajo con develop y preparé la rama feature/HU-08-marcar-corte.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Implementar HU-08 para permitir que el usuario de Corte marque su etapa como completada.
+>   * Validar que la marcación no pueda repetirse y que se conserve el responsable junto con la fecha y hora.
+>   * Integrar el resultado con el tablero para que el avance se refleje inmediatamente.
+>   * Crear las pruebas unitarias correspondientes a las reglas de HU-08.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Fue necesario comprender cómo se relacionaba HU-08 con el motor común de etapas y con el tablero desarrollado por otro integrante.
+>   * También se presentaron dificultades iniciales al actualizar la rama desde develop y manejar el mensaje automático de un merge en Git.
 
 ---
 
@@ -560,10 +572,82 @@
 > **Leidy Roldán**
 >
 > * **¿Qué hiciste la semana pasada?**
+>   * Implementé HU-08 para marcar la etapa de Corte como completada.
+>   * Agregué las validaciones necesarias para respetar el flujo de etapas y evitar registros duplicados.
+>   * Verifiqué que el sistema guardara el usuario responsable, la fecha y la hora de la marcación.
+>   * Comprobé que el avance se reflejara en el tablero y en la trazabilidad de la orden.
+>   * Creé y ejecuté las pruebas unitarias de la funcionalidad.
+>   * Abrí el pull request de HU-08, atendí el proceso de revisión y la historia fue aprobada e integrada en develop.
+> * **¿Qué vas a hacer esta semana?**
+>   * Implementar HU-12 para marcar la llegada de una orden al área de Marcación.
+>   * Validar que la acción solo esté disponible después de la confirmación de recepción realizada por Logística.
+>   * Comprobar la actualización del tablero, la trazabilidad y la prevención de marcaciones repetidas.
+>   * Crear las pruebas unitarias y preparar el pull request de HU-12.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Durante la revisión de HU-08 se identificaron observaciones no bloqueantes relacionadas con la interfaz y la actualización de rutas.
+>   * También fue necesario coordinar la integración con cambios desarrollados paralelamente por otros integrantes del equipo.
+
+---
+
+### Semana #9
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?**
 >
 > * **¿Qué vas a hacer esta semana?**
 >
 > * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?**
+>
+> * **¿Qué vas a hacer esta semana?**
+>
+> * **¿Encontraste algún obstáculo en el camino?**
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?**
+>   * Implementé HU-12 para registrar la llegada de una orden al área de Marcación.
+>   * Agregué la validación que exige la confirmación previa de recepción por parte de Logística.
+>   * Implementé la interfaz con estados habilitados, deshabilitados y mensajes explicativos según las condiciones de cada orden.
+>   * Verifiqué el registro del responsable, la fecha y la hora, así como la actualización de la etapa Marcación en el tablero.
+>   * Creé y ejecuté pruebas unitarias para el camino exitoso, la falta de recepción y la prevención de registros duplicados.
+>   * Ejecuté pruebas funcionales con las órdenes del seed, preparé el pull request de HU-12 y actualicé la rama con los cambios recientes de develop.
+>   * Participé en la reunión de revisión del Sprint con la Product Owner.
+> * **¿Qué vas a hacer esta semana?**
+>   * Documentar en la Wiki los casos de prueba de HU-08 y HU-12, incluyendo un happy path y un flujo alternativo por cada historia.
+>   * Apoyar la organización final de los entregables del Sprint 1.
+>   * Revisar la retroalimentación recibida durante la presentación y coordinar con el equipo los ajustes que queden pendientes.
+> * **¿Encontraste algún obstáculo en el camino?**
+>   * Se realizaron varios cambios e integraciones de último momento antes de la presentación, por lo que fue necesario actualizar nuevamente develop, reconstruir la base local y verificar que las funcionalidades continuaran operando correctamente.
+>   * La coordinación entre historias dependientes desarrolladas por diferentes integrantes hizo más complejo mantener actualizado el flujo completo.
 
 ---
 
