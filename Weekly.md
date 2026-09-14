@@ -422,14 +422,14 @@
 > * **¿Encontraste algún obstáculo en el camino?**
 
 ---
-
 > **Jerónimo Campuzano**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Contacté al cliente para visualizar en conjunto todos los procesos de la empresa y confirmar que quedaran bien representados.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Empezar a redactar los requerimientos de usuario a partir de lo revisado con el cliente.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Coordinar agenda con el cliente para revisar los procesos tomó más tiempo del esperado.
 
 ---
 
@@ -481,14 +481,14 @@
 > * **¿Encontraste algún obstáculo en el camino?**
 
 ---
-
 > **Jerónimo Campuzano**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Terminé de definir los requerimientos de usuario.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Investigar el modelo de inteligencia artificial que se va a implementar en el proyecto.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos significativos durante esta semana.
 
 ---
 
@@ -542,14 +542,15 @@
 > * **¿Encontraste algún obstáculo en el camino?**
 
 ---
-
 > **Jerónimo Campuzano**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Avancé en la investigación del modelo de inteligencia artificial a implementar.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Revisar el flujo de pull requests y CI/CD que se va a usar en el proyecto.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * El tema de IA tiene varias alternativas y tomó tiempo entender cuál se ajusta mejor a las necesidades del proyecto.
+
 
 ---
 
@@ -606,14 +607,14 @@
 > * **¿Encontraste algún obstáculo en el camino?**
 
 ---
-
 > **Jerónimo Campuzano**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Terminé de revisar el flujo de pull requests y CI/CD.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Ayudar a generar la documentación del Sprint 1.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * No se presentaron obstáculos significativos durante esta semana.
 
 ---
 
