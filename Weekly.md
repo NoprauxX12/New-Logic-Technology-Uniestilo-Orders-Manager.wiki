@@ -448,10 +448,15 @@
 > **Juan José Escobar**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Participé en la definición del stack y la arquitectura del proyecto después de descartar Odoo.
+>   * Investigué cómo se iba a desplegar el sistema: despliegue continuo en Vercel conectado a GitHub, con vista previa por cada pull request, y la opción de empaquetar la aplicación en un contenedor.
+>   * Revisé las historias que me corresponden en el Sprint 1: HU-10, el despacho de un lote a un taller satélite, y HU-13, el cierre de la orden.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Definir los estándares de nombramiento del proyecto, tomando las convenciones oficiales de cada tecnología en vez de inventar unas propias.
+>   * Configurar y documentar las herramientas de análisis estático y formato, la estrategia de ramas y el pipeline de integración continua que bloquea la fusión hasta que todo esté en verde.
+>   * Dejar todo eso escrito en la Wiki con su justificación y sus referencias.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * El reto no fue escribir las reglas sino evitar que quedaran como una lista de gustos personales: hubo que buscar el estándar oficial de cada tecnología y dejar la referencia, y sobre todo lograr que las herramientas las hicieran cumplir solas en vez de depender de que alguien se acuerde en la revisión.
 
 ---
 
@@ -507,10 +512,15 @@
 > **Juan José Escobar**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Dejé documentados en la sección de entregable - sprint 1 los estándares de nombramiento, las herramientas de análisis estático, la estrategia de ramas y el pipeline de integración continua, cada uno con su justificación según lo acordado con el equipo en la sección propiamente dedicada a estos estándares.
+>   * Verifiqué que el despliegue continuo funcionara: cada pull request genera su propia vista previa y la rama principal va a producción.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Empezar HU-10: crear la rama desde develop y construir el despacho de un lote a un taller satélite.
+>   * Escribir las reglas del despacho y sus pruebas: que no se pueda despachar una orden sin el corte terminado y que el taller sea obligatorio.
+>   * Dejar registro de quién despacha y cuándo, y que el taller quede visible en la orden.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * La base compartida de avances todavía no existía, así que tuve que crearla dentro de mi rama sabiendo que podía chocar con lo que otro compañero estuviera haciendo en paralelo.
+>   * Encontré que la lista de etapas del proceso estaba escrita de tres formas distintas en tres ramas diferentes, con nombres que no coincidían entre sí.
 
 ---
 
@@ -569,10 +579,15 @@
 > **Juan José Escobar**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Implementé HU-10 con sus pruebas: la validación del formulario, la regla de que el corte debe estar terminado y el registro del lote con su responsable y su fecha.
+>   * Cuando entró la base de datos compartida del equipo, rehice la historia contra ese modelo: el despacho dejó de ser una etapa del flujo y pasó a ser una entidad propia, porque una orden se reparte entre varios talleres y no cabe en un solo punto de la línea.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Implementar HU-13, el cierre de la orden: reportar por separado las etiquetas, los documentos de despacho y la factura, y completarla solo cuando estén las tres.
+>   * Guardar el número de la factura del sistema externo en la orden, sin que el sistema facture.
+>   * Dejar la orden congelada una vez completada, para que nadie pueda cambiarle etapas después.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Rehacer HU-10 costó casi tanto como escribirla: cambiaron los nombres de las columnas, la forma de identificar quién hace cada acción y la manera de saber si una orden está en confección.
+>   * También descubrí que dos compañeros y yo habíamos creado la misma tabla por separado, lo que habría roto la base de datos de todos al integrarse.
 
 ---
 
@@ -636,10 +651,17 @@
 > **Juan José Escobar**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Implementé HU-13 con sus pruebas. Modelé las tres cosas del cierre como etapas dentro de la secuencia, con lo cual el propio motor impide completar una orden a medias o cerrarla antes de que esté lista para despachar.
+>   * Agregué la función que guarda el número de factura junto con la marca de la etapa en una sola transacción, y la protección que congela una orden completada.
+>   * Adapté HU-10 y HU-13 al mecanismo único que resuelve quién está marcando, y enlacé la pantalla de despacho desde el detalle de la orden para que no haya que conocer la URL.
+>   * Participé en la reunión de revisión del Sprint con la Product Owner.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Documentar en la Wiki los casos de prueba de HU-10 y HU-13, con un camino exitoso y flujos alternativos por cada historia, y la trazabilidad entre historias, criterios y casos.
+>   * Apoyar la integración final de los pull requests del equipo.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Las pruebas encontraron un error que no se veía a simple vista: la validación de identificadores era más estricta que la de la base de datos, y con los datos de prueba ningún despacho se podía registrar.
+>   * Ampliar la secuencia de etapas para el cierre dejó sin compilar dos archivos de otros compañeros. No fue un defecto sino la red de seguridad del modelo avisando, pero obligó a coordinar el cambio con ellos.
+>   * Sobre el final hubo muchos pull requests abiertos al mismo tiempo tocando los mismos archivos, y mantener todo sincronizado exigió rehacer varias veces la integración con develop.
 
 ---
 
@@ -664,3 +686,4 @@
 ---
 
 </details>
+
