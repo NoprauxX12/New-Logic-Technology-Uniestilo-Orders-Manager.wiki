@@ -778,8 +778,426 @@ Esa delimitación es la que hace visible el vacío: las soluciones existentes at
   Dada una orden cuya fecha de entrega es anterior a su fecha de ingreso, cuando el usuario intenta guardarla, el sistema debe mostrar debajo de **Fecha de entrega** el mensaje `La fecha de entrega no puede ser anterior a la fecha de ingreso` y no registrar la orden OC-6002.
 
   ---
+## 3. Ejecución de las Pruebas y Reporte de Errores
 
-## 3. Calidad del Software
+### 3.1 Qué se ejecutó y en qué entorno
+
+| Dato | Valor |
+|---|---|
+| Fecha de ejecución | 2026-09-13 20:10 (hora local, UTC-5) |
+| Rama | `develop` |
+| Commit | `b439e5f` (merge del PR #38) |
+| Comando | `npx vitest run --reporter=verbose` |
+| Framework | Vitest 5.0.0 + Testing Library (jsdom) |
+| Runtime | Node v26.0.0 (darwin-arm64) |
+| Archivos de prueba | 21 |
+| Casos ejecutados | 169 |
+| Resultado | **169 pasaron · 0 fallaron · 0 omitidos** |
+| Duración | 1.76 s |
+
+Los casos de prueba viven junto al código que prueban (`src/**/*.test.ts(x)`), tal como exige el estándar del repositorio. No existe una suite paralela ni casos escritos que no se ejecuten: **el conjunto diseñado y el conjunto ejecutado son el mismo**, y cada corrida los recorre todos.
+
+#### Cómo reproducirlo
+
+```bash
+git checkout develop
+npm ci
+npm run test:run                    # la suite completa, una sola vez (lo que corre CI)
+npx vitest run --reporter=verbose   # igual, pero listando cada caso uno por uno
+npm run check                       # formato + lint + tipos + pruebas
+```
+
+### 3.2 Evidencia de la ejecución
+
+#### 3.2.1 Salida del corredor de pruebas
+
+```
+ RUN  v5.0.0 .../New-Logic-Technology-Uniestilo-Orders-Manager
+
+ Test Files  21 passed (21)
+      Tests  169 passed (169)
+   Start at  20:10:45
+   Duration  1.76s (environment 71%, setup 19%, transform 5%, tests 3%, import 1%, worker 1%)
+```
+
+El listado completo de los 169 casos, uno por uno, está en el **anexo 3.5**.
+
+#### 3.2.2 Cobertura por historia de usuario
+
+| Suite | HU que verifica | Casos | Resultado |
+|---|---|---:|---|
+| `features/ordenes/schemas.test.ts` | HU-01 — validación de la orden y sus prendas | 30 | ✅ |
+| `features/ordenes/formulario.test.ts` | HU-01 — lectura del formulario y agrupación de errores | 7 | ✅ |
+| `features/ordenes/components/FilaPrenda.test.tsx` | HU-01 — campos de varias prendas | 3 | ✅ |
+| `features/workflow/transiciones.test.ts` | Motor de checkpoints (HU-08, 09, 12, 13, 19) | 20 | ✅ |
+| `features/workflow/schemas.test.ts` | Motor — entrada de la acción de marcado | 6 | ✅ |
+| `features/workflow/estado.test.ts` | Motor — a quién le toca el siguiente paso | 5 | ✅ |
+| `features/workflow/reglas.test.ts` | HU-08 — marcar corte completado | 4 | ✅ |
+| `features/workflow/reglasMarcacion.test.ts` | HU-12 — llegada a marcación | 3 | ✅ |
+| `features/workflow/components/AccionMarcarAvance.test.tsx` | HU-12 / HU-19 — qué ve quien abre la orden | 4 | ✅ |
+| `features/talleres/schemas.test.ts` | HU-10 / HU-11 — despacho y recepción | 11 | ✅ |
+| `features/talleres/reglas.test.ts` | HU-10 / HU-11 — reglas de lote a taller | 12 | ✅ |
+| `features/talleres/components/FormularioDespacharTaller.test.tsx` | HU-10 — formulario de despacho | 5 | ✅ |
+| `features/documentos/reglas.test.ts` | HU-13 — reportes y cierre de la orden | 13 | ✅ |
+| `features/documentos/schemas.test.ts` | HU-13 — validación de reportes y factura | 9 | ✅ |
+| `features/tablero/reglas.test.ts` | HU-14 — semáforo, etapas y resumen | 10 | ✅ |
+| `features/tablero/components/TableroOrdenes.test.tsx` | HU-14 — tablero y estado vacío | 5 | ✅ |
+| `features/tablero/components/DetalleOrdenView.test.tsx` | HU-14 — línea de tiempo de la orden | 3 | ✅ |
+| `features/tablero/tiempoReal.test.ts` | HU-14 — suscripción Realtime | 1 | ✅ |
+| `features/auth/schemas.test.ts` | HU-16 — formulario de inicio de sesión | 5 | ✅ |
+| `features/auth/vistaPorRol.test.ts` | HU-16 — a dónde entra cada uno de los 6 roles | 10 | ✅ |
+| `features/auth/components/FormularioLogin.test.tsx` | HU-16 — pantalla de login | 3 | ✅ |
+| **Total** | | **169** | **✅** |
+
+#### 3.2.3 Evidencia adicional: integración continua
+
+La suite no corre solo en la máquina de quien programa. El flujo de trabajo `.github/workflows/ci.yml` ejecuta `npm run check` (formato, lint, tipos y las 169 pruebas) en **cada pull request y en cada push a `develop`**. Un PR con la integración en rojo no se revisa ni se mezcla.
+
+Últimas corridas registradas en GitHub Actions:
+
+| Corrida | Rama | Fecha | Resultado |
+|---|---|---|---|
+| Merge PR #38 — HU-16 login | `develop` | 2026-09-14 | ✅ success |
+| HU-16 login con Supabase Auth y rol en el JWT | `feature/HU-16-login-con-jwt` | 2026-09-14 | ✅ success |
+| Merge PR #31 — HU-19 lista para despachar | `develop` | 2026-09-09 | ✅ success |
+| Merge PR #30 — HU-10 despachar a taller | `develop` | 2026-09-09 | ✅ success |
+| HU-17 solo administración registra órdenes | `feature/HU-17-solo-admin-registra` | 2026-09-09 | ✅ success |
+| HU-19 marcar la orden lista para despachar | `feature/HU-19-marcar-lista-para-despachar` | 2026-09-09 | ✅ success |
+| HU-12 llegada a marcación | `feature/HU-12-llegada-marcacion` | 2026-09-09 | ✅ success |
+| HU-13 cerrar orden | `feature/HU-13-cerrar-orden` | 2026-09-09 | ✅ success |
+
+Cada una de esas corridas es una ejecución completa e independiente de los mismos 169 casos (o de los que existían en ese momento), con su fecha, su commit y su registro público en el repositorio.
+
+### 3.3 Reporte de errores y comportamientos inesperados
+
+Durante la construcción del Sprint 1 se encontraron **6 errores**. Todos están corregidos y verificados; ninguno sigue abierto.
+
+| ID | HU | Comportamiento inesperado | Cómo se detectó | Severidad | Corrección | Estado |
+|---|---|---|---|---|---|---|
+| BUG-01 | HU-01 | El número de orden de compra distinguía mayúsculas: `OC-100` y `oc-100` se registraban como dos órdenes distintas siendo la misma. | Prueba manual de registro con el mismo número escrito distinto. | Alta — duplica órdenes reales | Índice único sobre el número normalizado (migración `20260908..._unicidad_numero_orden_compra_sin_mayusculas.sql`). | ✅ Cerrado · `221bd4b` |
+| BUG-02 | HU-01 | El mismo cliente se duplicaba cuando el NIT se escribía con distinta puntuación (`901.244.475-0` vs `9012444750`). | Prueba manual registrando dos órdenes del mismo cliente. | Alta — fragmenta el histórico del cliente | Unificación del cliente por NIT normalizado (migración `20260908085518_unificar_cliente_por_nit_normalizado.sql`). | ✅ Cerrado · `181dfe6` |
+| BUG-03 | HU-01 | En el formulario de varias prendas, los campos compartían el mismo `id`: la etiqueta de una prenda enfocaba el campo de otra, y el mensaje de error se pegaba a la prenda equivocada. | Revisión de accesibilidad del formulario; quedó cubierto con pruebas automáticas. | Media — captura de datos equivocada | Un `id` propio por campo y por prenda. Verificado por los 3 casos de `FilaPrenda.test.tsx`. | ✅ Cerrado · `8bdcbeb` |
+| BUG-04 | HU-13 | Al integrar la rama de cierre el proyecto dejó de compilar: las tres etapas nuevas del cierre quedaron sin los campos `hu`, `ruta` y `disponible` que `develop` le había agregado al motor. | `npm run typecheck` en la integración continua, al mezclar. | Media — rompe la compilación | Se completaron los tres campos de las etapas de cierre apuntando a `/ordenes/cierre`. | ✅ Cerrado · `6c848ac` |
+| BUG-05 | HU-12 | La etapa de marcación quedó con `ruta: null`: la línea de tiempo de la orden no ofrecía el botón para ir a la pantalla donde se marca, aunque la pantalla ya existía. | Prueba manual del recorrido de la orden en el tablero. | Media — la función existe pero nadie llega a ella | Se enlazó la etapa con `/ordenes/marcacion`. Verificado por `DetalleOrdenView.test.tsx`. | ✅ Cerrado · `c6028e7` |
+| BUG-06 | HU-16 | Ningún usuario podía iniciar sesión: `signInWithPassword` fallaba con un error genérico `Database error querying schema` que no señalaba la causa. Las seis cuentas del seed se creaban con `confirmation_token`, `recovery_token`, `email_change_token_new` y `email_change` en `NULL`, y GoTrue los lee como texto no nulo. | Primer intento de autenticación real (hasta HU-16 las cuentas solo se usaban por su UUID, nunca con contraseña). | **Crítica — bloquea todo el acceso** | Esas columnas se siembran en `''` y no en `NULL`. Documentado en `docs/adr/0006`. | ✅ Cerrado · `878e112` |
+
+#### 3.3.1 Observación sobre BUG-06
+
+Vale la pena dejarlo escrito porque explica por qué un error crítico pasó desapercibido desde HU-01: el defecto **existía desde la primera migración**, pero ninguna funcionalidad lo tocaba. Las historias anteriores usaban las cuentas del seed únicamente por su identificador, nunca autenticándose. El error apareció el día en que una funcionalidad nueva ejercitó por primera vez ese camino. Es el argumento práctico a favor de que cada historia ejercite de verdad el flujo del usuario y no solo sus datos.
+
+#### 3.3.2 Registro en la herramienta de gestión de proyectos
+
+Los seis errores están hoy trazados en el repositorio a través de sus commits `fix(HU-XX): ...`, su pull request y —cuando implicaron una decisión— su ADR en `docs/adr/`. El estándar del equipo obliga a que el mensaje de cada corrección explique qué se rompió, cómo se detectó y por qué no se había visto antes.
+
+**Pendiente:** ninguno de los seis está abierto como *issue* con etiqueta `bug` en el tablero de GitHub Projects. La trazabilidad existe en el historial de git, pero no en la herramienta de gestión, que es donde debe verse. La acción correctiva es crear los seis issues (BUG-01 a BUG-06) con la etiqueta `bug`, enlazados a su HU y a su commit de corrección, y cerrarlos referenciando el arreglo. A partir de este sprint, todo error encontrado se abre como issue `bug` **antes** de corregirse.
+
+### 3.4 Limitaciones conocidas de la estrategia de pruebas
+
+Se declara explícitamente qué **no** cubren estas 169 pruebas, para que la evidencia no se lea como más de lo que es:
+
+- **No hay pruebas de extremo a extremo.** Los flujos completos (entrar, registrar una orden, recorrerla hasta el cierre) se verifican hoy manualmente contra la base local de Supabase. Playwright entra después del Sprint 1.
+- **Los Server Components asíncronos no se prueban con Vitest.** Se prueban las reglas puras que ellos consumen y los componentes con lógica propia.
+- **Las políticas RLS de la base no tienen prueba automática.** Se verifican manualmente con `npx supabase db reset` y las cuentas del seed.
+- **No se mide cobertura de líneas.** La prioridad fue cubrir donde vive el riesgo del dominio: las transiciones del motor de workflow, los esquemas de validación y las guardas por rol.
+
+### 3.5 Anexo — Listado completo de los 169 casos ejecutados
+
+#### HU-01 · Registrar una nueva orden
+
+**`src/features/ordenes/schemas.test.ts` (30 casos)**
+
+- *nuevaOrdenSchema · orden completa*
+  - acepta una orden con todos los campos
+  - convierte cantidad y valor de texto a número
+  - quita los espacios sobrantes de los textos
+- *nuevaOrdenSchema · campos obligatorios*
+  - observaciones es el único campo opcional de la orden
+  - observaciones también es opcional en cada prenda
+  - rechaza la orden si falta numeroOrdenCompra
+  - rechaza la orden si falta razonSocial
+  - rechaza la orden si falta contactoNombre
+  - rechaza la orden si falta fechaIngreso
+  - rechaza la orden si falta fechaEntrega
+  - señala cuál campo falta, no un error genérico
+- *nuevaOrdenSchema · fechas*
+  - rechaza una entrega anterior al ingreso
+  - acepta que la entrega sea el mismo día del ingreso
+  - rechaza una fecha que no tenga formato de fecha
+- *nuevaOrdenSchema · prendas*
+  - exige al menos una prenda
+  - rechaza la cantidad 0
+  - rechaza la cantidad -5
+  - rechaza la cantidad 4.5
+  - rechaza la cantidad "muchas"
+  - rechaza un valor negativo
+  - acepta un valor con decimales
+  - apunta al índice de la prenda que tiene el error
+- *nuevaOrdenSchema · datos del cliente*
+  - rechaza un NIT con letras
+  - acepta un NIT con puntos y guion
+  - rechaza el NIT vacío porque no tiene números suficientes
+  - rechaza el NIT `.....` porque no tiene números suficientes
+  - rechaza el NIT `-.-.-` porque no tiene números suficientes
+  - rechaza el NIT `12.3` porque no tiene números suficientes
+  - rechaza un celular con letras
+  - acepta un celular escrito con espacios
+
+**`src/features/ordenes/formulario.test.ts` (7 casos)**
+
+- *leerFormularioOrden*
+  - lee los campos de la orden
+  - devuelve texto vacío para un campo que el formulario no envió
+  - arma una prenda por fila sin mezclar los valores
+  - conserva la posición de la prenda a la que le falta un dato
+  - produce datos que el esquema acepta
+- *agruparErrores*
+  - agrupa los errores de la orden por nombre de campo
+  - apunta al número de la prenda que tiene el error
+
+**`src/features/ordenes/components/FilaPrenda.test.tsx` (3 casos)**
+
+- *FilaPrenda · campos de varias prendas*
+  - no repite ningún id entre las filas
+  - cada etiqueta enfoca el campo de su propia prenda
+  - engancha el error a la prenda que lo tiene, no a la anterior
+
+#### Motor de workflow · checkpoints y transiciones
+
+**`src/features/workflow/transiciones.test.ts` (20 casos)**
+
+- *checkpoints · fuente única*
+  - la secuencia cubre exactamente los valores del enum de la base
+  - no repite ningún checkpoint
+  - cada checkpoint tiene un rol dueño conocido y su HU
+  - las disponibles son un subconjunto, en el mismo orden del flujo
+- *siguienteCheckpoint*
+  - en una orden recién registrada es la primera etapa disponible
+  - nunca propone una etapa que todavía no tiene pantalla
+  - avanza a la que sigue a medida que se marcan
+  - no depende del orden en que lleguen los marcados
+  - es null cuando ya se marcó todo lo que hoy se puede marcar
+- *checkpointsCompletados*
+  - cuenta los marcados, ignorando el orden
+  - cuenta también las etapas que vienen marcadas de otros sprints
+- *puedeMarcar*
+  - deja marcar la siguiente al rol dueño de esa sección
+  - no deja marcar dos veces el mismo checkpoint
+  - no deja marcar una etapa que todavía no tiene pantalla
+  - no deja saltarse pasos de la secuencia
+  - no deja marcar a un rol que no es dueño de la sección
+  - avisa que ya está marcado antes que del rol, cuando fallan las dos
+  - recorre el flujo disponible si cada rol marca lo suyo en orden
+- *puedeMarcar · lista para despachar (HU-19)*
+  - no se puede marcar mientras la orden no haya llegado a marcación
+  - se puede marcar apenas la orden llega a marcación
+
+**`src/features/workflow/schemas.test.ts` (6 casos)**
+
+- *marcarAvanceSchema · lo que entra a la action*
+  - acepta el id de una orden del seed, que no es un uuid de la RFC
+  - acepta el id de una orden creada por la base
+  - acepta todos los pasos de la secuencia
+  - rechaza un paso del proceso que no existe
+  - rechaza una orden que no viene identificada por un uuid
+  - rechaza un formulario que llega sin datos
+
+**`src/features/workflow/estado.test.ts` (5 casos)**
+
+- *loQueSigue · a quién le toca*
+  - una orden recién registrada arranca por la primera etapa que ya tiene pantalla
+  - después de marcar lista para despachar la orden le queda a secretaría
+  - mientras la orden no llegue a marcación, el siguiente paso es esa llegada
+  - no depende del orden en que la base devuelva los avances
+  - es null cuando la orden ya recorrió todo lo que hoy se puede marcar
+
+#### HU-08 · Marcar corte como completado
+
+**`src/features/workflow/reglas.test.ts` (4 casos)**
+
+- *validarMarcacionCorte*
+  - permite completar corte cuando las etapas anteriores están listas
+  - no deja que otro rol marque el corte
+  - rechaza la marcación cuando la orden no existe
+  - rechaza marcar corte dos veces para la misma orden
+
+#### HU-12 · Marcar llegada a marcación · HU-19 · Lista para despachar
+
+**`src/features/workflow/reglasMarcacion.test.ts` (3 casos)**
+
+- *validarLlegadaMarcacion*
+  - permite marcar la llegada cuando logística confirmó la recepción
+  - rechaza la llegada cuando logística no confirmó la recepción
+  - rechaza marcar la llegada dos veces para la misma orden
+
+**`src/features/workflow/components/AccionMarcarAvance.test.tsx` (4 casos)**
+
+- *AccionMarcarAvance · qué ve quien abre la orden*
+  - ofrece marcar cuando la orden ya llegó a marcación
+  - no deja marcar mientras falte un paso, y dice cuál falta
+  - no deja marcar lo que le toca a otra sección, y dice a quién
+  - no ofrece nada cuando la orden ya está lista para despachar
+
+#### HU-10 · Despachar el lote a un taller · HU-11 · Confirmar recepción
+
+**`src/features/talleres/schemas.test.ts` (11 casos)**
+
+- *despacharLoteSchema*
+  - acepta un despacho completo
+  - no deja despachar sin taller
+  - tampoco deja despachar con un taller de puros espacios
+  - quita los espacios sobrantes de lo que se escribió
+  - pide la descripción de las prendas
+  - pide escoger quién hace el despacho
+  - rechaza una orden que no es un identificador válido
+- *confirmarRecepcionSchema*
+  - acepta una recepción completa, sin observaciones
+  - convierte 'no' en false, no en un texto
+  - pide marcar si llegó completo o no
+  - rechaza un lote que no es un identificador válido
+
+**`src/features/talleres/reglas.test.ts` (12 casos)**
+
+- *puedeDespachar*
+  - deja despachar cuando el corte está completado
+  - no deja despachar si el corte no está completado
+  - no deja despachar una orden recién registrada
+  - deja despachar otro lote aunque ya haya salido uno
+- *lotesEnTaller*
+  - deja fuera los que ya volvieron
+- *describirEstadoDeTalleres*
+  - dice que no ha salido cuando no hay lotes
+  - dice que está en confección con un lote afuera
+  - cuenta los lotes cuando hay varios
+  - avisa cuando todo volvió del taller
+- *puedeConfirmarRecepcion*
+  - deja confirmar un lote que sigue en el taller
+  - no deja confirmar dos veces el mismo lote
+  - no deja confirmar un lote que no pertenece a la orden
+
+**`src/features/talleres/components/FormularioDespacharTaller.test.tsx` (5 casos)**
+
+- *FormularioDespacharTaller*
+  - ofrece solo al personal de logística para despachar
+  - manda lo que se escribió, con la orden en un campo oculto
+  - confirma el despacho cuando la action responde que sí
+  - pinta el error del taller debajo de su campo
+  - avisa cuando la orden todavía no se puede despachar
+
+#### HU-13 · Cerrar la orden: etiquetas, despacho y factura
+
+**`src/features/documentos/reglas.test.ts` (13 casos)**
+
+- *esReporteDelCierre*
+  - reconoce los tres reportes
+  - rechaza cualquier otra etapa
+- *validarReporte*
+  - deja reportar las etiquetas cuando la orden está lista para despachar
+  - no deja reportar si la orden todavía no está lista para despachar
+  - no deja repetir un reporte ya hecho
+  - no deja reportar sobre una orden que no existe
+- *reportesPendientes*
+  - los lista todos cuando no se ha reportado nada
+  - no deja ninguno cuando ya están los tres
+- *validarCierre*
+  - completa la orden cuando están los tres reportes
+  - no completa si falta alguno de los tres, y dice cuál
+  - no completa una orden que no está lista para despachar
+  - no deja cerrar dos veces la misma orden
+- *estaCompletada*
+  - distingue una orden cerrada de una que solo tiene los reportes
+
+**`src/features/documentos/schemas.test.ts` (9 casos)**
+
+- *reporteSimpleSchema*
+  - acepta los dos reportes que solo se marcan
+  - rechaza cualquier otra etapa
+  - acepta los identificadores del seed, que no son UUID canónicos
+  - rechaza una orden que no tiene forma de identificador
+- *facturaSchema*
+  - acepta el número de la factura externa
+  - no deja reportar la factura sin número
+  - quita los espacios sobrantes del número
+- *cierreSchema*
+  - acepta el cierre con quien lo hace
+  - pide saber quién cierra, para dejar el registro
+
+#### HU-14 · Tablero de avance
+
+**`src/features/tablero/reglas.test.ts` (10 casos)**
+
+- *diasHasta*
+  - devuelve negativo si la entrega ya pasó
+  - cuenta días de calendario hasta la entrega
+- *derivarSemaforo*
+  - marca atrasada si la fecha de entrega ya pasó
+  - marca en_riesgo si faltan DIAS_EN_RIESGO o menos (incluye hoy)
+  - marca a_tiempo si faltan más de DIAS_EN_RIESGO
+- *armarEtapas*
+  - crea una etapa por cada checkpoint, todas pendientes sin avances
+  - marca completada solo las secciones con avance y conserva quién/cuándo
+  - no deja ambigüedad: cada etapa es completada o pendiente
+- *resumirTablero*
+  - cuenta totales, atrasadas, en riesgo y en producción
+  - devuelve ceros si no hay órdenes
+
+**`src/features/tablero/components/TableroOrdenes.test.tsx` (5 casos)**
+
+- *EstadoVacioTablero*
+  - muestra mensaje útil cuando no hay órdenes
+- *BadgeSemaforo*
+  - muestra la etiqueta según el semáforo
+- *TableroOrdenes*
+  - muestra estado vacío si la lista viene vacía
+  - muestra banner cuando hay atrasadas o en riesgo
+  - no muestra banner si no hay atrasadas ni en riesgo
+
+**`src/features/tablero/components/DetalleOrdenView.test.tsx` (3 casos)**
+
+- *DetalleOrdenView · ir a marcar*
+  - enlaza a su pantalla las etapas que ya tienen ruta
+  - no ofrece botón a las etapas cuya pantalla todavía no existe
+  - distingue las etapas de otros sprints de las que están pendientes
+
+**`src/features/tablero/tiempoReal.test.ts` (1 caso)**
+
+- *suscribirAvancesTablero*
+  - escucha INSERT en avance_seccion y cierra el canal al desuscribir
+
+#### HU-16 · Ingresar al sistema con usuario y rol
+
+**`src/features/auth/schemas.test.ts` (5 casos)**
+
+- *iniciarSesionSchema · forma del formulario*
+  - acepta un correo y una contraseña normales
+  - rechaza un correo sin arroba
+  - rechaza el correo vacío
+  - rechaza la contraseña vacía
+  - le quita los espacios al correo antes de validarlo
+
+**`src/features/auth/vistaPorRol.test.ts` (10 casos)**
+
+- *vistaDeRol · cobertura*
+  - le da una vista a los seis roles del modelo
+  - todo rol tiene al menos un botón a dónde ir
+  - las rutas de los botones son internas, no enlaces sueltos
+- *vistaDeRol · roles sin pantalla propia*
+  - diseño ve el tablero mientras HU-04 no exista, con un aviso
+  - logística ve el tablero mientras HU-09/HU-11 no existan, con un aviso
+- *vistaDeRol · roles con pantalla propia*
+  - no llevan aviso: su historia ya está construida
+  - corte va a marcar su etapa, con la etiqueta de checkpoints.ts
+  - marcación va a marcar su etapa, con la etiqueta de checkpoints.ts
+  - secretaría va al cierre
+  - admin puede registrar y ver el tablero, sus dos responsabilidades
+
+**`src/features/auth/components/FormularioLogin.test.tsx` (3 casos)**
+
+- *FormularioLogin · lo que se ve al abrir la pantalla*
+  - pide el correo y la contraseña, y el botón dice Entrar
+  - no muestra ningún error al abrir el formulario
+  - lleva adónde volver tras entrar, en un campo oculto
+
+## 4. Calidad del Software
 
 La documentación completa, con justificación de cada decisión y sus referencias, está en la wiki: [Guía de Estilos de Programación](https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Gu%C3%ADa-de-Estilos-de-Programaci%C3%B3n).
 
@@ -797,7 +1215,7 @@ La documentación completa, con justificación de cada decisión y sus referenci
   - #### Análisis de Vulnerabilidades de Seguridad:
     Pendiente por implementar: la propia guía identifica como siguiente paso agregar Dependabot y CodeQL para cubrir el análisis de vulnerabilidades de dependencias, algo que hoy ninguna herramienta del proyecto revisa.
 
-## 4. Desarrollo de Código (MVP Sprint 1)
+## 5. Desarrollo de Código (MVP Sprint 1)
 
 - ### Cumplimiento Funcional:
 
@@ -820,12 +1238,10 @@ La documentación completa, con justificación de cada decisión y sus referenci
 
   Todo el código del MVP está en el repositorio, en una rama por historia y bajo el flujo acordado en `CONTRIBUTING.md`: nadie escribe directo en `develop` ni en `main`, cada cambio entra por pull request con una aprobación y el pipeline en verde, y los mensajes de commit siguen Conventional Commits con el HU como alcance, validados por `commitlint`. La trazabilidad entre backlog y código es directa: el identificador de la historia aparece en el nombre de la rama, en el alcance de cada commit y en el título del pull request.
 
-## 5. Sustentación
+## 6. Sustentación
 
 - ### Video de la Review:
-  _(Enlace al video — sprint goal, avances y pendientes, máx. ~15 min)_
-- ### Acta de la Review y Compromisos:
-  _(Enlace al acta subida al repositorio)_
+  [_(Enlace al video — sprint goal, avances y pendientes, máx. ~15 min)_](https://eafit-my.sharepoint.com/:v:/g/personal/jcampuzanc_eafit_edu_co/IQA9AmBNLS10QpAIFAgtduDZATvOWdZGCNkfo5fc1gZ1fXI?e=prhlCI)
 
 </details>
 
@@ -834,4 +1250,3 @@ La documentación completa, con justificación de cada decisión y sus referenci
 <!-- # Sprint 2 -->
 
 <!-- # Sprint 3 -->
-
