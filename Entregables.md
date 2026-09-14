@@ -660,6 +660,125 @@ Esa delimitación es la que hace visible el vacío: las soluciones existentes at
 - ### Conexión HU-CA-CP-Errores:
   _(Trazabilidad entre historias de usuario, criterios de aceptación, casos de prueba y errores)_
 
+--- 
+
+  #### HU-01 — Registrar una nueva orden
+
+  **Responsable:** Juan José Díaz
+
+  ##### CP-HU01-01 — Registrar una orden completa
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El formulario pide los 12 campos definidos.
+  * Observaciones es el único campo opcional.
+  * Al guardar, la orden aparece en el tablero.
+
+  **Precondiciones:**
+
+  * La base local está recién reiniciada con `npx supabase db reset`.
+  * No existe ninguna orden con el número OC-6001.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/nueva`.
+  2. Llenar **Número de orden de compra** con `OC-6001`.
+  3. Llenar **Fecha en que entró el pedido** con `2026-09-14` y **Fecha de entrega** con `2026-10-15`.
+  4. Llenar **NIT** con `811.222.333-4`, **Razón social** con `Colegio San Ignacio`, **Persona de contacto** con `Marta Gómez` y **Celular** con `300 555 1234`.
+  5. En **Prenda 1**, llenar **¿Qué prenda es?** con `Camisas polo azules`, **Cantidad** con `120`, **Valor** con `4800000` y **Tallas** con `S:30, M:60, L:30`.
+  6. Pulsar `Agregar otra prenda` y llenar **Prenda 2** con `Pantalones de sudadera`, `120`, `6000000` y `S:30, M:60, L:30`.
+  7. Dejar vacías las observaciones de la orden y de las prendas.
+  8. Pulsar `Guardar orden`.
+  9. Ingresar a `/tablero` y localizar la orden OC-6001.
+
+  **Resultado esperado:**
+
+  Dada una orden con los 11 campos obligatorios diligenciados y sin observaciones, cuando el usuario la guarda, el sistema debe mostrar el mensaje `Orden OC-6001 registrada. Ya puedes registrar la siguiente.`, dejar el formulario en blanco con una sola prenda y mostrar la orden OC-6001 en el tablero con todas sus etapas pendientes.
+
+  ---
+
+  ##### CP-HU01-02 — Impedir guardar con campos obligatorios vacíos
+
+  **Tipo:** Flujo alternativo
+
+  **Criterios de aceptación asociados:**
+
+  * El sistema no permite guardar si falta un campo obligatorio, y señala cuál falta.
+  * Observaciones es el único campo opcional.
+
+  **Precondiciones:**
+
+  * El formulario de `/ordenes/nueva` está en blanco, con una sola prenda.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/nueva`.
+  2. Sin llenar ningún campo, pulsar `Guardar orden`.
+  3. Revisar los mensajes presentados debajo de cada campo.
+  4. Ingresar a `/tablero`.
+
+  **Resultado esperado:**
+
+  Dado un formulario vacío, cuando el usuario intenta guardarlo, el sistema debe mostrar el mensaje `Revisa los campos marcados en rojo.`, señalar debajo de cada uno de los 11 campos obligatorios qué hace falta (por ejemplo, `Escribe el número de la orden de compra` o `Escribe el NIT del cliente`), no marcar ningún campo de observaciones y no registrar ninguna orden nueva en el tablero.
+
+  ---
+
+  ##### CP-HU01-03 — Rechazar un número de orden de compra repetido
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * No se pueden registrar dos órdenes con el mismo # de orden de compra.
+
+  **Precondiciones:**
+
+  * La orden OC-5001 ya existe en la base (viene en el seed).
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/nueva`.
+  2. Llenar **Número de orden de compra** con `oc-5001`, en minúsculas.
+  3. Llenar el resto de campos obligatorios con los mismos datos de CP-HU01-01.
+  4. Pulsar `Guardar orden`.
+  5. Revisar que los datos escritos sigan en el formulario.
+  6. Ingresar a `/tablero` y buscar órdenes con el número OC-5001.
+
+  **Resultado esperado:**
+
+  Dada una orden ya registrada como OC-5001, cuando el usuario intenta registrar otra con el número `oc-5001`, el sistema debe mostrar debajo de **Número de orden de compra** el mensaje `Ya hay una orden registrada con ese número de orden de compra`, conservar lo escrito en el formulario y no crear una segunda orden ni un cliente duplicado.
+
+  ---
+
+  ##### CP-HU01-04 — Rechazar una fecha de entrega anterior a la de ingreso
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La fecha de entrega no puede ser anterior a la fecha de ingreso; si lo es, el sistema lo rechaza.
+
+  **Precondiciones:**
+
+  * No existe ninguna orden con el número OC-6002.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/nueva`.
+  2. Llenar **Número de orden de compra** con `OC-6002`.
+  3. Llenar **Fecha en que entró el pedido** con `2026-09-20` y **Fecha de entrega** con `2026-09-10`.
+  4. Llenar el resto de campos obligatorios con los datos de CP-HU01-01.
+  5. Pulsar `Guardar orden`.
+  6. Ingresar a `/tablero` y buscar la orden OC-6002.
+
+  **Resultado esperado:**
+
+  Dada una orden cuya fecha de entrega es anterior a su fecha de ingreso, cuando el usuario intenta guardarla, el sistema debe mostrar debajo de **Fecha de entrega** el mensaje `La fecha de entrega no puede ser anterior a la fecha de ingreso` y no registrar la orden OC-6002.
+
+  ---
+
 ## 3. Calidad del Software
 
 La documentación completa, con justificación de cada decisión y sus referencias, está en la wiki: [Guía de Estilos de Programación](https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Gu%C3%ADa-de-Estilos-de-Programaci%C3%B3n).
