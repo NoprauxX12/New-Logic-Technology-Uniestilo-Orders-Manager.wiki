@@ -416,10 +416,11 @@
 > **Juan Sebastián Lizcano Urrea**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Revisar la historia de usuario y mockups. Adicionalmente definir estructura
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Armar UI del tablero y del detalle con datos mock.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Clarificar los routers y evitar mezclar la lógica dinámica de enrutamiento.
 
 ---
 > **Jerónimo Campuzano**
@@ -478,12 +479,13 @@
 ### Semana #7
 
 > **Juan Sebastián Lizcano Urrea**
->
+> 
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Organicé el tablero (front) con lo visto en el mock. (filas, etapas, métricas, etc).
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Reglas del semáforo de etapas. Adicionalmente haré los test unitarios de mi requisito.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Etiquetas cortadas en el tablero. Adicionalmente, revisión de la dB (datos mock por el momento) porque no me dejaba integrar datos.
 
 ---
 > **Jerónimo Campuzano**
@@ -546,10 +548,11 @@
 > **Juan Sebastián Lizcano Urrea**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Organicé las distintas reglas para el tablero (revisión de hora de entrega de los pedidos para ver si son completados, retrasados, etc)
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Conectar la base de datos local para empezar a hacer conexión y revisión natural de los datos.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Fue un poco complejo hacer la conexión de Docker para empezar a revisar posibles interacciones con la base de datos (aun no conectada)
 
 ---
 > **Jerónimo Campuzano**
@@ -616,11 +619,11 @@
 > **Juan Sebastián Lizcano Urrea**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * El tablero quedó funcional y es capaz de leer ordenes y visualizar en que estados va este.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Continuar revisando si quedó algún bug que no vi planteado en los test unitarios para cerrar requisito.
 > * **¿Encontraste algún obstáculo en el camino?**
-
+>   * Realmente esta semana no encontré ningún obstáculo.
 ---
 > **Jerónimo Campuzano**
 >
