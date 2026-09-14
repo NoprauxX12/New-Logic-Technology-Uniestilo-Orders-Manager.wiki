@@ -777,6 +777,125 @@ Esa delimitación es la que hace visible el vacío: las soluciones existentes at
 
   Dada una orden cuya fecha de entrega es anterior a su fecha de ingreso, cuando el usuario intenta guardarla, el sistema debe mostrar debajo de **Fecha de entrega** el mensaje `La fecha de entrega no puede ser anterior a la fecha de ingreso` y no registrar la orden OC-6002.
 
+---
+
+  #### HU-10 — Despachar un lote a un taller
+
+  **Responsable:** Juan José Escobar
+
+  ##### CP-HU10-01 — Despachar un lote correctamente
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El formulario pide el taller al que se envía y la descripción de las prendas.
+  * Al despachar, la orden queda en estado En confección.
+  * El sistema guarda quién despachó y la fecha y hora.
+  * El nombre del taller queda visible después en la orden.
+
+  **Precondiciones:**
+
+  * La orden OC-5003 tiene la etapa Corte completada.
+  * Existe personal con rol Logística (Luis Betancur).
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/00000000-0000-0000-0000-0000000000f3`.
+  2. Escribir `Confecciones La Ceja` en el campo del taller.
+  3. Escribir `120 camisas talla M` en la descripción de las prendas.
+  4. Seleccionar `Luis Betancur` como quien hace el despacho.
+  5. Pulsar `Marcar como despachado`.
+  6. Consultar OC-5003 en el tablero.
+
+  **Resultado esperado:**
+
+  Dada una orden con el corte completado, cuando logística registra el envío de un lote, el sistema debe mostrar una confirmación, listar el lote con el taller, la descripción, el responsable y la fecha y hora, mostrar la orden como En confección, y reflejar el nombre del taller en el tablero.
+
+  ---
+
+  ##### CP-HU10-02 — Bloquear el despacho de una orden sin corte
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * No se puede despachar una orden cuya etapa de corte no esté completada.
+
+  **Precondiciones:**
+
+  * La orden OC-5002 no tiene la etapa Corte completada.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/00000000-0000-0000-0000-0000000000f2`.
+  2. Revisar la sección de despacho a taller.
+
+  **Resultado esperado:**
+
+  Dada una orden cuyo corte no está completado, cuando se consulta su detalle, el sistema no debe ofrecer el formulario de despacho y debe indicar que antes hay que marcar la etapa de corte.
+
+  ---
+
+  #### HU-13 — Cerrar la orden
+
+  **Responsable:** Juan José Escobar
+
+  ##### CP-HU13-01 — Completar una orden con los tres reportes
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El sistema permite reportar por separado etiquetas, documentos de despacho y factura.
+  * Al completar las tres, la orden pasa a estado Completada y sale del listado de órdenes en curso.
+  * El sistema guarda quién cerró la orden y la fecha y hora.
+
+  **Precondiciones:**
+
+  * La orden OC-5006 está marcada como Lista para despachar.
+  * Existe personal con rol Secretaría (Paula Henao).
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/cierre`.
+  2. Seleccionar `Paula Henao` en el desplegable de quién reporta.
+  3. Pulsar `Reportar etiquetas` en la orden OC-5006.
+  4. Pulsar `Reportar documentos`.
+  5. Escribir `FE-9021` como número de factura y pulsar `Reportar factura`.
+  6. Pulsar `Dar la orden por completada`.
+  7. Consultar OC-5006 en el tablero.
+
+  **Resultado esperado:**
+
+  Dada una orden lista para despachar, cuando la secretaría reporta las tres cosas del cierre y la completa, el sistema debe confirmar cada reporte por separado, guardar el número de factura en la orden, dejar registro de quién cerró y cuándo, retirar la orden del listado de cierre y mostrarla como completada en el tablero.
+
+  ---
+
+  ##### CP-HU13-02 — Impedir completar una orden con reportes faltantes
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La orden no se puede dar por completada si falta cualquiera de las tres cosas.
+
+  **Precondiciones:**
+
+  * La orden OC-5006 está marcada como Lista para despachar.
+  * Ninguno de los tres reportes del cierre está hecho.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/cierre`.
+  2. Seleccionar `Paula Henao` en el desplegable de quién reporta.
+  3. Pulsar `Reportar etiquetas` en la orden OC-5006.
+  4. Revisar las acciones disponibles para esa orden.
+
+  **Resultado esperado:**
+
+  Dada una orden con solo una parte del cierre reportada, cuando la secretaría la consulta, el sistema no debe ofrecer la acción de completarla y debe indicar cuántos reportes faltan.
+
   ---
 ## 3. Ejecución de las Pruebas y Reporte de Errores
 
