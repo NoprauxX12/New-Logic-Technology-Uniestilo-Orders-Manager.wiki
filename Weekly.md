@@ -436,10 +436,12 @@
 > **Juan José Díaz**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Les expliqué a mis compañeros los requisitos, las historias de usuario y sus criterios de aceptación, para que todos entendiéramos igual lo que hay que construir en el Sprint 1.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Evaluar con el equipo si Odoo sirve como base del sistema, revisando cómo se adapta al flujo de Uniestilo.
+>   * Empezar a diseñar el modelo de datos de la orden.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * El flujo de Uniestilo no calza con un módulo estándar de Odoo: la validación de telas va separada de la de insumos y las órdenes de corrección no existen en un ERP común.
 
 ---
 
@@ -493,10 +495,12 @@
 > **Juan José Díaz**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Evalué Odoo con el equipo y armé un primer modelo de datos de la orden.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Participar en la decisión de cambiar el stack a Next.js y Supabase, desplegado en Vercel.
+>   * Revisar los límites del plan gratuito de Supabase y Vercel que afectan el diseño.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Descartamos Odoo por la curva de aprendizaje: su marco propio (modelos en Python, vistas en XML, ORM) se comía el tiempo del sprint. Cambiar de stack a esta altura nos quitó tiempo de desarrollo.
 
 ---
 
@@ -552,10 +556,12 @@
 > **Juan José Díaz**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Revisé los límites del stack nuevo. Vercel no deja pasar requests de más de 4,5 MB, así que los archivos se tienen que subir directo a Supabase Storage. Y en el plan gratis no hay transformación de imágenes, así que hay que comprimir en el navegador.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Implementar HU-01: las tablas `cliente`, `orden` e `item_orden`, el guardado en una sola transacción y el formulario de registro.
+>   * Documentar el modelo de la orden y las escrituras transaccionales en ADRs.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * Hubo que decidir cómo guardar la orden y sus prendas sin dejar datos a medias si algo falla. Lo resolvimos con una función en Postgres que hace todo en una sola transacción.
 
 ---
 
@@ -614,10 +620,15 @@
 > **Juan José Díaz**
 >
 > * **¿Qué hiciste la semana pasada?**
->
+>   * Implementé HU-01 (PR #27). Corregí que el número de orden de compra no distinga mayúsculas y que el cliente se unifique por NIT.
+>   * Hice la base compartida de las historias de marcado (PR #28): cinco migraciones que completan el modelo entidad-relación, el motor de workflow con la secuencia de etapas y un seed con órdenes en distintos puntos del flujo.
+>   * Con el PR #36 quedó una sola función para saber quién marca mientras no hay login, y cada etapa quedó enlazada con su pantalla.
 > * **¿Qué vas a hacer esta semana?**
->
+>   * Implementar HU-11, confirmar la recepción de prendas del taller.
+>   * Revisar con el equipo la retroalimentación de la revisión del Sprint 1.
 > * **¿Encontraste algún obstáculo en el camino?**
+>   * El motor exigía las nueve etapas, pero el Sprint 1 solo construye cuatro, así que una orden recién creada quedaba trancada. Ahora el motor salta las etapas que todavía no tienen pantalla.
+>   * El CI fallaba con `npm ci` en Linux por el `package-lock`, y había un choque entre las 13 etapas del tablero y las 9 del modelo entidad-relación.
 
 ---
 
