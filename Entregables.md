@@ -655,11 +655,6 @@ Esa delimitación es la que hace visible el vacío: las soluciones existentes at
 
   Dada una orden cuya recepción no fue confirmada por Logística, cuando el usuario de Marcación la consulta, el sistema debe mostrar la acción deshabilitada e indicar que Logística debe confirmar primero la recepción de las prendas.
 
-- ### Ejecución de las Pruebas y Reporte de Errores:
-  _(Evidencia de ejecución de los casos de prueba; bugs reportados en la herramienta de gestión)_
-- ### Conexión HU-CA-CP-Errores:
-  _(Trazabilidad entre historias de usuario, criterios de aceptación, casos de prueba y errores)_
-
 --- 
 
   #### HU-01 — Registrar una nueva orden
