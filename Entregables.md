@@ -1360,40 +1360,11 @@ La documentación completa, con justificación de cada decisión y sus referenci
 - ### Acta de Review:
   [Acta de Review · Sprint 1 · Uniestilo.pdf](https://github.com/user-attachments/files/32221221/Acta.de.Review.Sprint.1.Uniestilo.pdf)
 
-### Qué se presentó
+  La Product Owner aceptó el incremento del Sprint 1 y destacó el avance frente al estado inicial del proyecto. Se confirmó que el sistema ya permite saber a qué taller se envía cada lote, con su responsable y su fecha; lo que falta para verlo completo en el tablero es la confirmación de recepción, que se construye en el siguiente sprint.
 
-El recorrido del sistema sobre datos de prueba con órdenes en distintos puntos del proceso: registro de una orden con sus prendas, marcación del corte completado, despacho de lotes a talleres satélite, llegada a marcación, cierre de la orden con sus tres reportes, y el tablero general con la trazabilidad de cada etapa. Queda pendiente la confirmación de recepción de los lotes que vuelven del taller, que se construye en el siguiente sprint.
+  De la revisión salieron siete compromisos: completar el ciclo de logística con HU-11; flexibilizar la descripción de prendas para admitir los distintos tipos de talla y las hechas a la medida —para lo cual la Product Owner enviará el material de cómo las registran hoy—; renombrar la etapa *marcación* como *confección*, que es el término que usa la empresa; extender el reporte de errores a las etapas intermedias del proceso, con retorno a la etapa donde se originó el problema; aplicar el nuevo alcance de HU-04, donde todo el equipo consulta la ficha técnica y solo diseño puede modificarla; y entregar una demostración en video de hasta tres minutos con el recorrido de la aplicación.
 
-### Retroalimentación de la Product Owner
-
-La Product Owner manifestó su conformidad con los resultados y reconoció un avance considerable frente al estado inicial del proyecto.
-
-Sobre su pregunta de si el sistema permite saber a qué taller se envía el trabajo: la funcionalidad ya está construida y opera — al despachar un lote queda registrado el taller, las prendas, el responsable y la fecha. La observación es que ese avance todavía no se aprecia completo en el tablero, porque el ciclo de logística se cierra con la confirmación de recepción, que aún no está implementada.
-
-### Observaciones y ajustes acordados
-
-**Descripción de tallas.** La empresa maneja varios tipos de talla y parte de las prendas se confecciona a la medida. El campo de descripción sugiere hoy, con su texto de ejemplo, un formato que no cubre todos los casos. Se conserva la flexibilidad del campo, se permite indicar el tipo de talla de cada prenda y se ajusta el ejemplo para no inducir a un único formato.
-
-**Nombre de las etapas.** Lo que el sistema llama *marcación* —la etapa inmediatamente anterior al despacho— en Uniestilo se conoce como *confección*. Aunque es solo nomenclatura, se cambia para que la transición al sistema sea natural y las personas del taller reconozcan su propio vocabulario.
-
-**Errores en etapas intermedias.** El diseño actual solo contempla la corrección al final, cuando el cliente devuelve el pedido. En la práctica los errores también se originan en la ficha técnica, el corte, el bordado y el marcado. Se extiende el manejo de errores a esas etapas, con la posibilidad de devolver la orden a donde se originó el problema.
-
-**Alcance de HU-04.** Se modificó la descripción: adjunta la ficha técnica, todo el equipo puede consultarla en solo lectura, y únicamente diseño puede modificarla —adjuntarla o reemplazarla, esto último para los casos de corrección—.
-
-### Compromisos
-
-Los compromisos del equipo se incorporan a la planeación del siguiente sprint y se presentarán en su revisión.
-
-| N.º | Compromiso | Responsable |
-|---|---|---|
-| C-01 | Completar el ciclo de logística con la confirmación de recepción de los lotes (HU-11), para que el despacho se refleje completo en el tablero | Equipo de desarrollo |
-| C-02 | Remitir el material que describe cómo se registran hoy los tipos de talla y las prendas a la medida | Product Owner |
-| C-03 | Ajustar la descripción de prendas a los tipos de talla de la empresa, a partir del material de C-02 | Equipo de desarrollo |
-| C-04 | Renombrar la etapa *marcación* como *confección* en todas las pantallas | Equipo de desarrollo |
-| C-05 | Implementar el reporte de errores en ficha técnica, corte, bordado y marcado, con retorno a la etapa donde se originó | Equipo de desarrollo |
-| C-06 | Aplicar el nuevo alcance de HU-04: consulta para todo el equipo, modificación solo para diseño | Equipo de desarrollo |
-| C-07 | Entregar una demostración en video con el recorrido completo de la aplicación, máximo tres minutos | Equipo de desarrollo |
-
+  El detalle completo está en el acta adjunta.
 
 </details>
 
