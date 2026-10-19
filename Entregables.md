@@ -1371,5 +1371,117 @@ La documentación completa, con justificación de cada decisión y sus referenci
 ---
 
 <!-- # Sprint 2 -->
+<details>
+
+<summary>Entregable - Sprint #2</summary>
+
+# Sprint 2
+
+## 1. Caso de Negocio (Segunda versión)
+
+- ### Sección 4. Finanzas
+
+  - #### Presupuesto Pre-Operación:
+
+    | Rubros | Unidad | Costo unitario | Cantidad | Subtotal |
+    |---|---|---|---|---|
+    | Personal | | | | |
+    | Equipos | | | | |
+    | Licencias, activos digitales | | | | |
+    | Transporte | | | | |
+    | Registro de propiedad intelectual | | | | |
+    | Publicidad | | | | |
+    | **TOTAL** | | | | |
+
+  - #### Presupuesto de la Operación:
+
+    - ##### Costos Fijos:
+
+      | Rubro | Valor mensual |
+      |---|---|
+      | | |
+
+    - ##### Costos Variables:
+
+      | Rubro | Valor por unidad o cliente |
+      |---|---|
+      | | |
+
+- ### Sección 5. Riesgos
+
+  - #### Inventario de Riesgos:
+
+    | Código | Riesgo | Descripción |
+    |---|---|---|
+    | R1 | | |
+
+  - #### Matriz de Probabilidad e Impacto:
+
+  - #### Matriz RACI:
+
+    | Actividad de gestión de riesgos | Product Owner (PO) | Scrum Master (SM) | Tech Lead (TL) | Stakeholder |
+    |---|---|---|---|---|
+    | 1. Identificar riesgos | | | | |
+
+  - #### Estrategias de Mitigación:
+
+## 2. Casos de Prueba
+
+- ### Diseño de Casos de Prueba:
+
+- ### Ejecución de las Pruebas y Reporte de Errores:
+
+## 3. Pruebas Automáticas de Software
+
+- ### Estrategia de Pruebas Automáticas:
+
+  | Funcionalidad | Tipo de prueba | Justificación |
+  |---|---|---|
+  | | | |
+
+- ### Coherencia con los Casos de Prueba y Criterios de Aceptación:
+
+- ### Extras
+  - #### Corrección de hallazgos del análisis estático (Sprint 1):
+  - #### Ejecución de pruebas en cada Pull Request:
+  - #### Control de Coverage:
+
+## 4. Protocolo de Pruebas de Usabilidad
+
+- ### Tareas:
+
+- ### Hipótesis y Preguntas:
+
+## 5. Desarrollo de Código (MVP Sprint 2)
+
+- ### Cumplimiento Funcional:
+
+- ### Gestión Técnica del Desarrollo:
+
+## 6. Backlog y Gestión del Proyecto
+
+- ### Backlog al día:
+
+- ### Cierre del Sprint:
+
+- ### Actualización de entregas anteriores:
+
+## 7. Evidencias de Ceremonias
+
+- ### Sprint Planning:
+
+- ### Daily Scrum:
+
+- ### Sprint Review:
+
+- ### Sprint Retrospective:
+
+## 8. Sustentación
+
+- ### Video de la Review (cliente):
+
+- ### Acta de Review:
+
+</details>
 
 <!-- # Sprint 3 -->
