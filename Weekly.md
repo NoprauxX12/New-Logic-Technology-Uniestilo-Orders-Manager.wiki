@@ -690,3 +690,238 @@
 
 </details>
 
+--- 
+
+<details>
+<summary><b>Weeklies - Sprint 2</b></summary>
+
+### Semana 10
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé los requisitos de la ficha técnica y las alertas de tela, y cómo se relacionan con el flujo de las órdenes.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Empezaré la HU-04 para que diseño pueda adjuntar la ficha técnica a una orden y revisaré la HU-07 para mostrar las alertas de tela en el tablero del administrador.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Necesito coordinar con el equipo los permisos de los archivos y la información que tendrán las alertas.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Apoyé la organización del sprint y revisé los requisitos y las dependencias entre las funcionalidades del equipo.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Trabajaré en la HU-02 para marcar las cotizaciones como enviadas y aprobadas. También revisaré el alcance del asistente de IA y la creación y modificación de usuarios.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo coordinar las dudas del equipo con Laura y asegurar que las funcionalidades sigan el mismo flujo de las órdenes.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé el proceso de validación de telas y las condiciones para que una orden pueda continuar hacia corte.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Empezaré la HU-06 para enviar alertas por falta de tela con el número de orden y los detalles del material. También revisaré la HU-22 para registrar su llegada.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Necesito coordinar el registro de las alertas con su visualización en el tablero del administrador.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé la HU-03 y la información de clientes, órdenes y referencias que se necesita para programar el trabajo de diseño.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Empezaré la lista de programación de cinco o seis clientes, incluyendo su prioridad, número de programación, razón social, referencias y totales por referencia.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo organizar la información para que diseño pueda consultarla claramente, sin mostrar tallas ni valores unitarios.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé la HU-09 y la HU-05 para identificar las condiciones de bloqueo por saldo pendiente y los datos necesarios para programar tela.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Trabajaré en el bloqueo de órdenes con saldo pendiente y comenzaré el formulario de programación de tela por ítem.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Tuve dificultades iniciales con el inicio de sesión en Supabase local, que debí resolver para continuar con las pruebas.
+
+---
+
+### Semana 11
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en la carga de fichas técnicas y en su asociación con las órdenes.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Continuaré con las validaciones de archivos y avanzaré en las alertas del tablero, incluyendo la opción de marcarlas como resueltas.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo revisar los permisos para que diseño pueda adjuntar la ficha y los demás roles puedan visualizarla.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en las marcaciones de cotización enviada y aprobada, y revisé las funcionalidades del asistente y la gestión de usuarios.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Continuaré con el asistente para consultar el estado de las órdenes en lenguaje natural y con la HU-24 para crear y modificar usuarios.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo asegurar que el asistente consulte información real de las órdenes y funcione únicamente en modo de lectura.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en el envío de alertas con los detalles de la tela faltante y su relación con cada orden.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Continuaré con la HU-22 para marcar la llegada de la tela y permitir que la orden continúe hacia corte cuando corresponda.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo mantener consistentes los estados de las alertas y las órdenes para evitar que una orden avance con material pendiente.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en la selección de clientes y órdenes para la programación hacia diseño.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Continuaré con el orden de prioridad de la lista y la presentación de las referencias y sus totales.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo conservar la relación correcta entre los clientes, sus órdenes y las referencias incluidas en cada programación.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Implementé y probé el bloqueo de órdenes con saldo pendiente de la HU-09.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Continuaré con la HU-05 para registrar tipo de tela, cantidad, unidad y observaciones por ítem, junto con el checkpoint de tela programada.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo comprobar las condiciones que permiten programar tela para que solo aparezcan las órdenes que corresponden a esta etapa.
+
+---
+
+### Semana 12
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en la consulta de fichas técnicas y en la visualización y resolución de alertas de tela.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré la integración con las funcionalidades del equipo y prepararé las pruebas para la demostración del proyecto.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Necesito comprobar que los permisos y los estados de las alertas funcionen correctamente con los cambios recientes del equipo.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en el asistente de IA y en la creación y modificación de usuarios.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré los ajustes para mostrar la ficha técnica a todos los roles y en las distintas vistas. También coordinaré con Laura la reunión para mostrar los avances.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo coordinar la integración de las funcionalidades y revisar que cada rol pueda consultar la ficha sin obtener permisos que no le corresponden.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en el registro de llegada de tela y su relación con las alertas y la continuidad de las órdenes.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Probaré el flujo completo desde la detección del faltante hasta la llegada del material y la liberación hacia corte.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Necesito órdenes de prueba en diferentes estados para comprobar cuándo debe mantenerse el bloqueo y cuándo debe permitirse continuar.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en el orden de la programación y en la presentación de los datos por cliente y referencia.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré la selección de cinco o seis clientes, los totales por referencia y la integración con el flujo hacia diseño.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo comprobar que las órdenes seleccionadas tengan la información necesaria para generar una programación completa.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Avancé en el formulario de programación de tela y comprobé el guardado de la información y del checkpoint.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Ajustaré las validaciones para conservar los campos cuando ocurra un error y revisaré la integración con los cambios de develop.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Detecté que los campos podían perderse cuando fallaba una validación. También fue necesario ajustar pruebas al nuevo flujo de tela programada.
+
+---
+
+### Semana 13
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en la revisión integrada de la ficha técnica y las alertas de tela para preparar la demostración.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Apoyaré el cierre de la entrega y la preparación del piloto. En la reunión con Laura mostramos los avances y acordamos reiniciar los datos de prueba y configurar los usuarios reales.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Queda pendiente recibir los correos y confirmar los roles de las personas de UniEstilo para comprobar sus accesos.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Coordiné la preparación de la demostración y apoyé la revisión de los avances y la integración del equipo.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Coordiné la reunión con Laura para mostrar el proyecto. Daré seguimiento al reinicio de los datos de prueba y a la recepción de los correos para crear o ajustar las cuentas y asignar los roles antes del piloto.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * La configuración de los usuarios reales depende de recibir los correos de UniEstilo y confirmar el rol de cada persona. También debemos coordinar el reinicio de los datos.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en las pruebas del flujo de alertas, llegada de tela y continuidad hacia corte.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Apoyaré la entrega y revisaré este flujo durante la preparación del piloto, siguiendo los acuerdos de la reunión con Laura.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Después de reiniciar los datos de prueba será necesario comprobar el flujo con nuevas órdenes y con las cuentas reales de UniEstilo.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en la revisión de la programación hacia diseño y en su integración con el flujo de las órdenes.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Apoyaré el cierre de la entrega y la preparación del piloto acordado con Laura, revisando la programación con los usuarios que utilizarán esta funcionalidad.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * La validación con usuarios reales queda pendiente de preparar el entorno y recibir la información para configurar sus cuentas y roles.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en las validaciones de HU-05 y en la integración con los cambios de develop, incluyendo los ajustes de las pruebas del flujo.
+> * **¿Qué vas a hacer esta semana?** 
+>   * Completaré el envío de HU-05 a revisión y la documentación de la entrega. Ya comprobé el guardado, la conservación de campos ante errores, la vista  en celular y el bloqueo de acceso para logística. También pasaron formato, lint, TypeScript y las 346 pruebas. Apoyaré la preparación del piloto acordado con Laura.
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Windows reservó los puertos de Supabase y bloqueó la conexión local. Lo resolví cambiando los puertos y aplicando las migraciones pendientes. Además, preparé una orden ficticia porque las existentes no cumplían las condiciones para probar la programación de tela.
+
+---
+
+</details>
+
