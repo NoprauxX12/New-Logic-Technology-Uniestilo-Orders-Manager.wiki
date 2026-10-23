@@ -1411,19 +1411,78 @@ La documentación completa, con justificación de cada decisión y sus referenci
 
   - #### Inventario de Riesgos:
 
-    | Código | Riesgo | Descripción |
-    |---|---|---|
-    | R1 | | |
+    Se identifican diez riesgos asociados tanto al cierre del desarrollo como a la puesta en marcha y operación real del sistema en **Uniestilo S.A.S.**
+
+    | Código | Categoría | Riesgo | Descripción |
+    |---|---|---|---|
+    | **R1** | Operación y adopción | Resistencia al cambio y doble registro en papel | El personal de planta o la administración desconfía del tablero digital y continúa llevando el estado de los pedidos en cuadernos, hojas físicas y WhatsApp en paralelo, dejando la plataforma desactualizada (asociado a la decisión `D6` e hipótesis `H7`). |
+    | **R2** | Operación y usabilidad | Fricción de uso en operarios con baja alfabetización digital | Operarios de corte, confección o logística se bloquean ante formularios extensos, menús complejos o mensajes técnicos de error en el celular dentro del taller, abandonando el registro oportuno de avances (`RNF-08`, decisiones `D1`–`D5`). |
+    | **R3** | Infraestructura y operación | Pausa automática de la base de datos en el plan gratuito de Supabase | En el plan *Free* de Supabase, el proyecto entra en pausa tras 7 días continuos sin actividad (por ejemplo, en vacaciones colectivas de fin de año o Semana Santa), dejando el sistema inaccesible al retomar labores (`RNF-06`). |
+    | **R4** | Infraestructura y archivos | Rechazo en carga de fichas técnicas o agotamiento de cuota en Storage | Las funciones serverless de Vercel rechazan cuerpos de petición mayores a 4,5 MB y el plan gratuito de Supabase limita el almacenamiento a 1 GB (50 MB por archivo) y 5 GB/mes de transferencia, lo que puede bloquear la carga o descarga de fichas técnicas pesadas (`HU-04`). |
+    | **R5** | Continuidad del negocio | Ausencia de soporte técnico interno tras finalizar el semestre | Al concluir el período académico y las semanas de prueba pactadas en el acuerdo de colaboración, Uniestilo no cuenta con personal propio de TI para administrar el despliegue, renovar credenciales o atender incidentes si no se formaliza un servicio de mantenimiento. |
+    | **R6** | Integración externa (IA) | Indisponibilidad, límite de cuota o cambio en el proveedor de LLM | El asistente de consulta en lenguaje natural (`HU-15`, `HU-21`) depende de la API de un proveedor externo de IA; caídas del servicio, *rate limits* o alucinaciones pueden afectar las consultas rápidas del administrador (`RNF-12`). |
+    | **R7** | Seguridad y datos | Acceso o modificación no autorizada de etapas, precios o cuentas | Un usuario con rol operativo visualiza o altera valores financieros, cuentas o avances de otra sección por una omisión en las políticas Row Level Security (RLS) o en funciones con privilegios elevados (`RNF-04`). |
+    | **R8** | Conectividad en planta | Intermitencia de red móvil (4G) o Wi-Fi en el taller de Marinilla | Pérdida momentánea de conexión desde el celular en zonas de planta al marcar un avance o registrar un lote hacia taller satélite, generando incertidumbre sobre si la acción quedó guardada o intentos de envío repetidos (`RNF-01`, `RNF-05`). |
+    | **R9** | Desarrollo y alcance | Ajustes tardíos tras la ejecución de las pruebas de usabilidad | Durante las sesiones con usuarios reales en el Sprint 3 pueden emerger hallazgos de severidad alta en vocabulario o flujo (como ocurrió en el Sprint 1 con el cambio de *marcación* a *confección* y el manejo de tallas a medida) con poco margen de tiempo antes de la entrega final. |
+    | **R10** | Disponibilidad y datos | Caída prolongada de servicios en la nube o pérdida de información operativa | Interrupción de Vercel o Supabase en horario laboral (lunes a sábado) o pérdida accidental de registros de órdenes en curso sin un procedimiento de restauración verificado (`RNF-06`, `RNF-07`). |
 
   - #### Matriz de Probabilidad e Impacto:
 
+    Siguiendo la escala definida en el documento maestro, cada riesgo se ubica según su probabilidad de ocurrencia y el impacto que tendría sobre la operación de Uniestilo o el cumplimiento del proyecto:
+
+    | Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
+    |---|---|---|---|---|---|
+    | **Seguro** | 🟢 Riesgo Bajo | 🟡 Riesgo Moderado | 🟠 Riesgo Alto | 🔴 Riesgo Extremo | 🔴 Riesgo Extremo |
+    | **Muy Probable** | 🟢 Riesgo Mínimo | 🟢 Riesgo Bajo | 🟡 Riesgo Moderado<br>**[ R9 ]** | 🟡 Riesgo Moderado<br>**[ R3, R5 ]** | 🔴 Riesgo Extremo |
+    | **Posible** | 🟢 Riesgo Mínimo | 🟢 Riesgo Bajo<br>**[ R6, R8 ]** | 🟡 Riesgo Moderado<br>**[ R2, R4 ]** | 🟡 Riesgo Moderado<br>**[ R1 ]** | 🟠 Riesgo Alto |
+    | **Poco Probable** | 🟢 Riesgo Mínimo | 🟢 Riesgo Bajo | 🟢 Riesgo Bajo | 🟡 Riesgo Moderado<br>**[ R7 ]** | 🟠 Riesgo Alto |
+    | **Raro** | 🟢 Riesgo Mínimo | 🟢 Riesgo Mínimo | 🟢 Riesgo Bajo | 🟡 Riesgo Moderado | 🟠 Riesgo Alto<br>**[ R10 ]** |
+
+    **Resumen de valoración:**
+
+    | Código | Riesgo | Probabilidad | Impacto | Nivel resultante |
+    |---|---|---|---|---|
+    | **R10** | Caída prolongada de servicios cloud o pérdida de datos | Raro | Catastrófico | 🟠 **Riesgo Alto** |
+    | **R1** | Resistencia al cambio y doble registro en papel | Posible | Crítico | 🟡 **Riesgo Moderado** |
+    | **R3** | Pausa automática de la base de datos en plan gratuito | Muy Probable | Crítico | 🟡 **Riesgo Moderado** |
+    | **R5** | Ausencia de soporte técnico post-entrega | Muy Probable | Crítico | 🟡 **Riesgo Moderado** |
+    | **R7** | Acceso o modificación no autorizada por fallo de permisos | Poco Probable | Crítico | 🟡 **Riesgo Moderado** |
+    | **R9** | Ajustes tardíos tras las pruebas de usabilidad | Muy Probable | Moderado | 🟡 **Riesgo Moderado** |
+    | **R2** | Fricción de uso en operarios con baja alfabetización digital | Posible | Moderado | 🟡 **Riesgo Moderado** |
+    | **R4** | Rechazo en carga de fichas técnicas o límite de Storage | Posible | Moderado | 🟡 **Riesgo Moderado** |
+    | **R6** | Indisponibilidad o límite de cuota del proveedor de LLM | Posible | Marginal | 🟢 **Riesgo Bajo** |
+    | **R8** | Intermitencia de red móvil o Wi-Fi en planta | Posible | Marginal | 🟢 **Riesgo Bajo** |
+
   - #### Matriz RACI:
 
-    | Actividad de gestión de riesgos | Product Owner (PO) | Scrum Master (SM) | Tech Lead (TL) | Stakeholder |
-    |---|---|---|---|---|
-    | 1. Identificar riesgos | | | | |
+    Nivel de involucramiento de cada rol del proyecto en las actividades de gestión de riesgos (**R:** *Responsible* — ejecuta la actividad; **A:** *Accountable* — aprueba y responde por el resultado; **C:** *Consulted* — aporta criterio antes de decidir; **I:** *Informed* — es notificado del resultado):
+
+    | Actividad de gestión de riesgos | Product Owner (PO) | Scrum Master (SM) | Tech Lead (TL) | Equipo de Desarrollo (DEV) | Stakeholder (Uniestilo) |
+    |---|:---:|:---:|:---:|:---:|:---:|
+    | **1. Identificar riesgos técnicos y de negocio** | A | R | C | C | I |
+    | **2. Analizar probabilidad, impacto y priorizar en la matriz** | C | A | R | C | I |
+    | **3. Diseñar e implementar controles técnicos (RLS, pgTAP, cuotas, IA)** | I | I | A | R | I |
+    | **4. Planear y ejecutar pruebas de usabilidad y adopción en planta** | A | R | C | R | C |
+    | **5. Monitorear disponibilidad, backups y límites de infraestructura** | I | C | A | R | I |
+    | **6. Activar planes de contingencia ante incidentes operativos** | A | C | R | R | I |
+    | **7. Ejecutar el *hand-off* gradual y definir soporte post-entrega** | A | R | C | C | C |
 
   - #### Estrategias de Mitigación:
+
+    Para cada riesgo identificado se define una estrategia preventiva (orientada a reducir la probabilidad) y una medida de contención o contingencia (orientada a limitar el impacto si el evento se materializa), alineadas con los responsables de la matriz RACI:
+
+    | Código | Responsable principal | Estrategia de mitigación (Prevención) | Plan de contención / contingencia (Si ocurre) |
+    |---|---|---|---|
+    | **R1**<br>*(Doble registro y resistencia al cambio)* | **PO / SM** | • Transición gradual (*hand-off* asistido): llevar las órdenes en paralelo (físico + software) solo durante la fase de estabilización con acompañamiento a Néstor y Laura.<br>• Diseñar el tablero (`HU-14`) para que reemplace exactamente las casillas de tela, corte y confección que hoy se chulean en papel (`D6`). | • Revisar en las sesiones del Sprint 3 qué dato específico siguen buscando en el cuaderno (métrica de confianza `H7`) y ajustar la vista del tablero antes del cierre definitivo del papel. |
+    | **R2**<br>*(Fricción en usuarios poco digitales)* | **DEV / SM** | • Interfaz de 1 a 2 acciones por pantalla según el rol (`D3`), botones grandes para celular (360 px), ordenamiento con flechas en vez de arrastrar (`D1`), vocabulario real del taller (`D4`) y mensajes de error que indican qué hacer (`D5`). | • Aplicar el protocolo de pruebas de usabilidad con los 5 perfiles de Uniestilo; cualquier hallazgo de severidad alta o media se abre como *issue* prioritario y se corrige en el Sprint 3. |
+    | **R3**<br>*(Pausa de Supabase tras 7 días)* | **TL / DEV** | • Configurar un *health-check* automático programado (vía Vercel Cron o GitHub Actions) que realice una consulta ligera periódica a la base de datos para mantener activo el proyecto durante fines de semana largos o recesos. | • Documentar en el manual de entrega el paso de reactivación en 1 clic desde el panel de Supabase y evaluar con el cliente el paso al plan Pro (USD 25/mes) si el volumen crece. |
+    | **R4**<br>*(Límite de 4,5 MB y cuota de Storage)* | **TL / DEV** | • Restringir y validar en el cliente y en el esquema de `HU-04` el formato (PDF/Excel) y el peso máximo del archivo antes de enviarlo, almacenando solo una ficha vigente por orden en el bucket privado. | • Si Uniestilo requiere subir archivos de diseño pesados, habilitar carga directa del navegador a Supabase Storage mediante *signed upload URLs* sin pasar el binario por la función de Vercel. |
+    | **R5**<br>*(Falta de soporte post-entrega)* | **PO / SM** | • Dejar firmado desde el Sprint 0 el acuerdo de colaboración que contempla semanas de prueba acompañadas, junto con documentación de arquitectura (ADRs `0001`–`0010`), scripts de migración reproducibles (`supabase/migrations/`) y administración de cuentas desde la propia interfaz (`HU-24`). | • Entregar guía operativa para el administrador y dejar abierta la opción de contratar soporte o mantenimiento evolutivo por separado una vez concluido el período académico. |
+    | **R6**<br>*(Fallo o cuota del proveedor LLM)* | **TL / DEV** | • Aislar el proveedor detrás de la interfaz propia `lib/ai/` (`RNF-12`, `ADR-0009`) con herramientas estrictamente de solo lectura, permitiendo cambiar de proveedor o modelo cambiando solo variables de entorno. | • El asistente es un apoyo de consulta y no bloquea el flujo productivo: si la API externa falla o agota su cuota, el sistema captura el error amigablemente y el administrador consulta el estado directamente con los filtros del tablero (`HU-14`). |
+    | **R7**<br>*(Fallo de permisos entre roles)* | **TL / DEV** | • Aplicar autorización en dos capas: vistas por rol en Next.js (`ADR-0007`) y políticas **Row Level Security (RLS)** y triggers en Postgres verificados automáticamente en cada PR mediante **724 aserciones en pgTAP** (incluyendo pruebas de mutación). | • Revocar sesiones activas desde la gestión de cuentas (`HU-24`), corregir la política en una nueva migración SQL verificada por CI y auditar los registros inmutables en `avance_seccion`. |
+    | **R8**<br>*(Intermitencia de red en planta)* | **DEV** | • Las operaciones de marcado de etapa y registro (`ADR-0005`) se ejecutan en funciones transaccionales atómicas en Postgres y bloquean la duplicación del mismo checkpoint (`unique` / validación de secuencia), haciendo que reintentar tras un corte de red sea idempotente. | • Mostrar estados de carga claros en el botón al enviar y confirmar visualmente cuando el servidor responde; si la red cae, el usuario puede reintentar sin riesgo de duplicar el avance. |
+    | **R9**<br>*(Cambios tras pruebas de usabilidad)* | **SM / PO** | • Realizar un ensayo piloto interno antes de ir a planta y mantener el motor de workflow centralizado (`checkpoints.ts`) y los Page Objects de E2E desacoplados para que renombrar etapas o textos tome minutos. | • Priorizar con la Product Owner únicamente los hallazgos de severidad **Alta** (que impiden completar la tarea) para el cierre del Sprint 3, dejando las mejoras cosméticas (severidad baja) documentadas para iteraciones futuras. |
+    | **R10**<br>*(Caída cloud o pérdida de datos)* | **TL** | • Delegar la infraestructura en plataformas gestionadas con alta disponibilidad (Vercel y Supabase) y conservar todo el esquema, funciones, políticas y datos semilla versionados en Git (`npx supabase db reset`). | • Restaurar el último respaldo automático diario de la base de datos (`RNF-07`, RPO ≤ 24 h, RTO ≤ 4 h); mientras se restablece el servicio, las entregas en curso pueden anotarse temporalmente y registrarse al volver en línea. |
 
 ## 2. Casos de Prueba
 
