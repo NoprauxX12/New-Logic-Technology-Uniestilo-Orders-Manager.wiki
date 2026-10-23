@@ -1433,18 +1433,87 @@ La documentación completa, con justificación de cada decisión y sus referenci
 
 ## 3. Pruebas Automáticas de Software
 
-- ### Estrategia de Pruebas Automáticas:
+### 3.1 Estrategia
 
-  | Funcionalidad | Tipo de prueba | Justificación |
-  |---|---|---|
-  | | | |
+La calidad se protege con **tres capas de pruebas automáticas**, de la más rápida y barata a la más completa, más un conjunto de controles estáticos. Cada capa cubre un riesgo distinto y ninguna reemplaza a las otras:
 
-- ### Coherencia con los Casos de Prueba y Criterios de Aceptación:
+| Capa | Herramienta | Qué verifica | Cantidad actual |
+|---|---|---|---|
+| Unitarias y de componente | Vitest + Testing Library | Reglas del dominio, esquemas de validación y componentes con lógica, en aislamiento | 649 pruebas en 67 archivos |
+| Integración (base de datos) | pgTAP sobre Postgres real (Supabase local) | Políticas RLS, triggers, restricciones y funciones atómicas | 724 aserciones en 12 archivos |
+| E2E (extremo a extremo) | Playwright + Chromium | Que pantalla, Server Action y base funcionen juntas, como las usaría una persona | 8 pruebas en 3 flujos |
 
-- ### Extras
-  - #### Corrección de hallazgos del análisis estático (Sprint 1):
-  - #### Ejecución de pruebas en cada Pull Request:
-  - #### Control de Coverage:
+**Controles estáticos:** formato (Prettier), lint (ESLint), chequeo de tipos (TypeScript estricto) y `npm audit` de las dependencias de producción (0 vulnerabilidades).
+
+**Cómo se ejecutan.** Cada pull request hacia `develop` o `main` dispara automáticamente tres jobs en GitHub Actions: **CI** (formato, lint, tipos, Vitest y build), **Base de datos** (aplica todas las migraciones y el seed desde cero y corre pgTAP) y **E2E** (levanta Supabase local y la aplicación compilada y corre los flujos). También se pueden correr a mano:
+
+- `npm run check`: formato, lint, tipos y Vitest. Se corre antes de abrir un PR.
+
+- `npm run test:db`: pruebas pgTAP contra la base local.
+
+- `npm run test:e2e`: pruebas E2E (`npm run test:e2e:ui` para depurar viendo el navegador).
+
+
+**Criterios de diseño de la estrategia:**
+
+1. **Donde está el riesgo del dominio se prueba más.** Las reglas del flujo de una orden (secuencia de 13 etapas, rol dueño de cada una, no repetir ni saltar) se prueban con muchas pruebas unitarias baratas.
+
+2. **La seguridad vive en la base de datos**, así que se prueba allí y no solo en la interfaz: una Server Action se puede invocar con una petición directa, por lo que esconder un botón no basta. pgTAP prueba cada política y cada trigger contra Postgres real.
+3. **Cada funcionalidad tiene al menos un caso feliz y uno alternativo** (un rechazo, un dato inválido, un rol que no corresponde), como pide la materia.
+4. **Las pruebas de la base no se escriben para pasar.** Se comprobó que detectan fallos rompiendo a propósito una protección y verificando que el test falle (15 mutaciones en pgTAP y varias en E2E).
+5. **Las pruebas automáticas no reemplazan a las manuales:** complementan. Lo automático cubre lo repetible (reglas, permisos, cálculos, secuencias); lo manual se reserva para lo humano: si el texto se entiende en el taller, si los botones son cómodos para quien no es digital y si la pantalla se ve bien en celular (360 px).
+
+### 3.2 Tabla de pruebas por funcionalidad
+
+| Funcionalidad | Tipo de prueba | Justificación |
+|---|---|---|
+| **Motor del flujo de la orden** (secuencia de 13 etapas, rol dueño, no repetir ni saltar, órdenes en curso, etapa inicial) | Unitarias (Vitest) + Integración (pgTAP) | Es el corazón del sistema y donde está el mayor riesgo. Las reglas son funciones puras, así que las pruebas unitarias son rápidas y numerosas (transiciones válidas, rol equivocado, etapa repetida o fuera de secuencia). pgTAP prueba en la base una matriz de 13 etapas por 7 roles y comprueba que la copia SQL de la secuencia (`rol_dueno`) coincide con la de la aplicación. |
+| **HU-01 Registrar una orden** (datos del pedido, prendas, tallajes) | Unitarias + Integración (pgTAP) + E2E (flujo 1) | Los esquemas de validación y el cálculo de tallas son lógica pura (unitarias: dato válido, fecha de entrega anterior, cantidades inválidas). `registrar_orden` escribe cliente, orden y prendas en una transacción, y solo pgTAP prueba que sea atómica y que reutilice el cliente por NIT. El E2E prueba el formulario real con 2 prendas y que la orden quede en el tablero. Alternativos: número de orden repetido y formulario vacío. |
+| **HU-02 Cotización enviada y aprobada** | Unitarias (escenario) + E2E (flujo 3) | La regla «primero se envía, después se aprueba» es lógica pura probada como escenario. El flujo 3 comprueba la pantalla real y el rol de secretaría. |
+| **HU-03 Programar órdenes a diseño** | Unitarias + Integración (pgTAP) + E2E (flujo 3) | Las reglas de la hoja (sin repetidas, tope, orden) son unitarias. `programar_ordenes_a_diseno` es una función atómica que solo secretaría puede ejecutar y que no permite reprogramar: eso solo se prueba contra la base. |
+| **HU-04 Adjuntar la ficha técnica** | Unitarias + Integración (pgTAP) + E2E (flujo 3) | La validación del archivo (tipo y tamaño) es unitaria. El bucket privado y sus políticas (solo diseño sube, a la carpeta de una orden existente, todos leen) se prueban con pgTAP. El E2E sube un PDF real. |
+| **HU-05 Programar la tela por ítem** | Unitarias + Integración (pgTAP) + E2E (flujo 3) | Esquema de cantidad, unidad y tipo (unitarias). `programar_tela` exige ficha previa y valida cada prenda: se prueba en la base con casos felices y rechazos. |
+| **HU-06 y HU-22 Falta de tela y llegada de la tela** | Unitarias + Integración (pgTAP) | Las reglas de aviso y de llegada son unitarias. Que una orden esperando tela no se pueda cortar y que la llegada no se modifique después son garantías de triggers, probadas con pgTAP. |
+| **HU-07 Alertas en el tablero** | Unitarias (componentes) + Integración (pgTAP) | Los componentes se prueban con Testing Library. Que nadie atienda la alerta de otra persona es una política RLS, probada en la base. |
+| **HU-08, HU-09, HU-12 y HU-19 Marcar corte, recogido, marcación y lista para despachar** | Unitarias (componentes y motor) + Integración (pgTAP) + E2E (flujo 3) | Cuatro etapas con el mismo mecanismo: se prueba el motor, el botón por rol y, en la base, que cada rol solo pueda marcar su etapa y firmar a su nombre. El flujo 3 las ejecuta en secuencia con la cuenta de cada rol. |
+| **HU-10 y HU-11 Despachar un lote a taller y confirmar la recepción** | Unitarias + Integración (pgTAP) + E2E (flujo 3) | Reglas y esquemas son unitarios; que no se despache sin recogido y bordado es un trigger probado en la base. |
+| **HU-13 Cerrar la orden** (etiquetas, documentos, factura) | Unitarias + Integración (pgTAP) + E2E (flujo 3) | La factura se registra una sola vez y no cambia con la orden cerrada: esas garantías están en la base y se prueban con pgTAP, incluyendo la corrección de una factura tras devolver la orden. |
+| **HU-14 Tablero de avance** (estado derivado, semáforo, filtros) | Unitarias + E2E (flujo 2) | El estado de una orden no se guarda: se deriva de sus avances, y esa derivación (semáforo, etapas «no aplicó», conteos, zona horaria de Bogotá) es lógica pura. El E2E prueba la búsqueda, los botones rápidos y la entrada al detalle. Alternativos: búsqueda sin tildes, botón «Atrasadas» y sin resultados. |
+| **HU-15 Asistente de IA** | Unitarias (con el proveedor simulado) | El modelo de lenguaje no es determinista, así que no tiene sentido probar sus respuestas literales ni compararlas con una referencia. Se prueba todo lo determinista que lo rodea: las herramientas de solo lectura, el formato de lo que recibe, los esquemas y los límites. |
+| **HU-16 y HU-17 Login y acceso por rol** | Unitarias + Integración (pgTAP) + E2E (flujos 1 y 3) | Qué pantalla ve cada rol es una función pura (unitarias). El permiso real se garantiza en la base con RLS: pgTAP prueba, por cada tabla y rol, qué se puede leer y escribir, que `anon` no tiene acceso y que una cuenta desactivada queda sin acceso. El E2E entra por el login real con las 7 cuentas. |
+| **HU-18 Devolver una orden y órdenes de corrección** | Unitarias (escenario) + Integración (pgTAP) | La bitácora nunca se reescribe: un avance solo puede marcarse como superado, y cualquier otra modificación se rechaza. Esa regla de auditoría solo se prueba en la base. El recorrido de una orden de corrección por cada etapa de entrada se prueba como escenario. |
+| **HU-20 Alerta por proximidad de la fecha de entrega** | Unitarias + Integración (pgTAP) | La función de la base se ejecuta cada día: se prueba que avise a los destinatarios correctos, que sea idempotente y que ningún usuario pueda ejecutarla. |
+| **HU-24 Gestión de cuentas** | Unitarias | Esquemas de validación, reglas (nadie se desactiva a sí mismo) y componentes. |
+| **Seguridad de la base de datos** (RLS, permisos de funciones, tablas, auditoría) | Integración (pgTAP, 724 aserciones) | Toda la autorización está en la base. Las pruebas son una red de seguridad: ya encontraron 9 huecos reales (por ejemplo, secretaría podía editar el valor de una prenda), que se corrigieron en una migración. |
+| **Flujo completo de una orden** (de la creación al cierre, con una cuenta por rol) | E2E (flujo 3) | Es la única prueba que atraviesa todas las pantallas y todos los roles en secuencia: administración registra y secretaría, diseño, corte, logística, marcación y terminación marcan cada etapa. Comprueba que las 13 etapas queden firmadas por su rol («Reportado por Paula Henao (Secretaría)»). |
+
+### 3.3 Pruebas E2E
+
+Se usa **Playwright** y viven en la carpeta `e2e/`, con una estructura de Page Objects (una clase por pantalla) para que un cambio de texto se arregle en un solo lugar:
+
+| Flujo | Caso feliz | Casos alternativos |
+|---|---|---|
+| **1. Registrar una orden** (HU-01) | Entra por el login, pulsa «Registrar una orden», llena el pedido con dos prendas, guarda y la encuentra en el tablero | Número de orden repetido; formulario vacío |
+| **2. Filtrar el tablero** (HU-14) | Busca una orden por su código y abre su trazabilidad | Búsqueda por cliente sin tildes ni mayúsculas; botón «Atrasadas»; sin resultados |
+| **3. Ciclo completo de una orden** (HU-01 a HU-19) | Siete personas, cada una con su cuenta, llevan la orden de la creación al cierre | (Cubierto por los flujos 1 y 2 y por las pruebas de la base) |
+
+Decisiones de diseño: las pruebas se niegan a correr si la aplicación o Supabase no son locales (crean datos y usan una contraseña pública); cada acción espera la respuesta real del servidor y no un cambio visual; y se prueba la versión compilada de la aplicación, igual que en producción.
+
+### 3.4 Tipos de prueba que no se usan y por qué
+
+| Tipo | Decisión | Justificación |
+|---|---|---|
+| Propiedades | No se usa por ahora | Los cálculos con mayor potencial (tallajes y cantidades) ya están cubiertos con ejemplos exhaustivos por tallaje. Sería un buen candidato para una iteración futura. |
+| Golden (snapshot) | No aplica | El sistema no genera documentos con formato fijo (no emite facturas) y las respuestas del asistente no son deterministas. |
+| Performance | No aplica por ahora | La empresa tiene cerca de 15 usuarios, y el volumen de órdenes no justifica pruebas de carga. |
+
+### 3.5 Pendientes
+
+- Historias aún sin construir: HU-21 y HU-23.
+
+- Más flujos E2E para lo que hoy solo tiene pruebas unitarias y de base: alertas, órdenes de corrección, asistente y gestión de cuentas.
+
+- Un perfil E2E de celular (360 px), que es un requisito de usabilidad del proyecto.
 
 ## 4. Protocolo de Pruebas de Usabilidad
 
@@ -1566,11 +1635,7 @@ _En el Sprint 2 se diseña el protocolo. La ejecución con el personal de Uniest
 
     Antes de las sesiones con el personal se hace un **ensayo interno** con un compañero, para detectar tareas mal redactadas, tiempos irreales o datos de prueba insuficientes.
 
-## 5. Desarrollo de Código (MVP Sprint 2)
 
-- ### Cumplimiento Funcional:
-
-- ### Gestión Técnica del Desarrollo:
 
 ## 6. Backlog y Gestión del Proyecto
 
