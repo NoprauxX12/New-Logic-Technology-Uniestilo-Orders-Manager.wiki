@@ -1448,9 +1448,123 @@ La documentación completa, con justificación de cada decisión y sus referenci
 
 ## 4. Protocolo de Pruebas de Usabilidad
 
+_En el Sprint 2 se diseña el protocolo. La ejecución con el personal de Uniestilo S.A.S. se realiza durante el Sprint 3._
+
 - ### Tareas:
 
+  - #### Participantes:
+
+    Cinco personas, una por perfil de uso. Con cinco participantes aparece la mayoría de los problemas graves de usabilidad y es lo que el taller puede liberar sin frenar la producción.
+
+    | Perfil | Rol en el sistema | Cantidad | Criterio de selección |
+    |---|---|---|---|
+    | Secretaria | `secretaria` | 1 | Es quien más pantallas usa: programación, telas y cierre |
+    | Operario de corte | `corte` | 1 | Interacción más frecuente y más corta del taller |
+    | Encargado de logística | `logistica` | 1 | Flujo más complejo: despacho y recepción de talleres satélite |
+    | Administración | `admin` | 1 | Única que ve el tablero y usa el asistente |
+    | Diseño o marcación | `diseno` / `marcacion` | 1 | Recibe el trabajo que otros programan |
+
+    Al menos dos participantes deben ser personas **no involucradas** en la definición del proyecto: si solo participan quienes impulsaron la herramienta, los resultados quedan sesgados a favor.
+
+  - #### Condiciones de la sesión:
+
+    | Aspecto | Definición |
+    |---|---|
+    | Lugar | Instalaciones de Uniestilo (Oficina o lugar de trabajo personal). Una aplicación que funciona en un escritorio tranquilo puede ser inservible al lado de una máquina: las condiciones reales son parte de lo que se evalúa |
+    | Dispositivo | El que la persona usaría normalmente: su propio celular o computador |
+    | Duración | De 15 a 20 minutos por participante, individual |
+    | Momento | Depende de disponibilidad de los participantes dentro de Uniestilo y acuerdo con la Product Owner |
+    | Datos | Entorno con datos de ejemplo, no con pedidos reales, reiniciado antes de cada participante para que todos encuentren el sistema en el mismo estado |
+    | Equipo | Moderador (lee las tareas y no guía), observador (cronometra y registra) y apoyo técnico (se asegura que la app desplegada funcione correctamente, no interviene) |
+
+  - #### Tareas por rol:
+
+    Redactadas como objetivos reales del usuario, en su lenguaje y **sin nombrar pantallas ni botones**, para no dar la respuesta. Cada participante realiza solo las tareas de su rol.
+
+    | # | Rol | Escenario y tarea | Decisión que pone a prueba | Tiempo esperado |
+    |---|---|---|---|---|
+    | T1 | admin | *Acaba de llegar el pedido del Colegio San Ignacio: 120 camisas blancas y 120 pantalones grises, para entregar en tres semanas.* Registre ese pedido en el sistema. | D3, D4 | 3 min |
+    | T2 | secretaria | *Diseño le pidió el trabajo de esta semana.* Pase a diseño las órdenes que deben trabajarse, dejando de primera la más urgente. | D1, D2, D3 | 3 min |
+    | T3 | secretaria | *Se dio cuenta de que para una de esas órdenes no alcanza la tela.* Avise lo que corresponda. | D4, D5 | 2 min |
+    | T4 | diseño | *Ya tiene lista la ficha técnica de un pedido.* Déjela donde el resto del taller pueda verla. | D3, D4 | 2 min |
+    | T5 | corte | *Acaba de terminar el corte del pedido de Transportes La Mesa.* Deje constancia de eso. | D3, D5 | 1 min |
+    | T6 | logistica | *Va a mandar parte de un pedido a un taller satélite y al día siguiente le devuelven las prendas incompletas.* Registre las dos cosas. | D4, D5 | 4 min |
+    | T7 | admin | *Un cliente llama preguntando por su pedido, que está atrasado.* Averigüe en qué va y de quién depende el siguiente paso. | D6 | 2 min |
+    | T8 | secretaria | *El pedido ya salió para el cliente y la factura está hecha.* Déjelo cerrado en el sistema. | D4 | 2 min |
+
+    **Tarea de control:** la T5 se le pide también a un participante de otro rol, para comprobar que el sistema **no** se lo permite y observar cómo reacciona ante esa restricción.
+
+    *Observación: Los identificadores de las decisiones mencionadas en la tabla se definen más adelante.*
+
+  - #### Reglas de moderación:
+
+    Acordadas de antemano por el equipo. Se le dice a la persona que **se evalúa el sistema, no a ella**, y se le pide pensar en voz alta. Si se traba, el moderador espera 30 segundos antes de intervenir y registra la ayuda. Durante la sesión no se debe:
+
+    - Señalar la pantalla, decir "ahí" o nombrar el botón.
+    - Explicar cómo funciona algo antes de que la persona lo intente.
+    - Justificar el diseño ante una crítica: se anota y se sigue.
+    - Corregir el vocabulario del participante. La palabra que usa **es el dato**.
+
 - ### Hipótesis y Preguntas:
+
+  - #### Decisiones de diseño que se ponen a prueba:
+
+    Las hipótesis no son generales: salen de decisiones que el equipo tomó con un razonamiento explícito y que pueden estar equivocadas.
+
+    | # | Decisión tomada | Por qué se tomó | Qué pasaría si está mal |
+    |---|---|---|---|
+    | D1 | Para ordenar la programación se usan flechas de subir y bajar, no arrastrar | Arrastrar con el dedo es difícil para quien no usa aplicaciones con frecuencia | La secretaria no logra ordenar la hoja y abandona la pantalla |
+    | D2 | El sistema asigna solo el número de la programación y el turno de cada orden | Quita aritmética al usuario y evita números repetidos | Desconfía de un número que no escribió y lo sigue anotando en el cuaderno |
+    | D3 | Al entrar, cada persona ve uno o dos botones con lo suyo, sin menú | Reduce la decisión inicial a una sola opción evidente | No encuentra su pantalla y pregunta cada vez |
+    | D4 | Las etapas y los mensajes usan el vocabulario del taller | El lenguaje técnico excluye a quien no es digital | Confusión sobre en qué etapa está una orden |
+    | D5 | Los errores dicen qué hacer, no qué falló | Un mensaje técnico deja a la persona sin salida | Se bloquea al primer error |
+    | D6 | El tablero reemplaza las casillas de tela, corte y confección de la hoja de papel | Evita tener el estado en dos lugares | Administración sigue chuleando papel y el sistema queda desactualizado |
+
+    **Evidencia previa de que D4 importa:** en la review del Sprint 1 la Product Owner pidió cambiar el nombre de la etapa "marcación" por "confección", porque así la llaman en el taller. Ese hallazgo apareció por conversación, no por una prueba formal; es justamente lo que este protocolo busca detectar de forma sistemática.
+
+  - #### Hipótesis y preguntas de investigación:
+
+    | # | Hipótesis | Pregunta de investigación | Tarea | Decisión |
+    |---|---|---|---|---|
+    | H1 | La secretaria ordena la programación como quiere, sin ayuda y al primer intento | ¿Entiende que el orden en que toca las órdenes es el orden en que diseño las va a trabajar? ¿Intenta arrastrar? | T2 | D1 |
+    | H2 | Acepta que el sistema numere la hoja y no siente necesidad de anotarlo aparte | ¿Busca dónde escribir el número de la programación? ¿Qué dice cuando ve que ya está puesto? | T2 | D2 |
+    | H3 | Cada persona llega a su pantalla en menos de dos toques desde que entra | ¿Cuántos toques da antes del primero correcto? ¿Duda al ver la portada? | T1, T4, T5 | D3 |
+    | H4 | Los nombres de las etapas coinciden con los que usa el taller | ¿Qué palabra usa la persona para referirse a cada etapa? ¿Alguna le resulta ajena? | Todas | D4 |
+    | H5 | Ante un error, la persona sabe qué hacer sin preguntar | Después de leer el mensaje, ¿cuál es su siguiente acción? ¿Es la correcta? | T3, T5, T6 | D5 |
+    | H6 | Marcar una etapa toma menos de 30 segundos en total | ¿Cuánto tarda desde que abre la aplicación hasta que la etapa queda marcada? | T5 | D3 |
+    | H7 | Administración confía en el tablero lo suficiente para dejar de llevar el control en papel | ¿Responde la pregunta del cliente solo con el sistema? ¿Menciona que verificaría en la hoja? | T7 | D6 |
+    | H8 | La restricción por rol se percibe como algo normal y no como una falla | Cuando el sistema no la deja hacer algo, ¿entiende que no es su sección o cree que está dañado? | Control | D3 |
+
+  - #### Criterios de evaluación:
+
+    Todos medibles y registrados por el observador durante la sesión.
+
+    | Métrica | Cómo se mide | Meta | Hipótesis que evalúa |
+    |---|---|---|---|
+    | Tasa de éxito | Tareas completadas sin ayuda ÷ tareas intentadas | ≥ 80 % | H1, H3, H5 |
+    | Tiempo por tarea | Cronómetro desde que termina el enunciado hasta que la tarea queda hecha | Dentro del tiempo esperado de cada tarea; T5 ≤ 30 s | H6 |
+    | Errores | Veces que toma un camino equivocado y debe devolverse | ≤ 1 por tarea | H1, H3 |
+    | Ayudas solicitadas | Veces que pregunta al moderador o se queda sin saber qué hacer | ≤ 1 por sesión | H1, H5 |
+    | Recuperación de errores | De los errores cometidos, cuántos resuelve sola tras leer el mensaje | ≥ 80 % | H5 |
+    | Desajuste de vocabulario | Términos de la interfaz que la persona nombra distinto | Se registran todos; cada uno es un hallazgo | H4 |
+    | Satisfacción | Cuestionario de cinco afirmaciones de 1 a 5 al cierre | Promedio ≥ 4 | Todas |
+    | Confianza en el sistema | Respuesta a "¿volvería a revisar esto en el cuaderno?" | "No" en al menos 3 de 5 participantes | H7 |
+
+    **Cuestionario de satisfacción.** Cinco afirmaciones de 1 (muy en desacuerdo) a 5 (muy de acuerdo), redactadas todas en positivo para no confundir a quien no está acostumbrado a encuestas: *pude hacer lo que me pidieron sin ayuda*; *las palabras que usa el sistema son las que usamos aquí*; *me sentí seguro de que lo que hice quedó guardado*; *esto es más rápido que como lo hacemos hoy*; *lo usaría todos los días*. Más una pregunta abierta obligatoria: **¿qué fue lo más incómodo?**
+
+    **Criterio de aprobación.** Se concluye que la aplicación está lista para el piloto si se cumplen la tasa de éxito, la recuperación de errores y la satisfacción. Cualquier hallazgo de severidad alta bloquea esa conclusión aunque las métricas den.
+
+  - #### Registro y uso de los hallazgos:
+
+    | Severidad | Definición | Qué se hace |
+    |---|---|---|
+    | Alta | Impide completar la tarea o produce un dato equivocado | Se corrige antes del cierre del Sprint 3 |
+    | Media | La tarea se completa pero con esfuerzo, demora o ayuda | Entra al backlog priorizado con la Product Owner |
+    | Baja | Molestia o preferencia que no afecta el resultado | Se registra para iteraciones futuras |
+
+    Dentro de los días siguientes a la última sesión de prueba, el equipo consolida los hallazgos, calcula las métricas y los presenta a la Product Owner. **Cada hallazgo de severidad alta o media se abre como issue en el backlog**, referenciando la historia de usuario afectada.
+
+    Antes de las sesiones con el personal se hace un **ensayo interno** con un compañero, para detectar tareas mal redactadas, tiempos irreales o datos de prueba insuficientes.
 
 ## 5. Desarrollo de Código (MVP Sprint 2)
 
