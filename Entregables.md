@@ -1639,27 +1639,17 @@ _En el Sprint 2 se diseña el protocolo. La ejecución con el personal de Uniest
 
 ## 6. Backlog y Gestión del Proyecto
 
-- ### Backlog al día:
+- ### Backlog al día: https://github.com/users/NoprauxX12/projects/7
+<img width="1506" height="942" alt="image" src="https://github.com/user-attachments/assets/52b74799-6d6e-4755-9f5d-2cfd76604f66" />
 
-- ### Cierre del Sprint:
 
-- ### Actualización de entregas anteriores:
+- ### Cierre del Sprint: Unicamente quedando 4 historias de usuario pendientes en el backlog el proyecto esta mas que terminado, todos los fix que hemos revisado con el PO hasta el momento han sido implementados.
 
-## 7. Evidencias de Ceremonias
+## 7. Desarrollo de código
 
-- ### Sprint Planning:
+- ### El sistema de produccion desplegado para el cliente ya se encuentra disponible en: https://new-logic-technology-uniestilo-orde-delta.vercel.app/login
+Este ya es el sistema de produccion y actualmente estamos en proceso con el PO para que puedan ir llevando las ordenes en el software y de manera fisica para ir realizando el hand off del proyecto lentamente hasta que todo este en el software
 
-- ### Daily Scrum:
-
-- ### Sprint Review:
-
-- ### Sprint Retrospective:
-
-## 8. Sustentación
-
-- ### Video de la Review (cliente):
-
-- ### Acta de Review:
 
 </details>
 
