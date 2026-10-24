@@ -1380,32 +1380,57 @@ La documentación completa, con justificación de cada decisión y sus referenci
 ## 1. Caso de Negocio (Segunda versión)
 
 - ### Sección 4. Finanzas
-
+  Presupuesto para llevar el sistema a producción en **Uniestilo S.A.S.** Cifras en COP. TRM de referencia: **$4.000 / USD**.
+  El producto no usa servidor propio: el host es **Vercel Pro** (aplicación) + **Supabase Pro** (Postgres, Auth, Storage, Realtime). El plan *Free* de Supabase pausa el proyecto a los 7 días sin actividad (**R3**); Pro evita esa pausa y deja backups diarios. Tras el semestre se contempla un **paquete de mantenimiento** (**R5**).
+  El valor de personal es **valoración de mercado** del esfuerzo del equipo (5 personas × 4 meses, medio tiempo). No es un salario pagado dentro del curso.
   - #### Presupuesto Pre-Operación:
-
     | Rubros | Unidad | Costo unitario | Cantidad | Subtotal |
     |---|---|---|---|---|
-    | Personal | | | | |
-    | Equipos | | | | |
-    | Licencias, activos digitales | | | | |
-    | Transporte | | | | |
-    | Registro de propiedad intelectual | | | | |
-    | Publicidad | | | | |
-    | **TOTAL** | | | | |
-
+    | Personal (5 ingenieros, medio tiempo) | mes-persona | $3.000.000 | 20 (5 × 4 meses) | $60.000.000 |
+    | Equipos (uso de 5 portátiles durante el proyecto) | equipo | $800.000 | 5 | $4.000.000 |
+    | Licencias, activos digitales | paquete | $1.180.000 | 1 | $1.180.000 |
+    | Transporte (visitas Uniestilo Marinilla / EAFIT) | viaje | $80.000 | 8 | $640.000 |
+    | Registro de propiedad intelectual | paquete | $1.350.000 | 1 | $1.350.000 |
+    | Publicidad (lanzamiento interno: inducción, video corto) | paquete | $800.000 | 1 | $800.000 |
+    | **TOTAL** | | | | **$67.970.000** |
+    **Desglose de licencias y activos digitales**
+    | Concepto | Unidad | Costo unitario | Cantidad | Subtotal |
+    |---|---|---|---|---|
+    | Dominio web (.com, primer año) | año | $60.000 | 1 | $60.000 |
+    | Vercel Pro (puesta en marcha) | mes | $80.000 (USD 20) | 1 | $80.000 |
+    | Supabase Pro (puesta en marcha) | mes | $100.000 (USD 25) | 1 | $100.000 |
+    | GitHub, Node, Next.js, Tailwind | — | $0 | — | $0 (open source) |
+    | Cursor / herramientas de desarrollo | mes | $80.000 | 8 (2 licencias × 4 meses) | $640.000 |
+    | Capacitación al cliente (material + 1 sesión en planta) | sesión | $300.000 | 1 | $300.000 |
+    | **Subtotal licencias** | | | | **$1.180.000** |
+    **Desglose de propiedad intelectual**
+    | Concepto | Unidad | Costo unitario | Cantidad | Subtotal |
+    |---|---|---|---|---|
+    | Registro de software (DNDA, opcional) | trámite | $150.000 | 1 | $150.000 |
+    | Búsqueda y solicitud de marca (SIC) | trámite | $1.200.000 | 1 | $1.200.000 |
+    | **Subtotal PI** | | | | **$1.350.000** |
   - #### Presupuesto de la Operación:
-
+    Costo mensual para mantener el sistema con ~15 usuarios de taller. Con ese volumen el uso cabe en las cuotas de Pro (Storage, Realtime, MAU, crédito de Vercel); no hace falta un VPS extra.
     - ##### Costos Fijos:
-
       | Rubro | Valor mensual |
       |---|---|
-      | | |
-
+      | Hosting frontend — Vercel Pro (1 asiento + crédito de uso) | $80.000 (USD 20) |
+      | Backend / BD / Auth / Realtime / Storage — Supabase Pro | $100.000 (USD 25) |
+      | Dominio web (prorrateo anual) | $5.000 |
+      | Servicio de mantenimiento y soporte (paquete 8 h/mes: parches, backups, incidencias, actualizaciones) | $1.200.000 |
+      | **Total costos fijos** | **$1.385.000 / mes** |
+      **Año 1 de operación:** $1.385.000 × 12 = **$16.620.000**.
     - ##### Costos Variables:
-
+      Solo aplican si se sale de la cuota incluida en Pro.
       | Rubro | Valor por unidad o cliente |
       |---|---|
-      | | |
+      | Almacenamiento extra de fichas/PDFs (Supabase, >100 GB) | ~$85 / GB (USD 0,021) |
+      | Tráfico extra (egress >250 GB) | ~$360 / GB (USD 0,09) |
+      | Asiento extra en Vercel (otro desplegador) | $80.000 / asiento |
+      | Hora extra de mantenimiento (fuera del paquete de 8 h) | $80.000 / hora |
+      | Orden o usuario extra dentro de la planta | $0 (no se cobra por orden) |
+      Variable esperado el primer año: **~$0**. El costo de operación real es el fijo (~$1,4 M COP/mes).
+
 
 - ### Sección 5. Riesgos
 
