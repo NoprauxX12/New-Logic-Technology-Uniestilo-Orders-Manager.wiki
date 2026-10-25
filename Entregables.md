@@ -1733,6 +1733,84 @@ _En el Sprint 2 se diseña el protocolo. La ejecución con el personal de Uniest
 - ### El sistema de produccion desplegado para el cliente ya se encuentra disponible en: https://new-logic-technology-uniestilo-orde-delta.vercel.app/login
 Este ya es el sistema de produccion y actualmente estamos en proceso con el PO para que puedan ir llevando las ordenes en el software y de manera fisica para ir realizando el hand off del proyecto lentamente hasta que todo este en el software
 
+## 8. Sustentación
+
+- ### Acta de Review con el cliente:
+
+  - #### Datos de la reunión:
+
+    | Campo | Detalle |
+    |---|---|
+    | Fecha y hora | Miércoles 21 de octubre de 2026, 9:00 a. m. |
+    | Duración | Aproximadamente 20 minutos |
+    | Modalidad | Virtual |
+    | Tipo de ceremonia | Sprint Review — Sprint 2 |
+    | Por Uniestilo S.A.S. | Laura `<apellido>` (Product Owner) y dos administradores de la empresa: Nestor y `<nombre>` |
+    | Por New Logic Technology | Juan José Díaz · Jerónimo Campuzano · Leidy D. Roldán · Juan José Escobar · Juan Sebastián Lizcano |
+
+  - #### Objetivo de la sesión:
+
+    Presentar el avance funcional del MVP del Sprint 2, identificar ajustes necesarios desde la operación real de la empresa y acordar compromisos entre el equipo y Uniestilo de cara al Sprint 3.
+
+  - #### Ajuste de enfoque acordado al inicio:
+
+    La intención inicial era que los asistentes recorrieran el sistema por su cuenta siguiendo el flujo que hoy usan para las órdenes. Al comenzar la sesión se acordó **cambiar a una demostración guiada por el equipo**, por dos razones:
+
+    1. Las **pruebas de usabilidad están planeadas para el Sprint 3** con un protocolo formal (sección 4), y adelantarlas de manera informal habría contaminado sus resultados.
+    2. Solo la Product Owner ha tenido contacto continuo con el proyecto; los dos administradores no conocían el avance desde el sprint anterior, por lo que una exploración libre habría medido su desconocimiento del sistema y no la calidad del producto.
+
+    Se acordó entonces recorrer el flujo completo —camino feliz y algunos flujos alternativos— explicando cada etapa, y dejar la interacción directa para las sesiones de usabilidad del Sprint 3.
+
+  - #### Desarrollo de la sesión:
+
+    Se recorrió el ciclo completo de una orden con datos de prueba:
+
+    1. **Inicio de sesión como administración** y acceso a sus pantallas según el rol.
+    2. **Registro de una orden** con sus prendas y tallajes.
+    3. **Tablero de avance**, mostrando el estado de las órdenes y las alertas de órdenes atrasadas, en producción o en riesgo.
+    4. **Pantallas de los demás roles**, evidenciando que el sistema exige cumplir los requisitos de cada etapa antes de pasar a la siguiente (por ejemplo, que haya tela suficiente o que exista la ficha técnica).
+    5. **Cierre del proceso** con los datos de prueba.
+
+  - #### Consultas atendidas durante la demostración:
+
+    | # | Consulta | Respuesta dada |
+    |---|---|---|
+    | 1 | Si una misma orden tiene tallas estándar y otras a medida, ¿deben registrarse como órdenes separadas? | No. Una misma orden admite varias prendas con sus propios tallajes, lo que cubre el caso. Además se pueden registrar observaciones por prenda y observaciones generales de la orden. |
+
+  - #### Hallazgos detectados:
+
+    Dos defectos identificados a partir de la demostración y de la revisión posterior del equipo:
+
+    | # | Hallazgo | Severidad | Origen |
+    |---|---|---|---|
+    | H-01 | Las observaciones de la orden y de cada prenda **se guardan pero no se muestran** en ninguna pantalla: ni en diseño ni en administración. La información existe en la base de datos pero es inaccesible para quien la necesita. | Alta | Detectado por el equipo tras la consulta 1 |
+    | H-02 | El tablero **no contempla el estado inicial** de una orden recién registrada. Una orden sin iniciar no aparece como en producción, en riesgo ni atrasada, por lo que la suma de las órdenes por estado no coincide con el total mostrado. | Media | Detectado por uno de los administradores durante la demostración |
+
+  - #### Compromisos:
+
+    | # | Compromiso | Responsable | Fecha / Estado |
+    |---|---|---|---|
+    | C-01 | Desplegar la versión actual y entregar acceso a los administradores de Uniestilo para que se familiaricen con el sistema y aporten retroalimentación. | Equipo de desarrollo | Desplegado el mismo día: [Enlace al sistema desplegado](https://new-logic-technology-uniestilo-orde-delta.vercel.app/login) |
+    | C-02 | Hacer visibles las observaciones de la orden y de las prendas en las pantallas donde se necesitan (diseño y administración). | Equipo de desarrollo | Sprint 3 |
+    | C-03 | Incorporar el estado "sin iniciar" al tablero, de forma que la suma de las órdenes por estado coincida con el total. | Equipo de desarrollo | Sprint 3 |
+    | C-04 | Coordinar con la Product Owner la ejecución de las pruebas de usabilidad con el personal de la empresa, según el protocolo de la sección 4. | Product Owner y equipo | Sprint 3 |
+    | C-05 | Recoger la retroalimentación de los administradores durante el uso del sistema desplegado y convertirla en issues del backlog. | Equipo de desarrollo | Continuo durante el Sprint 3 |
+
+  - #### Conclusiones:
+
+    Los asistentes manifestaron interés en el producto y solicitaron acceso a la versión desplegada para empezar a familiarizarse con el sistema, lo que abre la puerta al uso en paralelo con el registro físico como parte del *hand-off* gradual previsto (riesgo **R1**).
+
+    El flujo del proceso quedó cubierto de extremo a extremo con lo mínimo necesario para operar: registro, programación, producción, talleres satélite y cierre. Los dos hallazgos detectados son ajustes de visualización, no fallas del flujo, y ya están incorporados al backlog del Sprint 3.
+
+- ### Video de la Review (cliente):
+
+  `<enlace a la grabación de la sesión con la Product Owner y los administradores>`
+
+- ### Video de la sustentación técnica (profesor):
+
+  Grabación posterior a la review, orientada al detalle técnico del sprint: introducción y visión actualizada del proyecto, recorrido del flujo implementado, estrategia y resultados de las pruebas automáticas, y pendientes para la entrega final.
+
+  `<enlace a la grabación>`
 
 </details>
 
