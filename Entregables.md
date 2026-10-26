@@ -2512,7 +2512,7 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     | Duración | Aproximadamente 20 minutos |
     | Modalidad | Virtual |
     | Tipo de ceremonia | Sprint Review — Sprint 2 |
-    | Por Uniestilo S.A.S. | Laura `<apellido>` (Product Owner) y dos administradores de la empresa: Nestor y `<nombre>` |
+    | Por Uniestilo S.A.S. | Laura Londoño (Product Owner) y dos administradores de la empresa: Nestor Londoño y Patricia Gomez |
     | Por New Logic Technology | Juan José Díaz · Jerónimo Campuzano · Leidy D. Roldán · Juan José Escobar · Juan Sebastián Lizcano |
 
   - #### Objetivo de la sesión:
@@ -2569,13 +2569,9 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
 
     El flujo del proceso quedó cubierto de extremo a extremo con lo mínimo necesario para operar: registro, programación, producción, talleres satélite y cierre. Los dos hallazgos detectados son ajustes de visualización, no fallas del flujo, y ya están incorporados al backlog del Sprint 3.
 
-- ### Video de la Review (cliente):
-
-  `<enlace a la grabación de la sesión con la Product Owner y los administradores>`
-
 - ### Video de la sustentación técnica (profesor):
 
-  Grabación posterior a la review, orientada al detalle técnico del sprint: introducción y visión actualizada del proyecto, recorrido del flujo implementado, estrategia y resultados de las pruebas automáticas, y pendientes para la entrega final.
+  Grabación posterior a la review con el cliente, orientada al detalle técnico del sprint: introducción y visión actualizada del proyecto, recorrido del flujo implementado, estrategia y resultados de las pruebas automáticas, y pendientes para la entrega final.
 
   `<enlace a la grabación>`
 
