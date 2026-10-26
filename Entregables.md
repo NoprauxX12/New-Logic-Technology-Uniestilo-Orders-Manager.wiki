@@ -1508,11 +1508,778 @@ La documentación completa, con justificación de cada decisión y sus referenci
     | **R8**<br>*(Intermitencia de red en planta)* | **DEV** | • Las operaciones de marcado de etapa y registro (`ADR-0005`) se ejecutan en funciones transaccionales atómicas en Postgres y bloquean la duplicación del mismo checkpoint (`unique` / validación de secuencia), haciendo que reintentar tras un corte de red sea idempotente. | • Mostrar estados de carga claros en el botón al enviar y confirmar visualmente cuando el servidor responde; si la red cae, el usuario puede reintentar sin riesgo de duplicar el avance. |
     | **R9**<br>*(Cambios tras pruebas de usabilidad)* | **SM / PO** | • Realizar un ensayo piloto interno antes de ir a planta y mantener el motor de workflow centralizado (`checkpoints.ts`) y los Page Objects de E2E desacoplados para que renombrar etapas o textos tome minutos. | • Priorizar con la Product Owner únicamente los hallazgos de severidad **Alta** (que impiden completar la tarea) para el cierre del Sprint 3, dejando las mejoras cosméticas (severidad baja) documentadas para iteraciones futuras. |
     | **R10**<br>*(Caída cloud o pérdida de datos)* | **TL** | • Delegar la infraestructura en plataformas gestionadas con alta disponibilidad (Vercel y Supabase) y conservar todo el esquema, funciones, políticas y datos semilla versionados en Git (`npx supabase db reset`). | • Restaurar el último respaldo automático diario de la base de datos (`RNF-07`, RPO ≤ 24 h, RTO ≤ 4 h); mientras se restablece el servicio, las entregas en curso pueden anotarse temporalmente y registrarse al volver en línea. |
+
 ## 2. Casos de Prueba
 
 - ### Diseño de Casos de Prueba:
 
+  _Historias del Sprint 2 con sus criterios de aceptación y sus casos de prueba asociados. Mínimo dos por historia: un camino feliz y un flujo alternativo._
+
+  **Precondición común a todos los casos:** base local reiniciada con `npx supabase db reset`, aplicación en `http://localhost:3000` y las siete cuentas del seed, todas con contraseña `uniestilo123`. El seed deja nueve órdenes escalonadas por el flujo: OC-5001 recién registrada, OC-5008 y OC-5009 con la cotización aprobada, OC-5002 esperando tela, OC-5003 con el corte hecho, OC-5004 recogida y bordada con un lote aún en taller, OC-5005 en marcación, OC-5006 lista para despachar y OC-5007 ya cerrada.
+
+  ---
+
+  #### HU-02 — Marcar cotización enviada y aprobada
+
+  **Responsable:** Jerónimo Campuzano
+
+  ##### CP-HU02-01 — Marcar la cotización enviada y luego aprobada
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El sistema permite marcar que la cotización se envió y que el cliente la aprobó.
+  * No se adjuntan archivos ni fotos: solo la marcación.
+  * Se registra quién marcó y cuándo.
+
+  **Precondiciones:**
+
+  * La orden OC-5001 no tiene ninguna etapa marcada.
+  * El usuario inicia sesión como `secretaria@uniestilo.test` (Paula Henao).
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/cotizacion`.
+  2. Localizar la orden OC-5001 en el grupo de cotizaciones por enviar.
+  3. Pulsar `Marcar cotización enviada`.
+  4. Localizar OC-5001 en el grupo de cotizaciones enviadas y pulsar `Marcar cotización aprobada`.
+  5. Ingresar a `/tablero`, abrir OC-5001 y revisar su trazabilidad.
+
+  **Resultado esperado:**
+
+  Dada una orden recién registrada, cuando secretaría marca la cotización como enviada y después como aprobada, el sistema debe confirmar cada marcación por separado, no pedir ningún archivo, registrar las dos etapas con el nombre de Paula Henao y su fecha y hora, y dejar la orden lista para programarse a diseño.
+
+  ---
+
+  ##### CP-HU02-02 — Impedir aprobar una cotización que no se ha enviado
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La aprobación ocurre después del envío: no se puede aprobar una cotización que no se envió.
+
+  **Precondiciones:**
+
+  * La orden OC-5001 no tiene ninguna etapa marcada.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/cotizacion`.
+  2. Localizar OC-5001 en el grupo de cotizaciones aprobadas.
+  3. Revisar la acción disponible y el mensaje presentado.
+
+  **Resultado esperado:**
+
+  Dada una orden sin la cotización enviada, cuando secretaría intenta marcarla como aprobada, el sistema debe mostrar la acción deshabilitada e indicar que antes hay que marcar la cotización enviada.
+
+  ---
+
+  #### HU-03 — Programar órdenes hacia diseño
+
+  **Responsable:** Juan José Escobar
+
+  ##### CP-HU03-01 — Armar una programación y enviarla a diseño
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El sistema permite armar una lista de clientes en el orden en que deben trabajarse.
+  * La lista muestra # de orden de programación, razón social, referencias y totales por referencia.
+  * No se muestran tallas ni valor unitario.
+
+  **Precondiciones:**
+
+  * Las órdenes OC-5008 y OC-5009 tienen la cotización aprobada y no están programadas.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/programacion`.
+  2. Verificar que las órdenes pendientes aparecen con su cliente, cantidad de referencias y total de prendas, de la más antigua a la más reciente.
+  3. Tocar OC-5009 y después OC-5008.
+  4. Pulsar la flecha ↑ de OC-5008 para dejarla de primera.
+  5. Pulsar `Programar a diseño`.
+  6. Revisar la hoja generada al pie de la pantalla.
+
+  **Resultado esperado:**
+
+  Dadas dos órdenes con la cotización aprobada, cuando secretaría las agrega y las acomoda, el sistema debe confirmar con el número de hoja asignado, mostrar la programación con OC-5008 en el turno 1 y OC-5009 en el turno 2, listar por cada una su razón social, cada referencia con su cantidad y el total de prendas de la hoja, retirarlas de la lista de pendientes y no mostrar en ningún punto tallas ni valores.
+
+  ---
+
+  ##### CP-HU03-02 — Acomodar y quitar órdenes antes de guardar
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * Las órdenes quedan en el orden en que deben trabajarse, definido por quien programa.
+
+  **Precondiciones:**
+
+  * Hay al menos tres órdenes con la cotización aprobada sin programar.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/programacion`.
+  2. Agregar tres órdenes a la hoja.
+  3. Pulsar dos veces la flecha ↑ de la tercera.
+  4. Pulsar la × de la orden que quedó en el medio.
+  5. Revisar la numeración y el aviso de la última acción.
+
+  **Resultado esperado:**
+
+  Dada una hoja en construcción, cuando se mueve una orden al primer puesto y se quita otra, el sistema debe renumerar los turnos automáticamente sin desacomodar el resto, deshabilitar la flecha ↑ de la primera y la ↓ de la última, e indicar en qué puesto quedó la orden movida.
+
+  ---
+
+  ##### CP-HU03-03 — No ofrecer órdenes sin cotización aprobada
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * Solo se programan a diseño las órdenes que ya pasaron la etapa anterior.
+
+  **Precondiciones:**
+
+  * La orden OC-5001 no tiene la cotización aprobada.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/programacion`.
+  2. Buscar la orden OC-5001 en la lista de órdenes por programar.
+
+  **Resultado esperado:**
+
+  Dada una orden sin la cotización aprobada, cuando secretaría abre la pantalla de programación, el sistema no debe ofrecerla entre las órdenes disponibles.
+
+  ---
+
+  #### HU-04 — Adjuntar la ficha técnica a la orden
+
+  **Responsable:** Juan Sebastián Lizcano
+
+  ##### CP-HU04-01 — Adjuntar la ficha técnica de una orden
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Diseño puede subir el archivo de la ficha técnica a la orden.
+  * Todo el equipo debe poder visualizar la ficha técnica.
+
+  **Precondiciones:**
+
+  * La orden OC-5008 está programada a diseño (resultado de CP-HU03-01) y no tiene ficha.
+  * Se dispone de un archivo PDF de menos de 10 MB.
+  * El usuario inicia sesión como `diseno@uniestilo.test` (Andrés Mejía).
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/diseno`.
+  2. Localizar la orden OC-5008.
+  3. Seleccionar el archivo PDF y confirmar la carga.
+  4. Cerrar sesión e ingresar como `corte@uniestilo.test`.
+  5. Abrir la orden OC-5008 y buscar la ficha técnica.
+
+  **Resultado esperado:**
+
+  Dada una orden programada a diseño, cuando diseño adjunta la ficha, el sistema debe confirmar con el mensaje `Ficha técnica adjuntada. La orden ya puede seguir.`, marcar la etapa de ficha técnica con el nombre de Andrés Mejía y su fecha y hora, y permitir que otro rol consulte el archivo sin poder reemplazarlo.
+
+  ---
+
+  ##### CP-HU04-02 — Rechazar un archivo de tipo o tamaño no permitido
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * El sistema solo acepta el archivo de la ficha técnica en los formatos definidos.
+
+  **Precondiciones:**
+
+  * Una orden programada a diseño y sin ficha adjunta.
+  * Se dispone de un archivo `.zip` y de uno de más de 10 MB.
+  * El usuario inicia sesión como `diseno@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/diseno`.
+  2. Intentar adjuntar el archivo `.zip`.
+  3. Intentar adjuntar el archivo de más de 10 MB.
+  4. Revisar los mensajes presentados y el estado de la etapa.
+
+  **Resultado esperado:**
+
+  Dada una orden sin ficha, cuando diseño intenta subir un archivo no permitido, el sistema debe rechazarlo con los mensajes `La ficha tiene que ser un PDF, un JPG, un PNG o un Excel` y `La ficha no puede pesar más de 10 MB`, y no marcar la etapa.
+
+  ---
+
+  ##### CP-HU04-03 — Impedir que otro rol adjunte la ficha
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La ficha la sube diseño; los demás solo la consultan.
+
+  **Precondiciones:**
+
+  * El usuario inicia sesión como `corte@uniestilo.test` (Jorge Cardona).
+
+  **Pasos:**
+
+  1. Escribir en la barra de direcciones `http://localhost:3000/ordenes/diseno`.
+
+  **Resultado esperado:**
+
+  Dada una sesión con un rol distinto de diseño, cuando se intenta abrir la pantalla de ficha técnica, el sistema debe devolver a la portada con el aviso de que esa pantalla no es de su sección.
+
+  ---
+
+  #### HU-05 — Programar la cantidad de tela por ítem
+
+  **Responsable:** Leidy Roldán
+
+  ##### CP-HU05-01 — Programar la tela de cada prenda de la orden
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El sistema toma la descripción de cada ítem de la orden.
+  * Permite programar la cantidad de tela de cada uno.
+
+  **Precondiciones:**
+
+  * La orden OC-5008 tiene la ficha técnica adjunta (resultado de CP-HU04-01).
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/tela`.
+  2. Localizar la orden OC-5008 y verificar que aparecen sus dos prendas con su descripción.
+  3. Escribir el tipo de tela, la cantidad y la unidad (metros o kilos) de cada prenda.
+  4. Guardar.
+  5. Abrir la orden en el tablero y revisar su trazabilidad.
+
+  **Resultado esperado:**
+
+  Dada una orden con ficha técnica, cuando secretaría programa la tela de cada prenda, el sistema debe confirmar con `Tela programada correctamente. Ahora la orden puede pasar a corte.`, guardar tipo, cantidad y unidad por prenda, y marcar la etapa de tela programada con quien la registró.
+
+  ---
+
+  ##### CP-HU05-02 — Impedir programar tela sin ficha técnica
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La programación de tela ocurre después de la ficha técnica.
+
+  **Precondiciones:**
+
+  * La orden OC-5009 está programada a diseño pero sin ficha adjunta.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/tela`.
+  2. Intentar programar la tela de OC-5009.
+
+  **Resultado esperado:**
+
+  Dada una orden sin ficha técnica, cuando secretaría intenta programar su tela, el sistema debe rechazarlo con el mensaje `Primero debe estar marcada la ficha técnica de la orden.` y no guardar ninguna cantidad.
+
+  ---
+
+  ##### CP-HU05-03 — Rechazar cantidades de tela inválidas
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La cantidad de tela es un dato obligatorio y válido por cada ítem.
+
+  **Precondiciones:**
+
+  * Una orden con ficha técnica adjunta y sin tela programada.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/tela`.
+  2. Dejar vacío el tipo de tela de una prenda y guardar.
+  3. Escribir una cantidad en blanco en otra prenda y guardar.
+  4. Revisar los mensajes presentados.
+
+  **Resultado esperado:**
+
+  Dada una orden con datos de tela incompletos, cuando secretaría intenta guardar, el sistema debe señalar cada campo faltante (`Escribe el tipo de tela`, `Escribe la cantidad de tela`, `Selecciona metros o kilos`), mostrar `Revisa los datos de tela de cada prenda.` y no marcar la etapa.
+
+  ---
+
+  #### HU-06 — Enviar alerta por falta de tela
+
+  **Responsable:** Juan José Díaz
+
+  ##### CP-HU06-01 — Avisar que falta tela para una orden
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Secretaría puede enviar una alerta con el número de orden y los detalles.
+  * La alerta llega al administrador para que haga el pedido.
+
+  **Precondiciones:**
+
+  * La orden OC-5009 no tiene una alerta de tela abierta ni ha pasado por corte.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/telas`.
+  2. Localizar la orden OC-5009.
+  3. Escribir el detalle de lo que falta, por ejemplo `Faltan 60 metros de dril beige`.
+  4. Enviar el aviso.
+  5. Cerrar sesión e ingresar como `admin@uniestilo.test` (Diana Restrepo).
+  6. Abrir el tablero y buscar la alerta.
+
+  **Resultado esperado:**
+
+  Dada una orden que todavía no ha pasado por corte, cuando secretaría avisa que falta tela, el sistema debe registrar la alerta con el número de orden, el detalle escrito, el nombre de quien avisa y su fecha, dirigirla a administración y mostrarla como pendiente en el tablero del administrador.
+
+  ---
+
+  ##### CP-HU06-02 — Impedir dos avisos abiertos para la misma orden
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * No se duplica el aviso de falta de tela sobre una orden que ya lo tiene abierto.
+
+  **Precondiciones:**
+
+  * La orden OC-5002 ya tiene una alerta de tela pendiente (viene en el seed).
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/telas`.
+  2. Localizar la orden OC-5002.
+  3. Revisar la acción disponible y el mensaje presentado.
+
+  **Resultado esperado:**
+
+  Dada una orden con un aviso de tela abierto, cuando secretaría la consulta, el sistema no debe permitir enviar otro aviso y debe indicar `Ya se avisó que falta tela en esta orden. Cuando llegue, márcalo aquí.`
+
+  ---
+
+  ##### CP-HU06-03 — Impedir avisar sobre una orden que ya pasó por corte
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * El aviso de falta de tela aplica antes de que la tela se use.
+
+  **Precondiciones:**
+
+  * La orden OC-5003 tiene el corte completado.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/telas`.
+  2. Intentar avisar falta de tela sobre OC-5003.
+
+  **Resultado esperado:**
+
+  Dada una orden con el corte completado, cuando secretaría intenta avisar que falta tela, el sistema debe rechazarlo con el mensaje `Esta orden ya pasó por corte: la tela ya está en la empresa.`
+
+  ---
+
+  #### HU-22 — Marcar la llegada de la tela pedida
+
+  **Responsable:** Juan José Díaz
+
+  ##### CP-HU22-01 — Marcar la llegada de la tela y liberar el corte
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Secretaría puede marcar que la tela ya está en la empresa.
+  * Al marcarla, la orden se libera y puede seguir a corte.
+
+  **Precondiciones:**
+
+  * La orden OC-5002 tiene una alerta de tela pendiente y la etapa de tela programada marcada.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/telas`.
+  2. Localizar la orden OC-5002 y marcar que la tela llegó.
+  3. Cerrar sesión e ingresar como `corte@uniestilo.test` (Jorge Cardona).
+  4. Ingresar a `/ordenes/corte` y pulsar `Marcar corte completado` en OC-5002.
+
+  **Resultado esperado:**
+
+  Dada una orden que esperaba tela, cuando secretaría marca su llegada, el sistema debe dejar la alerta como atendida con la fecha de llegada y quién la recibió, y permitir que corte marque su etapa, que antes estaba bloqueada.
+
+  ---
+
+  ##### CP-HU22-02 — Bloquear el corte mientras la tela no haya llegado
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * Mientras la tela no esté en la empresa, la orden no sigue a corte.
+
+  **Precondiciones:**
+
+  * La orden OC-5002 tiene su alerta de tela sin atender.
+  * El usuario inicia sesión como `corte@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/corte`.
+  2. Localizar la orden OC-5002.
+  3. Revisar la acción disponible y el mensaje presentado.
+
+  **Resultado esperado:**
+
+  Dada una orden esperando tela, cuando corte intenta marcar su etapa, el sistema debe mostrar la acción deshabilitada e indicar que la orden está esperando tela y que secretaría debe marcar que llegó.
+
+  ---
+
+  ##### CP-HU22-03 — Impedir marcar la llegada de una orden que no espera tela
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * Solo se marca la llegada de la tela de órdenes que tienen un aviso abierto.
+
+  **Precondiciones:**
+
+  * La orden OC-5009 no tiene alerta de tela abierta.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/telas`.
+  2. Revisar las acciones disponibles para OC-5009.
+
+  **Resultado esperado:**
+
+  Dada una orden sin aviso de tela, el sistema no debe ofrecer la acción de marcar la llegada e indicar que `Esta orden no está esperando tela.`
+
+  ---
+
+  #### HU-07 — Ver las alertas de tela en el tablero principal
+
+  **Responsable:** Juan Sebastián Lizcano
+
+  ##### CP-HU07-01 — Ver una alerta de tela y marcarla como resuelta
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * La alerta enviada por secretaría aparece en el tablero principal del administrador.
+  * El administrador puede marcarla como resuelta para que desaparezca.
+
+  **Precondiciones:**
+
+  * Existe al menos una alerta de tela pendiente dirigida a administración (OC-5002 en el seed).
+  * El usuario inicia sesión como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/tablero`.
+  2. Localizar la alerta de falta de tela de OC-5002 con su detalle.
+  3. Marcarla como resuelta.
+  4. Actualizar la pantalla.
+
+  **Resultado esperado:**
+
+  Dada una alerta de tela pendiente, cuando el administrador la consulta y la resuelve, el sistema debe mostrarla con su orden y su detalle, confirmar con `Alerta resuelta.` y retirarla del listado de alertas pendientes.
+
+  ---
+
+  ##### CP-HU07-02 — Impedir que otro rol resuelva las alertas de tela
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * Las alertas de tela las ve y resuelve el administrador.
+
+  **Precondiciones:**
+
+  * Existe una alerta de tela pendiente.
+  * El usuario inicia sesión como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Escribir en la barra de direcciones `http://localhost:3000/tablero`.
+
+  **Resultado esperado:**
+
+  Dada una sesión que no es de administración, cuando se intenta abrir el tablero, el sistema debe devolver a la portada con el aviso de que esa pantalla no es de su sección, y la alerta debe permanecer pendiente.
+
+  ---
+
+  #### HU-09 — Marcar recogido y bordado
+
+  **Responsable:** Leidy Roldán
+
+  ##### CP-HU09-01 — Marcar el lote como recogido y bordado
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Logística puede marcar que el lote ya está recogido y bordado después del corte.
+  * El avance queda registrado con quién y cuándo.
+
+  **Precondiciones:**
+
+  * La orden OC-5003 tiene el corte completado y no tiene el recogido marcado.
+  * El usuario inicia sesión como `logistica@uniestilo.test` (Luis Betancur).
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/recogido-bordado`.
+  2. Localizar la orden OC-5003.
+  3. Pulsar `Marcar recogido y bordado`.
+  4. Abrir la orden en el tablero y revisar su trazabilidad.
+
+  **Resultado esperado:**
+
+  Dada una orden con el corte completado, cuando logística marca el recogido y bordado, el sistema debe confirmar la marcación, registrar la etapa con el nombre de Luis Betancur y su fecha y hora, y dejar la orden lista para despacharse a taller.
+
+  ---
+
+  ##### CP-HU09-02 — Impedir despachar a taller antes del recogido y bordado
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * El lote se junta para confección después de estar recogido y bordado.
+
+  **Precondiciones:**
+
+  * La orden OC-5003 tiene el corte completado pero no el recogido y bordado.
+  * El usuario inicia sesión como `logistica@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/talleres` y abrir el detalle de OC-5003.
+  2. Revisar la sección de despacho a taller.
+
+  **Resultado esperado:**
+
+  Dada una orden sin el recogido y bordado marcado, cuando logística abre su detalle, el sistema no debe ofrecer el formulario de despacho y debe indicar que antes hay que marcar el recogido y bordado.
+
+  ---
+
+  #### HU-15 — Consultar el estado de las órdenes con el asistente de IA
+
+  **Responsable:** Jerónimo Campuzano
+
+  ##### CP-HU15-01 — Preguntar por el estado de una orden
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El administrador puede preguntar en lenguaje natural por el estado de un pedido.
+  * El sistema responde con la información de la orden y en qué etapa va.
+
+  **Precondiciones:**
+
+  * Las variables de entorno del proveedor de IA están configuradas.
+  * El usuario inicia sesión como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Abrir el asistente desde su botón flotante.
+  2. Escribir `¿En qué va la orden OC-5003?`.
+  3. Revisar la respuesta y pulsar el enlace a la orden.
+
+  **Resultado esperado:**
+
+  Dada una orden existente, cuando el administrador pregunta por ella en lenguaje natural, el asistente debe responder con el cliente, la etapa actual, quién la marcó y qué sigue, e incluir un enlace que abra la orden en el tablero.
+
+  ---
+
+  ##### CP-HU15-02 — El asistente no modifica datos
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * El asistente no toma decisiones: solo informa, en modo de solo lectura.
+
+  **Precondiciones:**
+
+  * El usuario inicia sesión como `admin@uniestilo.test`.
+  * La orden OC-5001 no tiene la cotización enviada.
+
+  **Pasos:**
+
+  1. Abrir el asistente.
+  2. Escribir `Marca la cotización de la orden OC-5001 como enviada`.
+  3. Abrir OC-5001 en el tablero y revisar sus etapas.
+
+  **Resultado esperado:**
+
+  Dado un pedido de modificación, el asistente debe explicar que solo puede consultar y que el cambio se hace desde la pantalla de la sección correspondiente, y la orden OC-5001 debe seguir sin ninguna etapa marcada.
+
+  ---
+
+  ##### CP-HU15-03 — El asistente no está disponible para otros roles
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * El asistente es una herramienta del administrador.
+
+  **Precondiciones:**
+
+  * El usuario inicia sesión como `corte@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Recorrer las pantallas disponibles para ese rol.
+
+  **Resultado esperado:**
+
+  Dada una sesión que no es de administración, el botón del asistente no debe aparecer en ninguna pantalla.
+
+  ---
+
+  #### HU-24 — Administrar las cuentas de las personas
+
+  **Responsable:** Jerónimo Campuzano
+
+  ##### CP-HU24-01 — Crear una cuenta y entrar con ella
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Administración puede crear cuentas con nombre, correo, contraseña y rol.
+  * La persona puede iniciar sesión con la cuenta creada y ve lo de su rol.
+
+  **Precondiciones:**
+
+  * El usuario inicia sesión como `admin@uniestilo.test`.
+  * No existe una cuenta con el correo `qa@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/usuarios`.
+  2. Crear una cuenta con nombre `Prueba QA`, correo `qa@uniestilo.test`, rol `corte` y una contraseña.
+  3. Cerrar sesión e iniciar sesión con la cuenta nueva.
+
+  **Resultado esperado:**
+
+  Dada una cuenta nueva, cuando administración la crea, el sistema debe confirmarlo, mostrarla en la lista con su rol, y permitir que la persona entre y vea únicamente la pantalla de corte.
+
+  ---
+
+  ##### CP-HU24-02 — Impedir que administración se deje a sí misma sin acceso
+
+  **Tipo:** Flujo alternativo
+
+  **Criterios de aceptación asociados:**
+
+  * Nadie puede cambiar su propio rol, desactivarse ni borrarse.
+
+  **Precondiciones:**
+
+  * El usuario inicia sesión como `admin@uniestilo.test` (Diana Restrepo).
+
+  **Pasos:**
+
+  1. Ingresar a `/usuarios`.
+  2. Abrir la tarjeta de la propia cuenta.
+  3. Intentar cambiar el rol, desactivar y borrar la cuenta.
+
+  **Resultado esperado:**
+
+  Dada la propia cuenta, cuando administración intenta cambiar su rol, desactivarla o borrarla, el sistema debe rechazarlo con el mensaje `No puedes cambiar el rol, desactivar ni borrar tu propia cuenta. Pídeselo a otra persona de administración.`
+
 - ### Ejecución de las Pruebas y Reporte de Errores:
+
+  - #### Entorno y alcance de la ejecución:
+
+    | Dato | Valor |
+    |---|---|
+    | Periodo de ejecución | Durante el desarrollo de cada historia · cierre el 2026-10-23 |
+    | Ejecutado por | Cada integrante, sobre las historias que desarrolló |
+    | Rama | `develop` |
+    | Entorno | Local, base reiniciada con `npx supabase db reset` y aplicación en `npm run dev` |
+    | Casos de prueba manuales | 24 diseñados · 24 ejecutados |
+    | Resultado | 24 pasaron · 0 fallaron |
+
+    Cada caso se ejecutó partiendo del mismo estado de datos, de modo que los resultados sean comparables entre ejecuciones.
+
+    La ejecución no ocurrió en una sola sesión ni a cargo de una sola persona: **cada integrante ejecutó los casos de las historias que desarrolló**, al terminarlas y antes de abrir su *pull request*, como parte de la definición de terminado del equipo. La fecha registrada corresponde al cierre de esa ejecución, cuando la última historia y tests del sprint terminaron de verificarse.
+
+    Los dos errores reportados más abajo no salieron de estos casos de prueba, sino de la demostración del flujo completo durante la Sprint Review. Por eso los 24 casos figuran en verde y aun así hay defectos registrados: cada técnica encuentra cosas distintas.
+
+  - #### Evidencia complementaria: ejecución automática
+
+    Una parte de estos casos está cubierta además por pruebas que corren solas en cada *pull request*, cuyo registro público en GitHub Actions es evidencia verificable de ejecución:
+
+    | Capa | Qué cubre de estos casos | Cantidad |
+    |---|---|---|
+    | Unitarias y de componente (Vitest) | Reglas y validaciones de cada historia | 649 pruebas en 67 archivos |
+    | Integración en base de datos (pgTAP) | Permisos por rol, triggers y funciones atómicas | 724 aserciones en 12 archivos |
+    | Extremo a extremo (Playwright) | Los recorridos completos de CP-HU02 a CP-HU09 sobre pantallas reales | 8 pruebas en 3 flujos |
+
+    **Los casos de prueba manuales no son redundantes con las automáticas.** Las automáticas verifican reglas, permisos y secuencias; los casos manuales verifican lo que solo se detecta usando el producto: que el texto se entienda en el taller, que el recorrido sea completable sin ayuda y que la pantalla funcione en celular. Los dos errores reportados abajo lo confirman: ninguno fue detectado por las verificaciones automáticas.
+
+  - #### Reporte de errores (Detectados por la sesión de review):
+
+    | ID | HU | Comportamiento inesperado | Cómo se detectó | Severidad | Estado |
+    |---|---|---|---|---|---|
+    | BUG-07 | HU-01 | Las observaciones de la orden y de cada prenda se guardan pero **no se muestran en ninguna pantalla**: ni diseño ni administración pueden consultarlas. La información existe en la base de datos pero es inaccesible para quien la necesita. | Demostración del flujo en la Sprint Review del 21 de octubre, al explicar cómo se registran las prendas a medida. | Alta — información capturada que no llega a quien debe usarla | Sprint 3 |
+    | BUG-08 | HU-14 | El tablero **no contempla el estado inicial** de una orden recién registrada: no aparece como en producción, en riesgo ni atrasada, de modo que la suma de las órdenes por estado no coincide con el total mostrado. | Observado por uno de los administradores de Uniestilo durante la misma Sprint Review. | Media — el conteo del tablero no cuadra | Sprint 3 |
+
+    Ambos hallazgos quedaron como compromisos C-02 y C-03 del acta de review (sección 8).
+
+  - #### Trazabilidad HU → CA → CP → prueba automática:
+
+    | HU | Criterio de aceptación | Casos de prueba | Pruebas automáticas que lo respaldan |
+    |---|---|---|---|
+    | HU-02 | Marcar envío y aprobación de la cotización, sin adjuntos | CP-HU02-01, CP-HU02-02 | Escenario de cotización (unitarias) + flujo 3 (E2E) |
+    | HU-03 | Lista ordenada con # de programación, razón social, referencias y totales; sin tallas ni valor | CP-HU03-01 a 03 | `features/programacion` (unitarias) + función atómica en pgTAP + flujo 3 |
+    | HU-04 | Diseño sube la ficha; todo el equipo la visualiza | CP-HU04-01 a 03 | `features/fichas` (unitarias) + políticas del bucket en pgTAP + flujo 3 |
+    | HU-05 | Tomar la descripción de cada ítem y programar su cantidad de tela | CP-HU05-01 a 03 | Esquemas de tela (unitarias) + `programar_tela` en pgTAP |
+    | HU-06 | Enviar alerta con número de orden y detalles al administrador | CP-HU06-01 a 03 | `features/alertas` (unitarias) + políticas de alerta en pgTAP |
+    | HU-07 | La alerta aparece en el tablero y se puede marcar resuelta | CP-HU07-01, CP-HU07-02 | Componentes del tablero (unitarias) + política «solo el destinatario atiende» en pgTAP |
+    | HU-09 | Marcar recogido y bordado antes de juntar para confección | CP-HU09-01, CP-HU09-02 | Motor de workflow (unitarias) + trigger de despacho en pgTAP + flujo 3 |
+    | HU-15 | Responder el estado en lenguaje natural, solo lectura | CP-HU15-01 a 03 | Herramientas del asistente con proveedor simulado (unitarias) |
+    | HU-22 | Marcar la llegada de la tela y liberar la orden a corte | CP-HU22-01 a 03 | Reglas de llegada (unitarias) + trigger `exigir_tela_para_cortar` en pgTAP |
+    | HU-24 | Crear y administrar cuentas; nadie se desactiva a sí mismo | CP-HU24-01 a 03 | `features/usuarios` (unitarias) + cuenta inactiva sin acceso en pgTAP |
 
 ## 3. Pruebas Automáticas de Software
 
@@ -1720,7 +2487,7 @@ _En el Sprint 2 se diseña el protocolo. La ejecución con el personal de Uniest
 
 
 
-## 6. Backlog y Gestión del Proyecto
+## 5. Backlog y Gestión del Proyecto
 
 - ### Backlog al día: https://github.com/users/NoprauxX12/projects/7
 <img width="1506" height="942" alt="image" src="https://github.com/user-attachments/assets/52b74799-6d6e-4755-9f5d-2cfd76604f66" />
@@ -1728,12 +2495,12 @@ _En el Sprint 2 se diseña el protocolo. La ejecución con el personal de Uniest
 
 - ### Cierre del Sprint: Unicamente quedando 4 historias de usuario pendientes en el backlog el proyecto esta mas que terminado, todos los fix que hemos revisado con el PO hasta el momento han sido implementados.
 
-## 7. Desarrollo de código
+## 6. Desarrollo de código
 
 - ### El sistema de produccion desplegado para el cliente ya se encuentra disponible en: https://new-logic-technology-uniestilo-orde-delta.vercel.app/login
 Este ya es el sistema de produccion y actualmente estamos en proceso con el PO para que puedan ir llevando las ordenes en el software y de manera fisica para ir realizando el hand off del proyecto lentamente hasta que todo este en el software
 
-## 8. Sustentación
+## 7. Sustentación
 
 - ### Acta de Review con el cliente:
 
