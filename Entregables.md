@@ -2573,7 +2573,7 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
 
   Grabación posterior a la review con el cliente, orientada al detalle técnico del sprint: introducción y visión actualizada del proyecto, recorrido del flujo implementado, estrategia y resultados de las pruebas automáticas, y pendientes para la entrega final.
 
-  `<enlace a la grabación>`
+  - [Enlace al video](https://eafit-my.sharepoint.com/:v:/g/personal/jcampuzanc_eafit_edu_co/IQDH-WuREDt3TZkGSdYlQCfUAdeeDgLHXG3o6xMRag2xEoA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=D34xpG)
 
 </details>
 
