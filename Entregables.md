@@ -2577,4 +2577,526 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
 
 </details>
 
+---
+
 <!-- # Sprint 3 -->
+
+<details>
+
+<summary>Entregable - Sprint #3</summary>
+
+# Sprint 3
+
+**Sprint goal:** `<una frase: qué se buscaba cerrar en este sprint>`
+
+**Periodo:** `<fecha inicio>` – `<fecha fin>` · **Equipo:** New Logic Technology · **Product Owner:** Laura `<apellido>` (Uniestilo S.A.S.)
+
+## 1. Caso de Negocio (Versión final)
+
+- ### Sección 6. Viabilidad del Proyecto
+
+  - #### Viabilidad Técnica:
+
+    _¿La solución se puede construir y sostener con la tecnología y el equipo disponibles? Argumentar con hechos del proyecto, no con intenciones._
+
+    `<Qué demuestra que es técnicamente viable: el producto está desplegado y operando en una nube pública, el esquema completo está versionado en migraciones reproducibles, la autorización está garantizada en dos capas, hay N pruebas automáticas corriendo en cada cambio, y la arquitectura no depende de servidores propios.>`
+
+    | Factor técnico | Evaluación | Evidencia |
+    |---|---|---|
+    | Madurez de la tecnología elegida | `<Viable>` | `<Next.js, Supabase y Vercel son plataformas estables y gestionadas>` |
+    | Capacidad del equipo | `<>` | `<>` |
+    | Escalabilidad para el volumen de Uniestilo | `<>` | `<~15 usuarios, decenas de órdenes al mes>` |
+    | Mantenibilidad | `<>` | `<ADRs 0001–00XX, migraciones versionadas, pruebas automáticas>` |
+    | Dependencias externas y su riesgo | `<>` | `<R6: proveedor de IA aislado tras una interfaz propia>` |
+
+  - #### Viabilidad Operativa:
+
+    _¿La empresa puede usarlo y sostenerlo en su día a día, con su gente y sus condiciones reales?_
+
+    | Factor operativo | Evaluación | Evidencia |
+    |---|---|---|
+    | Adopción por el personal de planta | `<>` | `<Resultados de las pruebas de usabilidad, sección 2>` |
+    | Ajuste al proceso real de la empresa | `<>` | `<Las 13 etapas del sistema son las del taller>` |
+    | Soporte después de la entrega | `<>` | `<R5 y su estrategia de mitigación>` |
+    | Infraestructura disponible en el taller | `<>` | `<Conectividad, dispositivos>` |
+    | Curva de aprendizaje | `<>` | `<Manual de usuario, sección 3>` |
+
+  - #### Análisis Costo-Beneficio:
+
+    _Contrastar la inversión estimada en la sección 4 contra el beneficio esperado. Si es posible, cuantificar._
+
+    | Concepto | Valor |
+    |---|---|
+    | Inversión pre-operación | `<$67.970.000 (sección 4)>` |
+    | Costo de operación anual | `<$16.620.000 (sección 4)>` |
+    | Beneficio esperado | `<Tiempo recuperado del administrador, pedidos entregados a tiempo, pérdidas evitadas por lotes extraviados>` |
+    | Cuantificación del beneficio | `<Horas/mes que hoy se gastan averiguando el estado de pedidos × valor de esa hora>` |
+    | Punto de equilibrio estimado | `<>` |
+
+  - #### Conclusión del Caso de Negocio:
+
+    _Debe ser coherente con los dos análisis anteriores. Si el proyecto es viable, decir bajo qué condiciones; si tiene reservas, nombrarlas._
+
+    `<Conclusión: el proyecto es viable técnica y operativamente bajo las siguientes condiciones... Los principales riesgos que sostienen esa conclusión son... La recomendación al cliente es...>`
+
+- ### Actualización de las secciones anteriores:
+
+  | Sección | ¿Se actualizó? | Qué cambió |
+  |---|---|---|
+  | 1. Descripción del negocio | `<No / Sí>` | `<>` |
+  | 2. Análisis del mercado | `<>` | `<>` |
+  | 3. Producto o servicio | `<>` | `<Alcance final entregado>` |
+  | 4. Finanzas | `<>` | `<>` |
+  | 5. Riesgos | `<>` | `<Riesgos materializados y cómo se contuvieron>` |
+
+## 2. Resultados de las Pruebas de Usabilidad
+
+_Ejecución del protocolo planeado en el Sprint 2 (sección 4 de esa entrega). Los identificadores de tareas (T1–T8), hipótesis (H1–H8) y decisiones de diseño (D1–D6) son los mismos de aquel protocolo._
+
+- ### Ejecución del Protocolo:
+
+  - #### Participantes:
+
+    | ID | Perfil | Rol en el sistema | Fecha | Dispositivo | ¿Participó en la definición del proyecto? |
+    |---|---|---|---|---|---|
+    | P1 | `<Secretaria>` | `secretaria` | `<>` | `<Celular propio>` | `<No>` |
+    | P2 | `<Operario de corte>` | `corte` | `<>` | `<>` | `<>` |
+    | P3 | `<Logística>` | `logistica` | `<>` | `<>` | `<>` |
+    | P4 | `<Administración>` | `admin` | `<>` | `<>` | `<>` |
+    | P5 | `<Diseño / marcación>` | `<>` | `<>` | `<>` | `<>` |
+
+    `<Confirmar si se cumplió el criterio del protocolo: al menos dos participantes no involucrados en la definición del proyecto.>`
+
+  - #### Condiciones de ejecución:
+
+    | Aspecto | Planeado | Ejecutado |
+    |---|---|---|
+    | Lugar | Instalaciones de Uniestilo | `<>` |
+    | Duración por sesión | 15–20 minutos | `<>` |
+    | Moderador | No guía, espera 30 s antes de intervenir | `<nombre>` |
+    | Observador | Cronometra y registra | `<nombre>` |
+    | Datos | Entorno de ejemplo reiniciado antes de cada participante | `<>` |
+    | Grabación | Con consentimiento | `<>` |
+
+  - #### Cumplimiento del protocolo:
+
+    _La rúbrica pregunta si las tareas se aplicaron tal como estaban planteadas. Si algo cambió, decirlo y justificarlo: desviarse no resta, ocultarlo sí._
+
+    | Tarea | ¿Se aplicó como estaba planteada? | Observación |
+    |---|---|---|
+    | T1 — Registrar el pedido del Colegio San Ignacio | `<Sí>` | `<>` |
+    | T2 — Pasar a diseño el trabajo de la semana | `<>` | `<>` |
+    | T3 — Avisar que falta tela | `<>` | `<>` |
+    | T4 — Dejar la ficha técnica disponible | `<>` | `<>` |
+    | T5 — Dejar constancia del corte terminado | `<>` | `<>` |
+    | T6 — Mandar y recibir un lote de taller | `<>` | `<>` |
+    | T7 — Averiguar en qué va un pedido atrasado | `<>` | `<>` |
+    | T8 — Cerrar un pedido ya despachado | `<>` | `<>` |
+    | Tarea de control (rol ajeno) | `<>` | `<>` |
+
+  - #### Preguntas de la entrevista posterior:
+
+    _Las preguntas abiertas del cierre, aplicadas a todos los participantes._
+
+    1. ¿Qué fue lo que más le costó?
+    2. ¿Qué cambiaría?
+    3. ¿Usaría esto en vez del cuaderno?
+    4. ¿Volvería a revisar esto en el cuaderno de todos modos?
+    5. `<otras preguntas aplicadas>`
+
+- ### Resultados:
+
+  - #### Métricas por tarea:
+
+    | Tarea | Tasa de éxito | Tiempo promedio | Tiempo esperado | Errores | Ayudas |
+    |---|---|---|---|---|---|
+    | T1 | `<4/4>` | `<>` | 3 min | `<>` | `<>` |
+    | T2 | `<>` | `<>` | 3 min | `<>` | `<>` |
+    | T3 | `<>` | `<>` | 2 min | `<>` | `<>` |
+    | T4 | `<>` | `<>` | 2 min | `<>` | `<>` |
+    | T5 | `<>` | `<>` | 1 min | `<>` | `<>` |
+    | T6 | `<>` | `<>` | 4 min | `<>` | `<>` |
+    | T7 | `<>` | `<>` | 2 min | `<>` | `<>` |
+    | T8 | `<>` | `<>` | 2 min | `<>` | `<>` |
+    | **Global** | `<>` | — | — | `<>` | `<>` |
+
+  - #### Resultado frente a los criterios de evaluación:
+
+    | Métrica | Meta del protocolo | Resultado | ¿Se cumplió? |
+    |---|---|---|---|
+    | Tasa de éxito | ≥ 80 % | `<>` | `<>` |
+    | Tiempo por tarea | Dentro de lo esperado; T5 ≤ 30 s | `<>` | `<>` |
+    | Errores | ≤ 1 por tarea | `<>` | `<>` |
+    | Ayudas solicitadas | ≤ 1 por sesión | `<>` | `<>` |
+    | Recuperación de errores | ≥ 80 % | `<>` | `<>` |
+    | Desajuste de vocabulario | Se registran todos | `<>` | `<>` |
+    | Satisfacción | Promedio ≥ 4 de 5 | `<>` | `<>` |
+    | Confianza en el sistema | "No volvería al cuaderno" en ≥ 3 de 5 | `<>` | `<>` |
+
+  - #### Verificación de las hipótesis:
+
+    | # | Hipótesis | Resultado | Evidencia |
+    |---|---|---|---|
+    | H1 | Ordena la programación sin ayuda al primer intento | `<Confirmada / Refutada / Parcial>` | `<Qué se observó>` |
+    | H2 | Acepta que el sistema numere la hoja | `<>` | `<>` |
+    | H3 | Llega a su pantalla en menos de dos toques | `<>` | `<>` |
+    | H4 | El vocabulario coincide con el del taller | `<>` | `<>` |
+    | H5 | Ante un error sabe qué hacer sin preguntar | `<>` | `<>` |
+    | H6 | Marcar una etapa toma menos de 30 segundos | `<>` | `<>` |
+    | H7 | Confía en el tablero y deja el papel | `<>` | `<>` |
+    | H8 | La restricción por rol se percibe como normal | `<>` | `<>` |
+
+  - #### Cuestionario de satisfacción:
+
+    | Afirmación | P1 | P2 | P3 | P4 | P5 | Promedio |
+    |---|---|---|---|---|---|---|
+    | Pude hacer lo que me pidieron sin ayuda | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+    | Las palabras que usa el sistema son las que usamos aquí | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+    | Me sentí seguro de que lo que hice quedó guardado | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+    | Esto es más rápido que como lo hacemos hoy | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+    | Lo usaría todos los días | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+    | **Promedio general** | | | | | | `<>` |
+
+    **¿Qué fue lo más incómodo?** — respuestas textuales:
+
+    - P1: `<cita>`
+    - P2: `<cita>`
+
+  - #### Observaciones y frases textuales:
+
+    _Lo que la gente dijo, sin traducir a lenguaje técnico. Es la evidencia más valiosa del estudio._
+
+    | Participante | Momento | Frase textual | Qué revela |
+    |---|---|---|---|
+    | `<P1>` | `<T2>` | `<"...">` | `<>` |
+
+- ### Análisis y Conclusiones:
+
+  `<Interpretación de los resultados: qué quedó demostrado, qué hipótesis cayeron y qué significa para el producto. Debe ser coherente con los números de arriba: si la tasa de éxito fue baja, la conclusión no puede ser que todo salió bien.>`
+
+  **Decisiones de diseño que quedaron validadas:** `<D1, D3...>`
+
+  **Decisiones de diseño que hay que revisar:** `<Dx, porque...>`
+
+  **Conclusión sobre la disposición al cambio:** `<Si el personal usaría el sistema en vez del cuaderno y bajo qué condiciones.>`
+
+- ### Hallazgos y Plan de Acción:
+
+  | ID | Hallazgo | Severidad | Participantes afectados | Decisión |
+  |---|---|---|---|---|
+  | U-01 | `<>` | `<Alta / Media / Baja>` | `<P1, P3>` | `<Corregido antes de la entrega / Historia para Sprint 4>` |
+  | U-02 | `<>` | `<>` | `<>` | `<>` |
+
+  - #### Ajustes aplicados antes de la entrega final:
+
+    _Los sencillos se corrigen ahora, como pide el documento maestro._
+
+    | Hallazgo | Ajuste realizado | Commit / PR |
+    |---|---|---|
+    | `<U-01>` | `<>` | `<>` |
+
+  - #### Ajustes planeados para un hipotético Sprint 4:
+
+    _Los de complejidad alta se convierten en historias de usuario, no en promesas._
+
+    | Hallazgo | Historia propuesta | Justificación de por qué no se hizo ahora |
+    |---|---|---|
+    | `<U-02>` | `<HU-XX: Como ..., quiero ..., para ...>` | `<>` |
+
+## 3. Manual de Usuario
+
+_Dirigido al personal de Uniestilo S.A.S. El manual se entrega al cliente, así que el lenguaje es el del taller, no el técnico._
+
+- ### Alcance y formato:
+
+  `<Formato elegido: documento en la wiki con capturas / video / ayuda dentro de la aplicación. Si hay video, enlace aquí. Público: las siete personas que usan el sistema, una sección por rol.>`
+
+- ### Antes de empezar:
+
+  - #### Cómo entrar al sistema:
+
+    `<Enlace de la aplicación, cómo iniciar sesión, qué hacer si olvidó la contraseña, a quién pedirle una cuenta.>`
+
+    `<Captura: pantalla de inicio de sesión>`
+
+  - #### Qué ve cada persona al entrar:
+
+    `<Explicación de que cada quien ve únicamente los botones de su sección, y que eso es normal y no un error.>`
+
+    `<Captura: portada con los botones por rol>`
+
+- ### Guía por rol:
+
+  - #### Administración:
+
+    | Qué puede hacer | Dónde | Para qué sirve |
+    |---|---|---|
+    | Registrar una orden nueva | `<ruta / botón>` | `<>` |
+    | Ver el tablero de todas las órdenes | `<>` | `<>` |
+    | Resolver alertas de tela y de entregas próximas | `<>` | `<>` |
+    | Preguntarle al asistente por una orden | `<>` | `<>` |
+    | Crear y administrar las cuentas | `<>` | `<>` |
+
+    **Paso a paso: registrar una orden**
+    1. `<paso>` — `<captura>`
+    2. `<paso>` — `<captura>`
+
+    **Paso a paso: `<otra tarea principal>`**
+
+  - #### Secretaría:
+
+    | Qué puede hacer | Dónde | Para qué sirve |
+    |---|---|---|
+    | Marcar la cotización enviada y aprobada | `<>` | `<>` |
+    | Programar órdenes a diseño | `<>` | `<>` |
+    | Programar la tela de cada prenda | `<>` | `<>` |
+    | Avisar que falta tela y marcar su llegada | `<>` | `<>` |
+    | Cerrar la orden | `<>` | `<>` |
+
+    **Paso a paso: armar una programación para diseño**
+    1. `<paso>` — `<captura>`
+
+  - #### Diseño:
+
+    `<Adjuntar la ficha técnica; consultar las órdenes programadas.>`
+
+  - #### Corte:
+
+    `<Marcar el corte completado; qué hacer cuando la orden está esperando tela.>`
+
+  - #### Logística:
+
+    `<Marcar recogido y bordado; despachar un lote a un taller; confirmar lo que volvió.>`
+
+  - #### Marcación:
+
+    `<Marcar la llegada a marcación.>`
+
+  - #### Terminación:
+
+    `<Marcar la orden lista para despachar.>`
+
+- ### Preguntas frecuentes:
+
+  | Situación | Qué significa | Qué hacer |
+  |---|---|---|
+  | "El botón está gris y no me deja marcar" | `<Falta una etapa anterior>` | `<>` |
+  | "Me dice que esa pantalla no es de mi sección" | `<>` | `<>` |
+  | "La orden está esperando tela" | `<>` | `<>` |
+  | "Me equivoqué al marcar una etapa" | `<>` | `<>` |
+  | "No me carga la página" | `<>` | `<>` |
+
+- ### Entrega al cliente:
+
+  `<Cómo y cuándo se entregó el manual, en qué formato quedó en manos de Uniestilo, y si hubo sesión de inducción.>`
+
+## 4. Despliegue de la Aplicación
+
+- ### Enlace a la aplicación:
+
+  **Producción:** `<https://...>`
+
+  _El mismo enlace debe estar en el README del repositorio, como pide el documento maestro._
+
+- ### Arquitectura del despliegue:
+
+  | Capa | Plataforma | Qué aloja |
+  |---|---|---|
+  | Aplicación web | `<Vercel>` | `<Next.js: páginas, Server Actions y rutas de API>` |
+  | Base de datos, autenticación, archivos y tiempo real | `<Supabase>` | `<Postgres con RLS, Auth, Storage, Realtime>` |
+  | Repositorio y automatización | `<GitHub + GitHub Actions>` | `<Código, pruebas e integración continua>` |
+  | Proveedor de IA | `<Groq>` | `<Asistente de consulta, solo lectura>` |
+
+  `<Diagrama del despliegue>`
+
+- ### Proceso de despliegue:
+
+  **Tipo:** `<Automático (despliegue continuo)>`
+
+  1. `<Cada pull request genera un entorno de vista previa propio, con su URL.>`
+  2. `<La integración continua ejecuta formato, análisis estático, tipos, pruebas y build; un PR en rojo no se puede mezclar.>`
+  3. `<Al mezclar a main, la plataforma construye y publica la versión de producción automáticamente.>`
+  4. `<Las migraciones de base de datos se aplican con ...>`
+
+  **Por qué es mantenible y escalable:** `<No hay pasos manuales que alguien pueda olvidar; el proceso es el mismo para cualquier integrante; la infraestructura es gestionada y crece sin intervención.>`
+
+- ### Configuración y secretos:
+
+  | Variable | Para qué | Dónde se configura |
+  |---|---|---|
+  | `NEXT_PUBLIC_SUPABASE_URL` | `<Dirección del proyecto de base de datos>` | `<Vercel>` |
+  | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `<Llave pública del cliente>` | `<Vercel>` |
+  | `SUPABASE_SECRET_KEY` | `<Solo servidor; administración de cuentas>` | `<Vercel>` |
+  | `IA_*` | `<Proveedor del asistente>` | `<Vercel>` |
+
+  `<Aclarar que ninguna llave secreta está en el repositorio y que el registro de cuentas está deshabilitado en el proyecto hospedado.>`
+
+- ### Verificación posterior al despliegue:
+
+  | Comprobación | Cómo se hace | Resultado |
+  |---|---|---|
+  | La aplicación responde | `<Health check en /api/health>` | `<>` |
+  | Se puede iniciar sesión | `<>` | `<>` |
+  | El flujo principal funciona | `<>` | `<>` |
+
+- ### Plan de reversión:
+
+  `<Qué se hace si una versión sale mal: volver a publicar la versión anterior desde el panel, y cómo se maneja una migración de base de datos que haya que revertir.>`
+
+- ### Accesibilidad:
+
+  `<Confirmar que la aplicación es accesible desde internet, sin VPN ni red interna, y desde celular. Adjuntar captura desde un dispositivo móvil.>`
+
+## 5. Casos de Prueba
+
+- ### Diseño de Casos de Prueba:
+
+  _Casos de las historias entregadas en el Sprint 3, con el mismo formato de los sprints anteriores: mínimo uno de camino feliz y uno de flujo alternativo por historia, con sus criterios de aceptación asociados._
+
+  `<Casos CP-HUXX-01, CP-HUXX-02...>`
+
+- ### Ejecución de las Pruebas y Reporte de Errores:
+
+  - #### Entorno y alcance de la ejecución:
+
+    | Dato | Valor |
+    |---|---|
+    | Periodo de ejecución | `<Durante el desarrollo de cada historia · cierre el ...>` |
+    | Ejecutado por | Cada integrante, sobre las historias que desarrolló |
+    | Rama | `develop` |
+    | Entorno | `<Local y/o entorno desplegado>` |
+    | Casos de prueba manuales | `<n>` diseñados · `<n>` ejecutados |
+    | Resultado | `<n>` pasaron · `<n>` fallaron |
+
+  - #### Reporte de errores:
+
+    | ID | HU | Comportamiento inesperado | Cómo se detectó | Severidad | Estado |
+    |---|---|---|---|---|---|
+    | `<BUG-09>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+
+    _La numeración continúa la de los sprints anteriores (BUG-01 a BUG-08)._
+
+## 6. Pruebas Automáticas de Software
+
+- ### Actualización de la estrategia:
+
+  `<Qué cambió respecto al Sprint 2: pruebas nuevas, capas añadidas, pendientes que se cerraron.>`
+
+  | Capa | Herramienta | Cantidad en Sprint 2 | Cantidad final |
+  |---|---|---|---|
+  | Unitarias y de componente | Vitest + Testing Library | 649 pruebas en 67 archivos | `<>` |
+  | Integración en base de datos | pgTAP | 724 aserciones en 12 archivos | `<>` |
+  | Extremo a extremo | Playwright | 8 pruebas en 3 flujos | `<>` |
+
+- ### Cobertura de las historias del Sprint 3:
+
+  | Funcionalidad | Tipo de prueba | Justificación |
+  |---|---|---|
+  | `<>` | `<>` | `<>` |
+
+- ### Pendientes cerrados y pendientes que quedan:
+
+  | Pendiente declarado en el Sprint 2 | Estado |
+  |---|---|
+  | Historias sin construir: HU-21 y HU-23 | `<>` |
+  | Más flujos E2E para alertas, correcciones, asistente y cuentas | `<>` |
+  | Perfil E2E de celular (360 px) | `<>` |
+  | Control de coverage | `<>` |
+
+## 7. Desarrollo de Código (Producto Final)
+
+- ### Cumplimiento Funcional:
+
+  | HU | Historia | Sprint planeado | Estado | PR |
+  |---|---|---|---|---|
+  | `<HU-21>` | `<Asistente señala atrasos y pendientes>` | 3 | `<>` | `<>` |
+  | `<HU-23>` | `<Validar insumos según orden de compra>` | 3 | `<>` | `<>` |
+  | `<>` | `<>` | | | |
+
+  **Resumen del alcance total entregado:** `<cuántas historias del backlog quedaron implementadas, cuáles no y por qué.>`
+
+  **Deuda declarada:** `<historias que no se hicieron y en qué quedaron.>`
+
+- ### Gestión Técnica del Desarrollo:
+
+  `<Flujo de ramas, pull requests con revisión y CI en verde, Conventional Commits con el HU como alcance, decisiones de arquitectura registradas en docs/adr/, esquema versionado en migraciones, despliegue continuo. Enlazar el repositorio y mencionar que contiene todo el código del producto.>`
+
+  | Indicador | Valor |
+  |---|---|
+  | Pull requests mezclados | `<>` |
+  | Decisiones de arquitectura registradas (ADR) | `<>` |
+  | Migraciones de base de datos | `<>` |
+  | Archivos de prueba | `<>` |
+
+## 8. Backlog y Gestión del Proyecto
+
+- ### Backlog al día:
+
+  `<Enlace al tablero + captura>`
+
+- ### Cierre de los sprints:
+
+  `<Confirmar que los sprints 1, 2 y 3 están cerrados en la herramienta, como pide el documento maestro.>`
+
+- ### Actualización de entregas anteriores:
+
+  | Entrega | ¿Se actualizó? | Qué cambió |
+  |---|---|---|
+  | Sprint 1 | `<>` | `<>` |
+  | Sprint 2 | `<>` | `<>` |
+
+## 9. Evidencias de Ceremonias
+
+| Ceremonia | Fecha | Participantes | Evidencia |
+|---|---|---|---|
+| Sprint Planning | `<>` | `<>` | `<enlace>` |
+| Daily Scrum | `<>` | `<>` | `<>` |
+| Sprint Review | `<>` | `<>` | `<>` |
+| Sprint Retrospective | `<>` | `<>` | `<>` |
+
+- ### Retrospectiva final del proyecto:
+
+  **Qué funcionó:** `<>`
+  **Qué no:** `<>`
+  **Qué nos llevamos:** `<>`
+
+## 10. Sustentación
+
+- ### Video de la Review (cliente):
+
+  `<enlace>`
+
+- ### Acta de Review:
+
+  - #### Datos de la reunión:
+
+    | Campo | Detalle |
+    |---|---|
+    | Fecha y hora | `<>` |
+    | Duración | `<>` |
+    | Modalidad | `<>` |
+    | Por Uniestilo S.A.S. | `<>` |
+    | Por New Logic Technology | `<>` |
+    | Elaboró el acta | `<>` |
+
+  - #### Desarrollo de la sesión:
+
+    `<Sprint goal presentado, avances mostrados, deudas declaradas.>`
+
+  - #### Compromisos y cierre:
+
+    | # | Compromiso | Responsable | Estado |
+    |---|---|---|---|
+    | `<>` | `<>` | `<>` | `<>` |
+
+  - #### Entrega formal al cliente:
+
+    `<Qué se entregó: enlace a la aplicación, manual de usuario, credenciales de administración, documentación. Y qué queda acordado para después del semestre.>`
+
+- ### Video de la sustentación técnica (profesor):
+
+  `<enlace>`
+
+</details>
+
+---
