@@ -2606,7 +2606,7 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     4. **Aislamiento de dependencias externas:** El componente de inteligencia artificial (`lib/ai/`) y el almacenamiento de archivos (fichas técnicas e imágenes vía URLs firmadas directo a Supabase Storage) evitan cuellos de botella en la capa serverless y aíslan a la empresa de fallos o cambios de proveedor.
     5. **Calidad de software verificada:** El sistema cuenta con una robusta suite de pruebas automáticas en tres niveles (unitarias/componentes con Vitest, lógica de base de datos con pgTAP y flujos extremo a extremo con Playwright) ejecutándose sobre la rama `develop`.
 
-
+    <br>
 
     | Factor técnico | Evaluación | Evidencia |
     |---|---|---|
@@ -2624,7 +2624,7 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     2. **Centralización y eliminación del teléfono roto:** La secretaria y el administrador cuentan con un tablero unificado con filtros por estado, fechas de entrega y alertas automáticas de falta de tela, eliminando los cuadernos y las cadenas de WhatsApp dispersas.
     3. **Plan de transición y soporte:** Para garantizar que el sistema no se abandone tras el semestre (riesgo R5), el equipo acordó con Uniestilo un período de prueba acompañado y formuló un paquete de mantenimiento preventivo mensual de 8 horas para actualización y soporte.
 
-
+    <br>
 
     | Factor operativo | Evaluación | Evidencia |
     |---|---|---|
@@ -2637,6 +2637,8 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
   - #### Análisis Costo-Beneficio:
 
     El análisis financiero compara la inversión requerida contra los ahorros y beneficios tangibles generados por la digitalización del flujo de órdenes en Uniestilo S.A.S.
+
+    <br>
 
     | Concepto | Valor | Detalle / Justificación |
     |---|---|---|
