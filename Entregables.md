@@ -2606,6 +2606,7 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     4. **Aislamiento de dependencias externas:** El componente de inteligencia artificial (`lib/ai/`) y el almacenamiento de archivos (fichas técnicas e imágenes vía URLs firmadas directo a Supabase Storage) evitan cuellos de botella en la capa serverless y aíslan a la empresa de fallos o cambios de proveedor.
     5. **Calidad de software verificada:** El sistema cuenta con una robusta suite de pruebas automáticas en tres niveles (unitarias/componentes con Vitest, lógica de base de datos con pgTAP y flujos extremo a extremo con Playwright) ejecutándose sobre la rama `develop`.
 
+
     | Factor técnico | Evaluación | Evidencia |
     |---|---|---|
     | Madurez de la tecnología elegida | **Viable** | Next.js, Supabase y Vercel son plataformas consolidadas, con SLA empresarial y mantenimiento gestionado sin administración de SO. |
@@ -2621,6 +2622,7 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     1. **Baja fricción en planta:** Las interfaces para los operarios de corte, logística y terminación fueron diseñadas bajo enfoque *mobile-first*, con botones de gran tamaño, flujos directos de un solo toque para marcar avances y vocabulario propio de la fábrica (validado en usabilidad), evitando que los operarios deban llenar formularios complejos.
     2. **Centralización y eliminación del teléfono roto:** La secretaria y el administrador cuentan con un tablero unificado con filtros por estado, fechas de entrega y alertas automáticas de falta de tela, eliminando los cuadernos y las cadenas de WhatsApp dispersas.
     3. **Plan de transición y soporte:** Para garantizar que el sistema no se abandone tras el semestre (riesgo R5), el equipo acordó con Uniestilo un período de prueba acompañado y formuló un paquete de mantenimiento preventivo mensual de 8 horas para actualización y soporte.
+
 
     | Factor operativo | Evaluación | Evidencia |
     |---|---|---|
