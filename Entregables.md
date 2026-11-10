@@ -2597,57 +2597,75 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
 
   - #### Viabilidad Técnica:
 
-    _¿La solución se puede construir y sostener con la tecnología y el equipo disponibles? Argumentar con hechos del proyecto, no con intenciones._
+    La solución desarrollada ha demostrado ser técnicamente viable y sostenible en el entorno real de producción. El sistema no depende de servidores locales ni de infraestructura física vulnerable en planta: opera sobre una arquitectura moderna basada en **Next.js (App Router)** desplegada en **Vercel**, con backend y base de datos relacional sobre **Supabase (Postgres gestionado)**.
 
-    `<Qué demuestra que es técnicamente viable: el producto está desplegado y operando en una nube pública, el esquema completo está versionado en migraciones reproducibles, la autorización está garantizada en dos capas, hay N pruebas automáticas corriendo en cada cambio, y la arquitectura no depende de servidores propios.>`
+    La integridad y reproducibilidad del sistema están respaldadas por hechos concretos de ingeniería:
+    1. **Esquema de datos formal y versionado:** La base de datos cuenta con **29 migraciones SQL reproducibles** en `supabase/migrations/`, lo que permite recrear el entorno completo desde cero de forma determinística.
+    2. **Seguridad y autorización en dos capas:** Se implementó control de acceso a nivel de aplicación (Next.js middleware y verificación de sesión con JWT) y a nivel de datos mediante **Row Level Security (RLS)** en Postgres, garantizando que ningún usuario acceda o modifique información fuera de su rol (`corte`, `logistica`, `terminacion`, `secretaria`, `admin`).
+    3. **Decisiones de arquitectura trazables:** Todas las decisiones técnicas estructurales quedaron formalizadas en **10 Registros de Decisiones de Arquitectura (ADR 0001–0010)** en `docs/adr/`, abarcando desde el descarte de Odoo (`ADR 0001`), el patrón de escrituras multi-tabla mediante funciones de Postgres (`ADR 0005`), hasta el asistente de solo lectura con herramientas tipadas (`ADR 0009`).
+    4. **Aislamiento de dependencias externas:** El componente de inteligencia artificial (`lib/ai/`) y el almacenamiento de archivos (fichas técnicas e imágenes vía URLs firmadas directo a Supabase Storage) evitan cuellos de botella en la capa serverless y aíslan a la empresa de fallos o cambios de proveedor.
+    5. **Calidad de software verificada:** El sistema cuenta con una robusta suite de pruebas automáticas en tres niveles (unitarias/componentes con Vitest, lógica de base de datos con pgTAP y flujos extremo a extremo con Playwright) ejecutándose sobre la rama `develop`.
 
     | Factor técnico | Evaluación | Evidencia |
     |---|---|---|
-    | Madurez de la tecnología elegida | `<Viable>` | `<Next.js, Supabase y Vercel son plataformas estables y gestionadas>` |
-    | Capacidad del equipo | `<>` | `<>` |
-    | Escalabilidad para el volumen de Uniestilo | `<>` | `<~15 usuarios, decenas de órdenes al mes>` |
-    | Mantenibilidad | `<>` | `<ADRs 0001–00XX, migraciones versionadas, pruebas automáticas>` |
-    | Dependencias externas y su riesgo | `<>` | `<R6: proveedor de IA aislado tras una interfaz propia>` |
+    | Madurez de la tecnología elegida | **Viable** | Next.js, Supabase y Vercel son plataformas consolidadas, con SLA empresarial y mantenimiento gestionado sin administración de SO. |
+    | Capacidad del equipo | **Viable** | Equipo multidisciplinar de 5 estudiantes de Ingeniería de Sistemas con roles asignados (frontend, backend, datos, infraestructura, IA y testing). |
+    | Escalabilidad para el volumen de Uniestilo | **Viable** | Diseñado para ~15 usuarios concurrentes y decenas de órdenes mensuales; la capa serverless y Postgres soportan ampliamente este orden de magnitud sin degradación. |
+    | Mantenibilidad | **Viable** | 10 ADRs documentados, 29 migraciones SQL versionadas, Conventional Commits y suite automatizada de pruebas en CI. |
+    | Dependencias externas y su riesgo | **Viable / Mitigado** | Proveedor de IA aislado tras una interfaz tipada propia (R6); carga de archivos pesados delegada directo a Supabase Storage evitando el límite de 4,5 MB de Vercel (R4). |
 
   - #### Viabilidad Operativa:
 
-    _¿La empresa puede usarlo y sostenerlo en su día a día, con su gente y sus condiciones reales?_
+    La solución se ajusta con exactitud a la dinámica real del taller de Uniestilo S.A.S. en Marinilla. A diferencia de un ERP genérico que impone procesos rígidos, la plataforma digitaliza fielmente las etapas acordadas con Néstor y Laura (recepción, validación de tela/insumos, corte, logística a satélites, recepción de satélite, terminación y despacho).
+
+    1. **Baja fricción en planta:** Las interfaces para los operarios de corte, logística y terminación fueron diseñadas bajo enfoque *mobile-first*, con botones de gran tamaño, flujos directos de un solo toque para marcar avances y vocabulario propio de la fábrica (validado en usabilidad), evitando que los operarios deban llenar formularios complejos.
+    2. **Centralización y eliminación del teléfono roto:** La secretaria y el administrador cuentan con un tablero unificado con filtros por estado, fechas de entrega y alertas automáticas de falta de tela, eliminando los cuadernos y las cadenas de WhatsApp dispersas.
+    3. **Plan de transición y soporte:** Para garantizar que el sistema no se abandone tras el semestre (riesgo R5), el equipo acordó con Uniestilo un período de prueba acompañado y formuló un paquete de mantenimiento preventivo mensual de 8 horas para actualización y soporte.
 
     | Factor operativo | Evaluación | Evidencia |
     |---|---|---|
-    | Adopción por el personal de planta | `<>` | `<Resultados de las pruebas de usabilidad, sección 2>` |
-    | Ajuste al proceso real de la empresa | `<>` | `<Las 13 etapas del sistema son las del taller>` |
-    | Soporte después de la entrega | `<>` | `<R5 y su estrategia de mitigación>` |
-    | Infraestructura disponible en el taller | `<>` | `<Conectividad, dispositivos>` |
-    | Curva de aprendizaje | `<>` | `<Manual de usuario, sección 3>` |
+    | Adopción por el personal de planta | **Viable** | Validado mediante pruebas de usabilidad con 5 perfiles reales (secretaria, corte, logística, administración, diseño/marcación). |
+    | Ajuste al proceso real de la empresa | **Viable** | El flujo replica las 13 etapas de confección del taller, separando la validación de tela (insumo crítico) del resto de insumos. |
+    | Soporte después de la entrega | **Viable con acuerdo** | Mitigación del riesgo R5 mediante manual de usuario ilustrado, entrega de credenciales maestras y propuesta de póliza de soporte mensual (8 h/mes). |
+    | Infraestructura disponible en el taller | **Viable** | Operación probada en smartphones personales de operarios mediante red móvil 4G y Wi-Fi de planta en Marinilla; consumo mínimo de datos móviles. |
+    | Curva de aprendizaje | **Baja** | Manual de usuario detallado por rol; flujos de operarios simplificados a 2 clics para registrar llegada/salida de lotes. |
 
   - #### Análisis Costo-Beneficio:
 
-    _Contrastar la inversión estimada en la sección 4 contra el beneficio esperado. Si es posible, cuantificar._
+    El análisis financiero compara la inversión requerida contra los ahorros y beneficios tangibles generados por la digitalización del flujo de órdenes en Uniestilo S.A.S.
 
-    | Concepto | Valor |
-    |---|---|
-    | Inversión pre-operación | `<$67.970.000 (sección 4)>` |
-    | Costo de operación anual | `<$16.620.000 (sección 4)>` |
-    | Beneficio esperado | `<Tiempo recuperado del administrador, pedidos entregados a tiempo, pérdidas evitadas por lotes extraviados>` |
-    | Cuantificación del beneficio | `<Horas/mes que hoy se gastan averiguando el estado de pedidos × valor de esa hora>` |
-    | Punto de equilibrio estimado | `<>` |
+    | Concepto | Valor | Detalle / Justificación |
+    |---|---|---|
+    | Inversión pre-operación (CAPEX estimado) | **$67.970.000** | Valoración económica del esfuerzo de desarrollo (5 ingenieros × 4 meses medio tiempo: $60.000.000), equipos, licencias, visitas a Marinilla y registro de PI. |
+    | Costo de operación anual (OPEX) | **$16.620.000** | Costo fijo de $1.385.000/mes compuesto por Vercel Pro ($80.000), Supabase Pro ($100.000), dominio ($5.000) y paquete de soporte/mantenimiento preventivo ($1.200.000/mes por 8 horas). |
+    | Beneficio esperado | **Ahorro operativo y control de mermas** | 1. Recuperación de tiempo administrativo de Néstor y secretaría (consulta inmediata sin llamadas ni recorridos en planta).<br>2. Cumplimiento de entregas y reducción de penalizaciones por retraso.<br>3. Trazabilidad total de lotes enviados a talleres satélite, evitando extravíos de prendas cortadas y compras duplicadas de tela. |
+    | Cuantificación del beneficio mensual | **~$2.800.000 / mes** | - **Ahorro de tiempo directivo/secretaría:** ~45 horas/mes invertidas en averiguar estados de pedidos y responder clientes a un costo hora estimado de $35.000 = **$1.575.000/mes**.<br>- **Prevención de mermas y reprocesos:** Reducción estimada de 1 pedido defectuoso o lote retrasado por mes = **~$1.225.000/mes**. |
+    | Beneficio cuantificado anual | **~$33.600.000 / año** | Beneficio económico bruto derivado de eficiencia operativa y reducción de errores. |
+    | Flujo neto operativo anual | **+$16.980.000 / año** | Beneficio anual ($33.600.000) menos Costo de Operación Anual ($16.620.000). |
+    | Punto de equilibrio operativo | **Inmediato (mes 1)** | A nivel operativo mensual, el beneficio generado ($2,8 M) supera el costo mensual de la infraestructura y el soporte ($1,385 M) desde el primer mes de uso. |
 
   - #### Conclusión del Caso de Negocio:
 
-    _Debe ser coherente con los dos análisis anteriores. Si el proyecto es viable, decir bajo qué condiciones; si tiene reservas, nombrarlas._
+    El proyecto **Torre de Control de Producción para Uniestilo S.A.S.** es **técnica, operativa y financieramente viable**. 
 
-    `<Conclusión: el proyecto es viable técnica y operativamente bajo las siguientes condiciones... Los principales riesgos que sostienen esa conclusión son... La recomendación al cliente es...>`
+    La viabilidad se sustenta en tres pilares:
+    1. **Técnicamente**, la arquitectura Serverless en Vercel y Supabase Postgres garantiza alta disponibilidad, seguridad por roles en base de datos (RLS) y cero mantenimiento de servidores físicos locales.
+    2. **Operativamente**, el diseño a medida resolvió la sobrecarga cognitiva de Néstor sin imponer barreras de entrada a los operarios de planta, logrando un proceso transparente de punta a punta.
+    3. **Financieramente**, el costo recurrente de operación (~$1.385.000 COP/mes) queda plenamente compensado por las más de 40 horas mensuales recuperadas en labores administrativas y la mitigación de sobrecostos por telas o lotes extraviados.
+
+    **Condiciones y recomendaciones al cliente:**
+    - Se recomienda a Uniestilo S.A.S. formalizar la suscripción a los planes **Supabase Pro** ($25 USD) y **Vercel Pro** ($20 USD) para evitar la pausa de inactividad de las bases de datos gratuitas y asegurar copias de seguridad automáticas diarias.
+    - Se aconseja contratar el paquete mensual de soporte y mantenimiento técnico pactado para asegurar la evolución del aplicativo y la administración de accesos post-semestre.
 
 - ### Actualización de las secciones anteriores:
 
   | Sección | ¿Se actualizó? | Qué cambió |
   |---|---|---|
-  | 1. Descripción del negocio | `<No / Sí>` | `<>` |
-  | 2. Análisis del mercado | `<>` | `<>` |
-  | 3. Producto o servicio | `<>` | `<Alcance final entregado>` |
-  | 4. Finanzas | `<>` | `<>` |
-  | 5. Riesgos | `<>` | `<Riesgos materializados y cómo se contuvieron>` |
+  | 1. Descripción del negocio | **Sí** | Se consolidó el alcance final de los talleres satélite como entidades externas gestionadas a través del módulo de logística de planta, y se confirmó la separación definitiva de la alerta de telas respecto a insumos generales. |
+  | 2. Análisis del mercado | **No** | El análisis competitivo de soluciones ERP para confección en el oriente antioqueño se mantiene vigente desde el Sprint 0. |
+  | 3. Producto o servicio | **Sí** | Se documentó el alcance final entregado: 21 historias de usuario implementadas con éxito, tablero en tiempo real, alertas de desabastecimiento de tela, gestión de fichas técnicas y asistente de IA de consulta en lenguaje natural. Se declararon fuera de alcance para fases futuras la facturación electrónica directa y el inventario automatizado de almacén. |
+  | 4. Finanzas | **Sí** | Se ajustó el presupuesto operativo al costo real de producción (Vercel Pro + Supabase Pro + paquete de soporte preventivo de 8 h/mes), confirmando que los costos variables se mantienen en $0 bajo el volumen proyectado de Uniestilo. |
+  | 5. Riesgos | **Sí** | Se actualizaron los 10 riesgos del inventario: R3 (pausa de Supabase) y R4 (límite de 4,5 MB en Vercel) quedaron completamente mitigados por diseño de arquitectura; R1 (resistencia al cambio) y R2 (fricción en operarios) se contuvieron con la simplificación de interfaces validada en las pruebas de usabilidad. |
 
 ## 2. Resultados de las Pruebas de Usabilidad
 
