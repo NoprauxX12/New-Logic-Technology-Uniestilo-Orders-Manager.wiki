@@ -925,3 +925,211 @@
 
 </details>
 
+---
+
+<details>
+<summary><b>Weeklies - Sprint 3</b></summary>
+
+### Semana 14
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Apoyé el cierre del Sprint 2 y participé en la presentación de los avances a Laura.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré el entorno de despliegue y lo que hace falta para dejar disponible la aplicación final de UniEstilo.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Queda por confirmar qué versión se va a desplegar y qué configuración necesita para funcionar en el entorno público.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Coordiné la reunión con Laura para mostrar los avances y dejamos acordados los siguientes pasos para preparar el piloto.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré los requisitos de la HU-21, sobre alertas y sugerencias del asistente de IA, y de la HU-23, sobre validación de los insumos de la orden.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Necesito definir en qué momento del flujo se validan los insumos y qué información debe usar el asistente para generar alertas útiles.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Participé en el cierre del Sprint 2, en el que presentamos los avances y acordamos cómo preparar el piloto con UniEstilo.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré el Caso de Negocio de las entregas anteriores y la plantilla del Sprint 3 para identificar qué debo completar en la versión final.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo distinguir lo que se planteó al inicio de lo que realmente quedó en el producto, para que el documento refleje la entrega final.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Participé en el cierre del sprint y en la revisión de los avances que mostramos a Laura.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré el protocolo de pruebas de usabilidad del Sprint 2 y prepararé las tareas y preguntas que se usarán con los participantes.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * La ejecución depende de coordinar la disponibilidad de los usuarios y contar con un entorno donde puedan realizar las tareas.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Cerré las pruebas de la HU-05, Programar tela, y participé en la entrega de los avances del Sprint 2.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré la plantilla del Sprint 3 y organizaré el Manual de Usuario por roles, identificando las tareas principales que debe explicar.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Hay siete roles y cada uno ve opciones distintas, así que debo comprobar qué puede hacer cada persona para que el manual no mezcle instrucciones.
+
+---
+
+### Semana 15
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé el alcance del despliegue y los puntos que deben comprobarse antes de publicar la versión final.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Trabajaré en la configuración del despliegue y revisaré que el inicio de sesión y el acceso por roles funcionen desde el enlace público.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo coordinar qué cambios del equipo entran en la versión que se va a publicar para evitar verificar una versión desactualizada.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé el alcance de las dos historias pendientes y su relación con el asistente y con el flujo de las órdenes.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Avanzaré en la HU-21 para que el asistente muestre alertas y sugerencias, y en la HU-23 para que se puedan validar los insumos de una orden.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo comprobar que las alertas se basen en la información de las órdenes y que la validación de insumos encaje con las etapas existentes.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé las versiones anteriores del Caso de Negocio y los puntos que pide la plantilla de la entrega final.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Trabajaré en el análisis de viabilidad técnica y operativa. También revisaré la relación entre los costos, los beneficios y la conclusión del proyecto.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo mantener la conclusión respaldada por la información del proyecto y separar los beneficios observados de los que todavía se esperan.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Revisé el protocolo y la información que debemos recoger durante las pruebas de usabilidad.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Trabajaré en la aplicación de las tareas del protocolo y en el registro de tiempos, errores, observaciones y comentarios de los participantes.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Necesito registrar los resultados de forma comparable y anotar cuándo una persona requiere ayuda para completar una tarea.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Definí la estructura del Manual de Usuario y las funciones principales que debía explicar para cada rol.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Redactaré los pasos para entrar al sistema y realizar las tareas de cada área. También organizaré la lista de pantallas que debo capturar para ilustrar el manual.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Como mis pantallas de trabajo correspondían al Sprint 2, necesitaba revisar la versión más reciente antes de tomar las capturas y confirmar los nombres de los botones.
+
+---
+
+### Semana 16
+
+> **Juan Sebastián Lizcano Urrea**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en la preparación del despliegue y en las verificaciones necesarias para acceder a la aplicación desde un navegador.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Verificaré que la versión de entrega abra desde Internet y dejaré documentado el proceso de despliegue. También revisaré que el enlace a la aplicación esté en la wiki y en el README.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * La verificación final depende de que quede definida la versión que se entregará. Debo probar ese mismo enlace antes de dar por cerrado el despliegue.
+
+---
+
+> **Jerónimo Campuzano**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en la HU-21, **Recibir alertas y sugerencias del asistente de IA**, y en la HU-23, **Validar los insumos de la orden**.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Revisaré el estado de ambas historias, sus pruebas y su integración con la versión de entrega. También apoyaré la coordinación del cierre y la preparación de la sustentación.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * El cierre de las historias depende de confirmar que sus cambios estén integrados y que funcionen en el flujo completo de las órdenes.
+
+---
+
+> **Juan José Díaz**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en la revisión del Caso de Negocio, especialmente en la viabilidad del proyecto y en la relación entre sus costos y beneficios.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Completaré la tercera versión del Caso de Negocio en la wiki y revisaré que la conclusión sea coherente con el análisis y con el producto que se entrega.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Debo contrastar la versión final con el alcance real de la aplicación para no presentar como entregadas funciones que sigan pendientes.
+
+---
+
+> **Juan José Escobar**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé con las tareas del protocolo y en la recopilación de la información necesaria para analizar la usabilidad.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Organizaré los resultados en la wiki, incluyendo cómo se aplicaron las pruebas, qué dificultades se observaron y qué mejoras se recomiendan. Distinguiré los ajustes que se puedan hacer antes de la entrega de los que queden para más adelante.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * Al analizar los resultados, debo distinguir los problemas de la interfaz de las dudas que surgieron por falta de familiaridad con el sistema.
+
+---
+
+> **Leidy Roldán**
+>
+> * **¿Qué hiciste la semana pasada?** 
+>   * Trabajé en el borrador del Manual de Usuario y preparé el recorrido por las pantallas de los siete roles.
+>
+> * **¿Qué vas a hacer esta semana?** 
+>   * Ya completé los pantallazos del manual con cuentas y órdenes de prueba. Los usaré para ilustrar los pasos en la sección del Sprint 3 y actualizaré las weeklies de las semanas 14, 15 y 16.
+>
+> * **¿Encontraste algún obstáculo en el camino?** 
+>   * La copia local para el manual no tenía su propio archivo de configuración, así que al principio no podía entrar con las cuentas de prueba. Después de configurarla pude acceder a los roles. Para capturar **Programar tela**, también tuve que preparar una orden con ficha técnica adjunta y sin tela programada.
+
+---
+
+</details>
+
