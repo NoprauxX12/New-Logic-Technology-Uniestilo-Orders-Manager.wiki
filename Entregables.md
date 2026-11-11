@@ -3052,7 +3052,7 @@ El manual queda disponible en la Wiki del proyecto, dentro de **Entregables → 
 
 - ### Enlace a la aplicación:
 
-  **Producción:** `<https://...>`
+  **Producción:** `<https://https://new-logic-technology-uniestilo-orde-delta.vercel.app>`
 
   _El mismo enlace debe estar en el README del repositorio, como pide el documento maestro._
 
@@ -3074,9 +3074,9 @@ El manual queda disponible en la Wiki del proyecto, dentro de **Entregables → 
   1. `<Cada pull request genera un entorno de vista previa propio, con su URL.>`
   2. `<La integración continua ejecuta formato, análisis estático, tipos, pruebas y build; un PR en rojo no se puede mezclar.>`
   3. `<Al mezclar a main, la plataforma construye y publica la versión de producción automáticamente.>`
-  4. `<Las migraciones de base de datos se aplican con ...>`
+  4. `<Las migraciones de base de datos se aplican directamente desde supabase, al momento de organizar la migración en caso de que una nueva variable de entorno sea requerida se deberá incluir en la sección de "Environment Variables" de tal forma que se actualicé al momento de re-desplegar>`
 
-  **Por qué es mantenible y escalable:** `<No hay pasos manuales que alguien pueda olvidar; el proceso es el mismo para cualquier integrante; la infraestructura es gestionada y crece sin intervención.>`
+  **Por qué es mantenible y escalable:** `<No hay pasos manuales que alguien pueda olvidar; el proceso es el mismo para cualquier integrante; la infraestructura es gestionada y crece sin intervención. Adicionalmente al momento de organizar un pull request que sea aprobado por el equipo se actualizará automáticamente en el despliegue.>`
 
 - ### Configuración y secretos:
 
