@@ -2829,90 +2829,224 @@ _Ejecución del protocolo planeado en el Sprint 2 (sección 4 de esa entrega). L
 
 ## 3. Manual de Usuario
 
-_Dirigido al personal de Uniestilo S.A.S. El manual se entrega al cliente, así que el lenguaje es el del taller, no el técnico._
+### Alcance y formato
 
-- ### Alcance y formato:
+Este manual está dirigido al personal de **UniEstilo S.A.S.** que utiliza el sistema para registrar y seguir órdenes de producción. Cada área puede consultar qué le corresponde hacer, registrar su avance y dejar la orden disponible para la siguiente etapa.
 
-  `<Formato elegido: documento en la wiki con capturas / video / ayuda dentro de la aplicación. Si hay video, enlace aquí. Público: las siete personas que usan el sistema, una sección por rol.>`
+La guía se puede consultar desde el computador o el celular. Busca la sección que corresponde a tu rol.
 
-- ### Antes de empezar:
+### Antes de empezar
 
-  - #### Cómo entrar al sistema:
+#### Cómo entrar al sistema
 
-    `<Enlace de la aplicación, cómo iniciar sesión, qué hacer si olvidó la contraseña, a quién pedirle una cuenta.>`
+1. Abre [UniEstilo Orders Manager](https://new-logic-technology-uniestilo-orde-delta.vercel.app/login) en tu navegador.
+2. Escribe el correo y la contraseña de la cuenta que te asignó Administración.
+3. Pulsa **Ingresar al sistema**.
+4. Al terminar, selecciona **Cerrar sesión**, especialmente si usas un equipo compartido.
 
-    `<Captura: pantalla de inicio de sesión>`
+Si todavía no tienes una cuenta, solicítala a la persona encargada de Administración en UniEstilo. Si olvidaste tu contraseña, pídele que la restablezca. Comparte únicamente tu correo para que puedan identificar tu cuenta.
 
-  - #### Qué ve cada persona al entrar:
+<img width="960" height="714" alt="image" src="https://github.com/user-attachments/assets/f722d109-1c06-4f0f-811a-7a2a9e22e53a" />
 
-    `<Explicación de que cada quien ve únicamente los botones de su sección, y que eso es normal y no un error.>`
+#### Qué ve cada persona al entrar
 
-    `<Captura: portada con los botones por rol>`
+La pantalla de inicio muestra los botones correspondientes al trabajo de cada área. Por ejemplo, Secretaría ve **Programar tela**, mientras que Corte ve **Marcar corte completado**. Si no encuentras un botón de otra área, es normal. Si falta una opción que sí corresponde a tu trabajo, solicita a Administración que revise el rol de tu cuenta.
 
-- ### Guía por rol:
+<img width="815" height="715" alt="image" src="https://github.com/user-attachments/assets/73916898-62e3-4ed1-ab56-4f746a5242a2" />
 
-  - #### Administración:
+<img width="958" height="257" alt="image" src="https://github.com/user-attachments/assets/b1c9318f-a2b9-4de2-9434-527e756d3c2c" />
 
-    | Qué puede hacer | Dónde | Para qué sirve |
-    |---|---|---|
-    | Registrar una orden nueva | `<ruta / botón>` | `<>` |
-    | Ver el tablero de todas las órdenes | `<>` | `<>` |
-    | Resolver alertas de tela y de entregas próximas | `<>` | `<>` |
-    | Preguntarle al asistente por una orden | `<>` | `<>` |
-    | Crear y administrar las cuentas | `<>` | `<>` |
 
-    **Paso a paso: registrar una orden**
-    1. `<paso>` — `<captura>`
-    2. `<paso>` — `<captura>`
+#### Cómo pasa una orden de un área a otra
 
-    **Paso a paso: `<otra tarea principal>`**
+```mermaid
+flowchart TD
+    A["Administración registra la orden"] --> B["Secretaría registra la cotización y programa a diseño"]
+    B --> C["Diseño adjunta la ficha técnica"]
+    C --> D["Secretaría programa la tela"]
+    D --> E{"¿Falta tela?"}
+    E -->|Sí| F["Secretaría avisa y registra la llegada cuando se recibe"]
+    E -->|No| G["Corte marca su avance"]
+    F --> G
+    G --> H["Logística registra recogido y bordado y gestiona lotes"]
+    H --> I["Marcación registra la llegada"]
+    I --> J["Terminación marca lista para despachar"]
+    J --> K["Secretaría registra los documentos y cierra la orden"]
+```
 
-  - #### Secretaría:
+Antes de guardar un avance, verifica el **número de orden** y el **nombre del cliente**. Si no puedes marcar una etapa, revisa el mensaje de la pantalla: puede faltar un paso anterior o la orden puede estar esperando tela.
 
-    | Qué puede hacer | Dónde | Para qué sirve |
-    |---|---|---|
-    | Marcar la cotización enviada y aprobada | `<>` | `<>` |
-    | Programar órdenes a diseño | `<>` | `<>` |
-    | Programar la tela de cada prenda | `<>` | `<>` |
-    | Avisar que falta tela y marcar su llegada | `<>` | `<>` |
-    | Cerrar la orden | `<>` | `<>` |
+### Guía por rol
 
-    **Paso a paso: armar una programación para diseño**
-    1. `<paso>` — `<captura>`
+### Administración
 
-  - #### Diseño:
+| Qué puedes hacer | Dónde | Para qué sirve |
+|---|---|---|
+| Registrar una orden | **Registrar una orden** | Ingresar el pedido y las prendas que se van a producir. |
+| Consultar el avance | **Ver el tablero** | Buscar órdenes, identificar retrasos y abrir el detalle de cada pedido. |
+| Atender alertas de tela y revisar avisos | **Ver el tablero** | Identificar faltantes y revisar entregas próximas. |
+| Consultar al asistente | **Asistente** | Preguntar por el estado de una orden sin modificarla. |
+| Administrar accesos | **Crear cuentas** | Dar acceso al personal y asignar o actualizar su rol. |
 
-    `<Adjuntar la ficha técnica; consultar las órdenes programadas.>`
+**Registrar una orden**
 
-  - #### Corte:
+1. En el inicio, pulsa **Registrar una orden**.
+2. Escribe el número de la orden de compra y las fechas de ingreso y entrega. Verifica que el número corresponda al pedido.
+3. Completa los datos del cliente solicitados por el formulario.
+4. En **Prendas**, agrega las referencias del pedido y registra sus cantidades, tallas y valores según corresponda. Usa **Observaciones** si necesitas dejar una indicación adicional.
+5. Revisa los datos y pulsa **Guardar orden**.
+6. Abre **Ver el tablero**, busca el número de orden y comprueba que aparezca.
 
-    `<Marcar el corte completado; qué hacer cuando la orden está esperando tela.>`
+<img width="1787" height="1073" alt="image" src="https://github.com/user-attachments/assets/322e2e4b-9af9-405f-8999-a87d60b55f3d" />
 
-  - #### Logística:
+**Consultar el tablero y atender avisos**
 
-    `<Marcar recogido y bordado; despachar un lote a un taller; confirmar lo que volvió.>`
+1. Pulsa **Ver el tablero**. Busca por número de orden o cliente, o usa los filtros para limitar los resultados.
+2. Abre la orden para consultar las prendas, los avances registrados y el historial.
+3. En **Alertas de tela**, revisa el número de orden y el detalle del material faltante. Cuando hayas atendido el aviso, pulsa **Marcar como resuelta**. Si la tela aún no ha llegado, Secretaría deberá registrar su llegada cuando la reciba.
+4. En **Avisos**, revisa las entregas próximas. Usa **Ya lo vi** para confirmar que leíste un aviso. Esto no cambia la fecha de entrega ni el estado de la orden.
 
-  - #### Marcación:
+<img width="1216" height="1064" alt="image" src="https://github.com/user-attachments/assets/0693239c-f0e6-4d15-8907-ae39c4999063" />
 
-    `<Marcar la llegada a marcación.>`
+<img width="1239" height="1058" alt="image" src="https://github.com/user-attachments/assets/1eefa227-e35a-484b-a40c-10a2cea5d7f1" />
 
-  - #### Terminación:
+**Consultar al asistente**
 
-    `<Marcar la orden lista para despachar.>`
+1. Abre **Asistente** y escribe una pregunta con el número exacto de la orden. Por ejemplo: «¿En qué etapa va la orden OC-5001?».
+2. Lee la respuesta. Si necesitas comprobar un dato, abre el detalle de la orden desde el tablero. El asistente sirve para consultar información; no marca avances ni modifica pedidos.
 
-- ### Preguntas frecuentes:
+**Crear o actualizar una cuenta**
 
-  | Situación | Qué significa | Qué hacer |
-  |---|---|---|
-  | "El botón está gris y no me deja marcar" | `<Falta una etapa anterior>` | `<>` |
-  | "Me dice que esa pantalla no es de mi sección" | `<>` | `<>` |
-  | "La orden está esperando tela" | `<>` | `<>` |
-  | "Me equivoqué al marcar una etapa" | `<>` | `<>` |
-  | "No me carga la página" | `<>` | `<>` |
+1. Desde el inicio, selecciona **Crear cuentas**.
+2. Ingresa el nombre, correo, rol y contraseña inicial de la persona. Revisa el rol antes de guardar.
+3. Comparte la contraseña inicial directamente con la persona. No la publiques en la wiki ni en un grupo.
+4. Para actualizar una cuenta, búscala en la misma pantalla y abre las opciones de edición. Allí puedes cambiar sus datos, restablecer su contraseña o desactivar su acceso cuando corresponda.
 
-- ### Entrega al cliente:
+**Corregir un avance**
 
-  `<Cómo y cuándo se entregó el manual, en qué formato quedó en manos de Uniestilo, y si hubo sesión de inducción.>`
+1. Abre la orden desde el tablero y revisa su historial.
+2. Si la orden sigue abierta y aparece **Devolver la orden a una etapa**, selecciona la etapa a la que debe volver, escribe el motivo y confirma.
+3. Si la orden ya está cerrada y es necesario rehacer parte del trabajo, usa **Crear orden de corrección** cuando esté disponible. Indica qué prendas o cantidades requieren corrección y en qué etapa debe empezar.
+
+### Secretaría
+
+| Qué puedes hacer | Dónde | Para qué sirve |
+|---|---|---|
+| Registrar el envío y la aprobación de una cotización | **Cotizaciones** | Dejar constancia de cada paso y habilitar la programación a diseño. |
+| Organizar el trabajo de diseño | **Programar a diseño** | Definir en qué orden se deben trabajar los pedidos. |
+| Indicar la tela que necesita cada prenda | **Programar tela** | Registrar el tipo de tela, la cantidad y la unidad. |
+| Avisar que falta tela y registrar su llegada | **Validar telas** | Informar a Administración y dejar constancia de cuándo se recibió el material. |
+| Completar el cierre | **Cerrar órdenes** | Reportar etiquetas, documentos y factura antes de cerrar la orden. |
+
+**Registrar una cotización**
+
+1. Entra en **Cotizaciones** y localiza el número de orden.
+2. Cuando hayas enviado la cotización al cliente, marca **Cotización enviada**.
+3. Cuando el cliente confirme su aprobación, marca **Cotización aprobada**. En esta pantalla solo registras el avance; no tienes que adjuntar la cotización.
+
+**Armar una programación para diseño**
+
+1. Abre **Programar a diseño**. Busca las órdenes con cotización aprobada que todavía no estén programadas.
+2. Agrega las órdenes que diseño debe trabajar.
+3. Usa las opciones para subir o bajar cada orden según su prioridad. Revisa la razón social, las referencias y los totales por referencia antes de confirmar.
+4. Pulsa **Programar a diseño** y comprueba que la programación quedó registrada.
+
+<img width="1192" height="1076" alt="image" src="https://github.com/user-attachments/assets/a36807fb-853f-4fcb-a0a0-6030f1afcae9" />
+
+**Programar la tela de una orden**
+
+1. Abre **Programar tela** y selecciona una orden pendiente. La orden debe tener la ficha técnica adjunta.
+2. Completa los datos de cada prenda: tipo de tela, cantidad y unidad (**metros** o **kilos**). Agrega observaciones si hace falta.
+3. Usa una cantidad mayor que cero. Por ejemplo, para una referencia de polos puedes registrar **piqué azul, 25,5 metros**.
+4. Pulsa **Programar tela**. Si el sistema señala un error, corrige el campo indicado y vuelve a guardar. Cuando el registro se complete, la orden saldrá de la lista de pendientes.
+
+**Avisar que falta tela y registrar su llegada**
+
+1. Abre **Validar telas** y localiza la orden.
+2. Si falta material, describe qué tela falta y cuánto se necesita, si conoces la cantidad. Pulsa **Avisar a administración**.
+3. Cuando el material llegue físicamente, vuelve a **Validar telas**, localiza la orden que estaba esperando y pulsa **Ya llegó la tela**.
+4. Comprueba que la llegada quedó registrada. La orden podrá continuar hacia Corte si ya cumple las demás condiciones.
+
+<img width="1239" height="1070" alt="image" src="https://github.com/user-attachments/assets/217cd6ef-af70-4a03-876f-d92c7db15feb" />
+
+**Cerrar una orden**
+
+1. Entra en **Cerrar órdenes** y busca la orden que Terminación dejó lista para despachar.
+2. Cuando estén listas las etiquetas, pulsa **Reportar etiquetas**. Cuando estén listos los documentos de despacho, pulsa **Reportar documentos**.
+3. Ingresa el número de la factura emitida en el sistema de facturación y pulsa **Reportar factura**. UniEstilo Orders Manager registra el número; la factura se emite en el sistema de facturación.
+4. Verifica los tres reportes y pulsa **Dar la orden por completada**.
+
+<img width="1206" height="879" alt="image" src="https://github.com/user-attachments/assets/a8b5c3d8-c0f6-45c3-be39-008b228ba1f5" />
+
+### Diseño
+
+**Adjuntar la ficha técnica**
+
+1. Desde el inicio, abre **Adjuntar ficha técnica**.
+2. Selecciona una orden programada para diseño y verifica el cliente y el número de orden.
+3. Elige el archivo correcto. Puedes usar PDF, imagen JPG o PNG, o un archivo de Excel.
+4. Pulsa **Adjuntar ficha técnica**. Comprueba que se muestre el archivo asociado a la orden.
+5. Si otra área necesita consultar la ficha, indícale que abra el enlace de la ficha desde la vista de esa orden, cuando esté disponible.
+
+<img width="1219" height="513" alt="image" src="https://github.com/user-attachments/assets/afa643f4-0eec-442e-9839-d4eae6a5ea71" />
+
+### Corte
+
+**Marcar el corte completado**
+
+1. Abre **Marcar corte completado** y busca la orden.
+2. Confirma que el corte se haya terminado antes de marcarlo.
+3. Si la orden está esperando tela, consulta con Secretaría. La persona de esa área debe registrar la llegada del material antes de que puedas continuar.
+4. Cuando la orden esté habilitada, pulsa **Marcar corte completado** y comprueba que el avance quede registrado.
+
+### Logística
+
+**Marcar recogido y bordado**
+
+1. Abre **Marcar recogido y bordado** y selecciona la orden que ya pasó por Corte.
+2. Cuando el trabajo esté completo, registra el avance en la orden correspondiente.
+
+**Despachar y recibir lotes**
+
+1. En **Despachar y recibir lotes**, selecciona la orden y escribe el nombre del taller y una descripción de las prendas enviadas. Por ejemplo: «40 polos verdes, 20 talla S y 20 talla M».
+2. Pulsa **Marcar como despachado** y comprueba que aparezca el nuevo lote.
+3. Cuando el taller devuelva las prendas, abre el lote correspondiente y selecciona **Sí, completo** o **No, faltó algo**.
+4. Si hay faltantes o problemas con las prendas, descríbelos en **Observaciones**. Pulsa **Confirmar recepción** y verifica que el lote quede registrado como recibido.
+
+<img width="1263" height="831" alt="image" src="https://github.com/user-attachments/assets/cd00f3d2-157f-45f9-bc5a-19946f62748f" />
+
+### Marcación
+
+**Registrar la llegada a marcación**
+
+1. Abre **Marcar llegada a marcación** y busca la orden.
+2. Confirma que las prendas hayan llegado al área y que el número de orden sea el correcto.
+3. Pulsa **Marcar llegada a marcación** y revisa que el sistema registre el avance.
+
+### Terminación
+
+**Marcar la orden lista para despachar**
+
+1. Entra en **Marcar lista para despachar** y selecciona la orden.
+2. Verifica que el trabajo de Terminación haya finalizado y que la orden esté lista para despacho.
+3. Pulsa **Marcar lista para despachar**. Este avance permite que Secretaría registre los documentos y complete el cierre.
+
+<img width="592" height="442" alt="image" src="https://github.com/user-attachments/assets/fae8d76c-be5f-46a7-a513-705398fde499" />
+
+### Preguntas frecuentes
+
+| Situación | Qué hacer |
+|---|---|
+| No puedo iniciar sesión. | Revisa el correo y la contraseña. Si sigue fallando, pide a Administración que confirme que tu cuenta esté activa o restablezca tu contraseña. |
+| El botón está gris o la orden no aparece en pendientes. | Lee el mensaje de la pantalla. Verifica que la etapa anterior esté registrada, que la orden no se haya procesado ya y que estés usando la cuenta de tu área. |
+| La pantalla indica que no es de mi sección. | Vuelve al inicio y abre una de las opciones de tu rol. Si esa tarea te corresponde, pide a Administración que revise tu acceso. |
+| La orden está esperando tela. | Consulta con Secretaría. Cuando reciba el material, deberá registrar **Ya llegó la tela**. |
+| Me equivoqué al marcar una etapa. | Informa a Administración el número de orden, el avance que registraste y qué debería corregirse. No registres otro avance para compensar el error. |
+| La página no carga o no sé si se guardó un cambio. | Revisa la conexión y vuelve a abrir la página. Antes de repetir el registro, busca la orden para verificar si el cambio ya se guardó. Si el problema continúa, comparte con Administración el número de orden y el mensaje que aparece. |
+
+### Entrega al cliente
+
+El manual queda disponible en la Wiki del proyecto, dentro de **Entregables → Sprint #3 → Manual de Usuario**. Durante la entrega se compartirá el enlace con UniEstilo para que el personal pueda consultar la guía de su área.
 
 ## 4. Despliegue de la Aplicación
 
