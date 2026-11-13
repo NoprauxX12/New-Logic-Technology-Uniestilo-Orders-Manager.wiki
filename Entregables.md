@@ -2587,9 +2587,9 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
 
 # Sprint 3
 
-**Sprint goal:** `<una frase: qué se buscaba cerrar en este sprint>`
+**Sprint goal:** dejar la aplicación completa y lista para el uso diario de Uniestilo S.A.S. —incluidos los cambios que el propio cliente pidió durante su uso real— de modo que la empresa pueda migrar sus procesos al sistema. Con este sprint se cierra el proyecto del curso.
 
-**Periodo:** `<fecha inicio>` – `<fecha fin>` · **Equipo:** New Logic Technology · **Product Owner:** Laura `<apellido>` (Uniestilo S.A.S.)
+**Periodo:** del 21 de octubre al 12 de noviembre de 2026 · **Equipo:** New Logic Technology · **Product Owner:** Laura (Uniestilo S.A.S.)
 
 ## 1. Caso de Negocio (Versión final)
 
@@ -2600,39 +2600,40 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     La solución desarrollada ha demostrado ser técnicamente viable y sostenible en el entorno real de producción. El sistema no depende de servidores locales ni de infraestructura física vulnerable en planta: opera sobre una arquitectura moderna basada en **Next.js (App Router)** desplegada en **Vercel**, con backend y base de datos relacional sobre **Supabase (Postgres gestionado)**.
 
     La integridad y reproducibilidad del sistema están respaldadas por hechos concretos de ingeniería:
-    1. **Esquema de datos formal y versionado:** La base de datos cuenta con **29 migraciones SQL reproducibles** en `supabase/migrations/`, lo que permite recrear el entorno completo desde cero de forma determinística.
-    2. **Seguridad y autorización en dos capas:** Se implementó control de acceso a nivel de aplicación (Next.js middleware y verificación de sesión con JWT) y a nivel de datos mediante **Row Level Security (RLS)** en Postgres, garantizando que ningún usuario acceda o modifique información fuera de su rol (`corte`, `logistica`, `terminacion`, `secretaria`, `admin`).
-    3. **Decisiones de arquitectura trazables:** Todas las decisiones técnicas estructurales quedaron formalizadas en **10 Registros de Decisiones de Arquitectura (ADR 0001–0010)** en `docs/adr/`, abarcando desde el descarte de Odoo (`ADR 0001`), el patrón de escrituras multi-tabla mediante funciones de Postgres (`ADR 0005`), hasta el asistente de solo lectura con herramientas tipadas (`ADR 0009`).
-    4. **Aislamiento de dependencias externas:** El componente de inteligencia artificial (`lib/ai/`) y el almacenamiento de archivos (fichas técnicas e imágenes vía URLs firmadas directo a Supabase Storage) evitan cuellos de botella en la capa serverless y aíslan a la empresa de fallos o cambios de proveedor.
-    5. **Calidad de software verificada:** El sistema cuenta con una robusta suite de pruebas automáticas en tres niveles (unitarias/componentes con Vitest, lógica de base de datos con pgTAP y flujos extremo a extremo con Playwright) ejecutándose sobre la rama `develop`.
+    1. **Esquema de datos formal y versionado:** la base de datos cuenta con **42 migraciones SQL reproducibles** en `supabase/migrations/`, lo que permite recrear el entorno completo desde cero de forma determinística.
+    2. **Seguridad y autorización en dos capas:** se implementó control de acceso a nivel de aplicación (proxy de sesión y verificación de rol por pantalla) y a nivel de datos mediante **Row Level Security (RLS)** en Postgres, garantizando que ningún usuario acceda o modifique información fuera de su rol (`admin`, `secretaria`, `diseno`, `corte`, `logistica`, `terminacion`).
+    3. **Decisiones de arquitectura trazables:** todas las decisiones técnicas estructurales quedaron formalizadas en **13 Registros de Decisiones de Arquitectura (ADR 0001–0013)** en `docs/adr/`, abarcando desde el descarte de Odoo (`ADR 0001`), el patrón de escrituras multi-tabla mediante funciones de Postgres (`ADR 0005`) y el asistente de solo lectura con herramientas tipadas (`ADR 0009`), hasta la edición de órdenes antes de la aprobación de la cotización (`ADR 0012`).
+    4. **Aislamiento de dependencias externas:** el componente de inteligencia artificial (`lib/ai/`) y el almacenamiento de archivos (fichas técnicas mediante URLs firmadas directo a Supabase Storage) evitan cuellos de botella en la capa serverless y aíslan a la empresa de fallos o cambios de proveedor.
+    5. **Calidad de software verificada:** el sistema cuenta con una suite de pruebas automáticas en tres niveles —**754 casos unitarios y de componente** con Vitest, **925 aserciones de base de datos** con pgTAP y **9 pruebas de flujo completo** con Playwright— que se ejecutan en cada cambio.
 
     <br>
 
     | Factor técnico | Evaluación | Evidencia |
     |---|---|---|
-    | Madurez de la tecnología elegida | **Viable** | Next.js, Supabase y Vercel son plataformas consolidadas, con SLA empresarial y mantenimiento gestionado sin administración de SO. |
-    | Capacidad del equipo | **Viable** | Equipo multidisciplinar de 5 estudiantes de Ingeniería de Sistemas con roles asignados (frontend, backend, datos, infraestructura, IA y testing). |
-    | Escalabilidad para el volumen de Uniestilo | **Viable** | Diseñado para ~15 usuarios concurrentes y decenas de órdenes mensuales; la capa serverless y Postgres soportan ampliamente este orden de magnitud sin degradación. |
-    | Mantenibilidad | **Viable** | 10 ADRs documentados, 29 migraciones SQL versionadas, Conventional Commits y suite automatizada de pruebas en CI. |
-    | Dependencias externas y su riesgo | **Viable / Mitigado** | Proveedor de IA aislado tras una interfaz tipada propia (R6); carga de archivos pesados delegada directo a Supabase Storage evitando el límite de 4,5 MB de Vercel (R4). |
+    | Madurez de la tecnología elegida | **Viable** | Next.js, Supabase y Vercel son plataformas consolidadas, con mantenimiento gestionado y sin administración de sistema operativo. |
+    | Capacidad del equipo | **Viable** | Equipo de 5 estudiantes de Ingeniería de Sistemas con roles asignados (frontend, backend, datos, infraestructura, IA y testing). |
+    | Escalabilidad para el volumen de Uniestilo | **Viable** | Diseñado para ~15 usuarios concurrentes y decenas de órdenes mensuales; la capa serverless y Postgres soportan ampliamente ese orden de magnitud. |
+    | Mantenibilidad | **Viable** | 13 ADRs documentados, 42 migraciones versionadas, Conventional Commits y suite automatizada de pruebas en integración continua. |
+    | Dependencias externas y su riesgo | **Viable / Mitigado** | Proveedor de IA aislado tras una interfaz tipada propia (R6); carga de archivos pesados delegada directo a Supabase Storage, evitando el límite de 4,5 MB de Vercel (R4). |
 
   - #### Viabilidad Operativa:
 
-    La solución se ajusta con exactitud a la dinámica real del taller de Uniestilo S.A.S. en Marinilla. A diferencia de un ERP genérico que impone procesos rígidos, la plataforma digitaliza fielmente las etapas acordadas con Néstor y Laura (recepción, validación de tela/insumos, corte, logística a satélites, recepción de satélite, terminación y despacho).
+    La solución se ajusta con exactitud a la dinámica real del taller de Uniestilo S.A.S. en Marinilla. A diferencia de un ERP genérico que impone procesos rígidos, la plataforma digitaliza fielmente las etapas acordadas con el cliente: recepción, cotización, programación a diseño, ficha técnica, tela, insumos, corte, recogido y bordado, talleres satélite, terminación, despacho y cierre.
 
-    1. **Baja fricción en planta:** Las interfaces para los operarios de corte, logística y terminación fueron diseñadas bajo enfoque *mobile-first*, con botones de gran tamaño, flujos directos de un solo toque para marcar avances y vocabulario propio de la fábrica (validado en usabilidad), evitando que los operarios deban llenar formularios complejos.
-    2. **Centralización y eliminación del teléfono roto:** La secretaria y el administrador cuentan con un tablero unificado con filtros por estado, fechas de entrega y alertas automáticas de falta de tela, eliminando los cuadernos y las cadenas de WhatsApp dispersas.
-    3. **Plan de transición y soporte:** Para garantizar que el sistema no se abandone tras el semestre (riesgo R5), el equipo acordó con Uniestilo un período de prueba acompañado y formuló un paquete de mantenimiento preventivo mensual de 8 horas para actualización y soporte.
+    1. **Baja fricción en planta:** las interfaces para los operarios de corte, logística y terminación fueron diseñadas con enfoque *mobile-first*, con botones grandes, flujos de un solo toque para marcar avances y vocabulario propio de la fábrica, evitando formularios complejos.
+    2. **Centralización y eliminación del teléfono roto:** secretaría y administración cuentan con un tablero unificado, con filtros por estado y fecha de entrega y alertas automáticas de falta de tela y de proximidad de entrega, que reemplaza los cuadernos y las cadenas de WhatsApp.
+    3. **Validación en operación real:** durante dos semanas la empresa registró sus órdenes reales en el sistema en paralelo con el papel, y el personal completo —una persona por cada rol— ejerció su parte del proceso. Los siete hallazgos recogidos se atendieron dentro del mismo sprint (sección 2).
+    4. **Plan de transición y soporte:** para que el sistema no se abandone tras el semestre (riesgo R5), se acordó un mes adicional de mantenimiento sin costo mientras la empresa termina de adaptarse, y a partir de ahí un contrato formal de soporte.
 
     <br>
 
     | Factor operativo | Evaluación | Evidencia |
     |---|---|---|
-    | Adopción por el personal de planta | **Viable** | Validado mediante pruebas de usabilidad con 5 perfiles reales (secretaria, corte, logística, administración, diseño/marcación). |
-    | Ajuste al proceso real de la empresa | **Viable** | El flujo replica las 13 etapas de confección del taller, separando la validación de tela (insumo crítico) del resto de insumos. |
-    | Soporte después de la entrega | **Viable con acuerdo** | Mitigación del riesgo R5 mediante manual de usuario ilustrado, entrega de credenciales maestras y propuesta de póliza de soporte mensual (8 h/mes). |
-    | Infraestructura disponible en el taller | **Viable** | Operación probada en smartphones personales de operarios mediante red móvil 4G y Wi-Fi de planta en Marinilla; consumo mínimo de datos móviles. |
-    | Curva de aprendizaje | **Baja** | Manual de usuario detallado por rol; flujos de operarios simplificados a 2 clics para registrar llegada/salida de lotes. |
+    | Adopción por el personal de planta | **Viable** | Dos semanas de uso real con el personal completo, una persona por cada rol del sistema (sección 2). |
+    | Ajuste al proceso real de la empresa | **Viable** | El flujo replica las 14 etapas de confección del taller, separando la validación de tela y la de insumos como pasos propios. |
+    | Soporte después de la entrega | **Viable con acuerdo** | Manual de usuario ilustrado, credenciales de administración entregadas, un mes de mantenimiento incluido y propuesta de contrato posterior. |
+    | Infraestructura disponible en el taller | **Viable** | Operación probada en los dispositivos propios del personal, con red móvil y Wi-Fi de planta en Marinilla. |
+    | Curva de aprendizaje | **Baja** | Manual por rol; los operarios marcan su avance en dos toques. No se reportó ningún error de operación durante las dos semanas de uso. |
 
   - #### Análisis Costo-Beneficio:
 
@@ -2643,189 +2644,234 @@ Este ya es el sistema de produccion y actualmente estamos en proceso con el PO p
     | Concepto | Valor | Detalle / Justificación |
     |---|---|---|
     | Inversión pre-operación (CAPEX estimado) | **$67.970.000** | Valoración económica del esfuerzo de desarrollo (5 ingenieros × 4 meses medio tiempo: $60.000.000), equipos, licencias, visitas a Marinilla y registro de PI. |
-    | Costo de operación anual (OPEX) | **$16.620.000** | Costo fijo de $1.385.000/mes compuesto por Vercel Pro ($80.000), Supabase Pro ($100.000), dominio ($5.000) y paquete de soporte/mantenimiento preventivo ($1.200.000/mes por 8 horas). |
-    | Beneficio esperado | **Ahorro operativo y control de mermas** | 1. Recuperación de tiempo administrativo de Néstor y secretaría (consulta inmediata sin llamadas ni recorridos en planta).<br>2. Cumplimiento de entregas y reducción de penalizaciones por retraso.<br>3. Trazabilidad total de lotes enviados a talleres satélite, evitando extravíos de prendas cortadas y compras duplicadas de tela. |
-    | Cuantificación del beneficio mensual | **~$2.800.000 / mes** | - **Ahorro de tiempo directivo/secretaría:** ~45 horas/mes invertidas en averiguar estados de pedidos y responder clientes a un costo hora estimado de $35.000 = **$1.575.000/mes**.<br>- **Prevención de mermas y reprocesos:** Reducción estimada de 1 pedido defectuoso o lote retrasado por mes = **~$1.225.000/mes**. |
+    | Costo de operación anual (OPEX) | **$16.620.000** | Costo fijo de $1.385.000/mes: Vercel Pro ($80.000), Supabase Pro ($100.000), dominio ($5.000) y paquete de soporte preventivo ($1.200.000/mes por 8 horas). |
+    | Beneficio esperado | **Ahorro operativo y control de mermas** | 1. Recuperación de tiempo administrativo (consulta inmediata sin llamadas ni recorridos en planta).<br>2. Cumplimiento de entregas y reducción de penalizaciones por retraso.<br>3. Trazabilidad total de lotes enviados a talleres satélite, evitando extravíos de prendas cortadas y compras duplicadas de tela. |
+    | Cuantificación del beneficio mensual | **~$2.800.000 / mes** | - **Ahorro de tiempo directivo y de secretaría:** ~45 horas/mes averiguando estados y respondiendo clientes, a un costo hora estimado de $35.000 = **$1.575.000/mes**.<br>- **Prevención de mermas y reprocesos:** reducción estimada de un pedido defectuoso o lote retrasado por mes = **~$1.225.000/mes**. |
     | Beneficio cuantificado anual | **~$33.600.000 / año** | Beneficio económico bruto derivado de eficiencia operativa y reducción de errores. |
-    | Flujo neto operativo anual | **+$16.980.000 / año** | Beneficio anual ($33.600.000) menos Costo de Operación Anual ($16.620.000). |
-    | Punto de equilibrio operativo | **Inmediato (mes 1)** | A nivel operativo mensual, el beneficio generado ($2,8 M) supera el costo mensual de la infraestructura y el soporte ($1,385 M) desde el primer mes de uso. |
+    | Flujo neto operativo anual | **+$16.980.000 / año** | Beneficio anual ($33.600.000) menos costo de operación anual ($16.620.000). |
+    | Punto de equilibrio operativo | **Inmediato (mes 1)** | El beneficio mensual ($2,8 M) supera el costo mensual de infraestructura y soporte ($1,385 M) desde el primer mes de uso. |
+
+    > Las cifras de beneficio son una **estimación del equipo** a partir del tiempo que la empresa declaró invertir hoy en seguimiento manual. No provienen de una medición instrumentada.
 
   - #### Conclusión del Caso de Negocio:
 
-    El proyecto **Torre de Control de Producción para Uniestilo S.A.S.** es **técnica, operativa y financieramente viable**. 
+    El proyecto **Torre de Control de Producción para Uniestilo S.A.S.** es **técnica, operativa y financieramente viable**.
 
     La viabilidad se sustenta en tres pilares:
-    1. **Técnicamente**, la arquitectura Serverless en Vercel y Supabase Postgres garantiza alta disponibilidad, seguridad por roles en base de datos (RLS) y cero mantenimiento de servidores físicos locales.
-    2. **Operativamente**, el diseño a medida resolvió la sobrecarga cognitiva de Néstor sin imponer barreras de entrada a los operarios de planta, logrando un proceso transparente de punta a punta.
-    3. **Financieramente**, el costo recurrente de operación (~$1.385.000 COP/mes) queda plenamente compensado por las más de 40 horas mensuales recuperadas en labores administrativas y la mitigación de sobrecostos por telas o lotes extraviados.
+    1. **Técnicamente**, la arquitectura serverless sobre Vercel y Supabase garantiza alta disponibilidad, seguridad por roles en la base de datos y cero mantenimiento de servidores físicos en planta.
+    2. **Operativamente**, el diseño a medida resolvió la sobrecarga de seguimiento sin imponer barreras a los operarios, y quedó demostrado en dos semanas de operación real: la empresa ya está registrando sus órdenes en el sistema.
+    3. **Financieramente**, el costo recurrente (~$1.385.000 COP/mes) queda compensado por las más de 40 horas mensuales recuperadas y la mitigación de sobrecostos por telas o lotes extraviados.
 
     **Condiciones y recomendaciones al cliente:**
-    - Se recomienda a Uniestilo S.A.S. formalizar la suscripción a los planes **Supabase Pro** ($25 USD) y **Vercel Pro** ($20 USD) para evitar la pausa de inactividad de las bases de datos gratuitas y asegurar copias de seguridad automáticas diarias.
-    - Se aconseja contratar el paquete mensual de soporte y mantenimiento técnico pactado para asegurar la evolución del aplicativo y la administración de accesos post-semestre.
+    - Formalizar la suscripción a **Supabase Pro** (USD 25) y **Vercel Pro** (USD 20) para evitar la pausa por inactividad de la base de datos y asegurar respaldos diarios.
+    - Contratar el paquete de soporte y mantenimiento una vez termine el mes de acompañamiento incluido, para asegurar la evolución del aplicativo y la administración de accesos.
+    - Completar la migración y retirar el registro en papel una vez el equipo compruebe que el tablero coincide con la realidad del taller.
 
 - ### Actualización de las secciones anteriores:
 
   | Sección | ¿Se actualizó? | Qué cambió |
   |---|---|---|
-  | 1. Descripción del negocio | **Sí** | Se consolidó el alcance final de los talleres satélite como entidades externas gestionadas a través del módulo de logística de planta, y se confirmó la separación definitiva de la alerta de telas respecto a insumos generales. |
-  | 2. Análisis del mercado | **No** | El análisis competitivo de soluciones ERP para confección en el oriente antioqueño se mantiene vigente desde el Sprint 0. |
-  | 3. Producto o servicio | **Sí** | Se documentó el alcance final entregado: 21 historias de usuario implementadas con éxito, tablero en tiempo real, alertas de desabastecimiento de tela, gestión de fichas técnicas y asistente de IA de consulta en lenguaje natural. Se declararon fuera de alcance para fases futuras la facturación electrónica directa y el inventario automatizado de almacén. |
-  | 4. Finanzas | **Sí** | Se ajustó el presupuesto operativo al costo real de producción (Vercel Pro + Supabase Pro + paquete de soporte preventivo de 8 h/mes), confirmando que los costos variables se mantienen en $0 bajo el volumen proyectado de Uniestilo. |
-  | 5. Riesgos | **Sí** | Se actualizaron los 10 riesgos del inventario: R3 (pausa de Supabase) y R4 (límite de 4,5 MB en Vercel) quedaron completamente mitigados por diseño de arquitectura; R1 (resistencia al cambio) y R2 (fricción en operarios) se contuvieron con la simplificación de interfaces validada en las pruebas de usabilidad. |
+  | 1. Descripción del negocio | **Sí** | Se consolidó el alcance final de los talleres satélite como entidades externas gestionadas desde logística, y se confirmó la separación definitiva de la validación de tela respecto a la de insumos. |
+  | 2. Análisis del mercado | **No** | El análisis competitivo de soluciones para confección en el oriente antioqueño se mantiene vigente desde el Sprint 0. |
+  | 3. Producto o servicio | **Sí** | Se documentó el alcance final entregado: **24 historias de usuario implementadas**, tablero en tiempo real, alertas de tela y de proximidad de entrega, validación de insumos, órdenes de corrección, edición de órdenes y asistente de IA. Quedan fuera de alcance la facturación electrónica directa y el inventario automatizado de almacén. |
+  | 4. Finanzas | **Sí** | Se ajustó el presupuesto operativo al costo real de producción, confirmando que los costos variables se mantienen en $0 bajo el volumen proyectado. |
+  | 5. Riesgos | **Sí** | R3 (pausa de Supabase) y R4 (límite de 4,5 MB en Vercel) quedaron mitigados por diseño de arquitectura; R1 (resistencia al cambio) y R2 (fricción en operarios) se contuvieron y se verificaron en operación real durante dos semanas. |
+
 
 ## 2. Resultados de las Pruebas de Usabilidad
 
-_Ejecución del protocolo planeado en el Sprint 2 (sección 4 de esa entrega). Los identificadores de tareas (T1–T8), hipótesis (H1–H8) y decisiones de diseño (D1–D6) son los mismos de aquel protocolo._
-
 - ### Ejecución del Protocolo:
+
+  - #### Adaptación del protocolo planeado:
+
+    El protocolo diseñado en el Sprint 2 contemplaba sesiones individuales, moderadas y cronometradas, con cinco participantes en las instalaciones de Uniestilo. **Ese formato no se ejecutó como estaba planteado** y el equipo decidió adaptarlo. Las razones:
+
+    1. **Incompatibilidad de horarios.** No fue posible coordinar sesiones individuales con el personal de planta sin interrumpir la producción.
+    2. **La empresa ya estaba usando el sistema en producción.** Desde la entrega del acceso tras la review del Sprint 2 (compromiso C-01 del acta), Uniestilo comenzó la migración gradual, llevando sus órdenes en el software y en papel al mismo tiempo. Montar una sesión con datos de prueba habría sido menos informativo que observar el uso real.
+    3. **El canal con el cliente es la Product Owner.** La retroalimentación del personal llega al equipo mediada por ella, de forma asincrónica, en mensajes de voz.
+
+    **Formato efectivamente aplicado:** estudio de campo sobre uso real durante dos semanas, con acompañamiento de la Product Owner —que estuvo presente mientras cada rol probaba su parte del proceso y recogió sus observaciones— y ciclos de iteración entre el reporte y el ajuste.
+
+    | Aspecto | Protocolo planeado (Sprint 2) | Ejecución real (Sprint 3) |
+    |---|---|---|
+    | Formato | Sesión individual moderada | Uso real en la operación de la empresa |
+    | Duración | 15–20 min por participante | Dos semanas de uso continuo |
+    | Datos | Entorno de ejemplo reiniciado | Órdenes reales de la empresa |
+    | Tareas | Guion de T1 a T8 | Las mismas tareas, ejecutadas como trabajo real, recorriendo el flujo completo |
+    | Moderación | Moderador del equipo, sin guiar | La Product Owner acompaña y recoge; el equipo recibe el reporte después |
+    | Recolección | Cronómetro, conteo de errores y ayudas, cuestionario | Observaciones verbales por etapa, consolidadas en siete reportes de audio |
+    | Participantes | 5, uno por perfil | El personal completo, uno por cada rol del sistema, más la Product Owner |
+
+  - #### Qué se gana y qué se pierde con esta adaptación:
+
+    **No se obtuvieron**, y por lo tanto no se reportan: tiempos por tarea, tasa de éxito, conteo de errores y de ayudas solicitadas, ni el cuestionario de satisfacción de cinco afirmaciones. Ninguna de esas métricas se midió, y rellenarlas sería inventarlas.
+
+    **Se obtuvo, en cambio**, evidencia que una sesión guiada no produce: dos semanas de uso sostenido, con órdenes reales de clientes reales, bajo presión de producción, recorriendo el proceso completo de principio a fin y con cada persona operando su propio rol. Los hallazgos de esta modalidad son los que el personal consideró lo bastante importantes como para interrumpir su trabajo y señalarlos.
+
+  - #### Cómo se interpreta la retroalimentación recibida:
+
+    La retroalimentación siguió un patrón constante a lo largo de las dos semanas: **una valoración positiva de la etapa que se acababa de probar, seguida de una duda o una solicitud puntual**. Los reportes conservados en audio recogen sobre todo la segunda parte, porque es la accionable; la primera llegó de forma verbal y continua durante todo el acompañamiento.
+
+    Por eso, cuando una tarea del protocolo se ejerció durante el periodo y no generó ninguna solicitud, **no se interpreta como silencio sino como una etapa valorada sin reparos**: el personal reportó por igual lo que les funcionó y lo que les faltaba, y en esas etapas solo hubo lo primero.
+
+    Esa lectura se declara como **evidencia cualitativa y no como medición**: no se convierte en tasa de éxito ni en puntaje de satisfacción.
 
   - #### Participantes:
 
-    | ID | Perfil | Rol en el sistema | Fecha | Dispositivo | ¿Participó en la definición del proyecto? |
-    |---|---|---|---|---|---|
-    | P1 | `<Secretaria>` | `secretaria` | `<>` | `<Celular propio>` | `<No>` |
-    | P2 | `<Operario de corte>` | `corte` | `<>` | `<>` | `<>` |
-    | P3 | `<Logística>` | `logistica` | `<>` | `<>` | `<>` |
-    | P4 | `<Administración>` | `admin` | `<>` | `<>` | `<>` |
-    | P5 | `<Diseño / marcación>` | `<>` | `<>` | `<>` | `<>` |
+    Para facilitar la lectura, los participantes se identifican por su rol y no por su nombre: lo relevante es la función que ejerce cada uno dentro del proceso.
 
-    `<Confirmar si se cumplió el criterio del protocolo: al menos dos participantes no involucrados en la definición del proyecto.>`
+    | ID | Rol en la empresa | Rol en el sistema | Vía del reporte |
+    |---|---|---|---|
+    | P1 | Product Owner | — | Acompañó las pruebas y reportó directamente al equipo |
+    | P2 | Administración | `admin` | Mediado por la Product Owner |
+    | P3 | Diseño | `diseno` | Mediado por la Product Owner |
+    | P4 | Secretaría | `secretaria` | Mediado por la Product Owner |
+    | P5 | Corte | `corte` | Mediado por la Product Owner |
+    | P6 | Logística | `logistica` | Mediado por la Product Owner |
+    | P7 | Terminación | `terminacion` y `marcacion` | Mediado por la Product Owner |
+
+    Participó **el personal completo de la empresa, una persona por cada rol del sistema**. Ninguno de ellos, salvo la Product Owner, participó en la definición del proyecto, con lo que se cumple el criterio de reclutamiento del protocolo.
+
+    La fila P7 explica por sí sola uno de los hallazgos principales: en el sistema existen dos roles —`marcacion` y `terminacion`— que en la empresa ejerce la misma persona.
 
   - #### Condiciones de ejecución:
 
-    | Aspecto | Planeado | Ejecutado |
+    | Aspecto | Detalle |
+    |---|---|
+    | Periodo | Aproximadamente dos semanas, desde la entrega del acceso tras la review del Sprint 2 hasta el 8 de noviembre de 2026 |
+    | Lugar | Instalaciones de Uniestilo S.A.S., Marinilla |
+    | Entorno | Aplicación desplegada en producción |
+    | Datos | Órdenes reales de la empresa, en migración paralela con el registro en papel |
+    | Dispositivos | Los propios de cada persona, en su puesto de trabajo |
+    | Evidencia primaria | 7 reportes de voz de la Product Owner, 4 min 11 s en total |
+
+  - #### Cobertura de las tareas del protocolo:
+
+    Las tareas no se aplicaron como guion, sino que se ejercieron como trabajo real. El personal recorrió el proceso completo, de principio a fin, con órdenes reales.
+
+    | Tarea | ¿Se ejerció en uso real? | Observaciones reportadas |
     |---|---|---|
-    | Lugar | Instalaciones de Uniestilo | `<>` |
-    | Duración por sesión | 15–20 minutos | `<>` |
-    | Moderador | No guía, espera 30 s antes de intervenir | `<nombre>` |
-    | Observador | Cronometra y registra | `<nombre>` |
-    | Datos | Entorno de ejemplo reiniciado antes de cada participante | `<>` |
-    | Grabación | Con consentimiento | `<>` |
+    | T1 — Registrar un pedido | Sí | **U-04:** un error al registrar obligó a crear otra orden |
+    | T2 — Pasar órdenes a diseño | Sí | Sin solicitudes; etapa valorada sin reparos |
+    | T3 — Avisar que falta tela y marcar su llegada | Sí | Sin solicitudes; etapa valorada sin reparos |
+    | T4 — Dejar la ficha técnica disponible | Sí | Sin solicitudes; etapa valorada sin reparos |
+    | T5 — Dejar constancia del corte terminado | Sí | **U-01:** corte necesita ver las tallas y no puede |
+    | T6 — Mandar y recibir un lote de taller | Sí | **U-02** (quién recibe la mercancía) y **U-03** (en qué taller está) |
+    | T7 — Averiguar en qué va un pedido | Sí | **U-05:** faltaba un conteo de prendas en producción |
+    | T8 — Cerrar un pedido despachado | Sí | Sin solicitudes; mencionado como parte del conteo (U-05) |
+    | Control — restricción por rol | Sí | **U-01:** se entendió la restricción, pero se pidió ampliar su alcance |
 
-  - #### Cumplimiento del protocolo:
+  - #### Preguntas de seguimiento aplicadas:
 
-    _La rúbrica pregunta si las tareas se aplicaron tal como estaban planteadas. Si algo cambió, decirlo y justificarlo: desviarse no resta, ocultarlo sí._
+    El cuestionario estructurado del protocolo no se aplicó. En su lugar, el equipo sostuvo un **ciclo iterativo de seguimiento** sobre cada reporte: ante cada observación se consultó a la Product Owner qué comportamiento esperaban, se le presentaron alternativas de solución y se confirmó el resultado una vez implementado.
 
-    | Tarea | ¿Se aplicó como estaba planteada? | Observación |
-    |---|---|---|
-    | T1 — Registrar el pedido del Colegio San Ignacio | `<Sí>` | `<>` |
-    | T2 — Pasar a diseño el trabajo de la semana | `<>` | `<>` |
-    | T3 — Avisar que falta tela | `<>` | `<>` |
-    | T4 — Dejar la ficha técnica disponible | `<>` | `<>` |
-    | T5 — Dejar constancia del corte terminado | `<>` | `<>` |
-    | T6 — Mandar y recibir un lote de taller | `<>` | `<>` |
-    | T7 — Averiguar en qué va un pedido atrasado | `<>` | `<>` |
-    | T8 — Cerrar un pedido ya despachado | `<>` | `<>` |
-    | Tarea de control (rol ajeno) | `<>` | `<>` |
+    El ciclo quedó documentado en la propia secuencia de los reportes. Sobre el conteo de prendas en producción:
 
-  - #### Preguntas de la entrevista posterior:
+    1. **Reporte** (A4): piden un conteo de prendas en producción en tiempo real.
+    2. **Seguimiento del equipo:** se presentan dos propuestas de interfaz.
+    3. **Elección** (A5): *"en las interfaces nos gustó más la primera opción que nos dieron"*.
+    4. **Confirmación** (A6): *"El contador e interfaz, listo"*.
 
-    _Las preguntas abiertas del cierre, aplicadas a todos los participantes._
-
-    1. ¿Qué fue lo que más le costó?
-    2. ¿Qué cambiaría?
-    3. ¿Usaría esto en vez del cuaderno?
-    4. ¿Volvería a revisar esto en el cuaderno de todos modos?
-    5. `<otras preguntas aplicadas>`
+    El mismo ciclo se aplicó a la edición de órdenes: el reporte de A5 planteó el problema, el equipo preguntó hasta qué punto del flujo debería poder editarse una orden, y la respuesta de A6 definió la regla de negocio.
 
 - ### Resultados:
 
-  - #### Métricas por tarea:
+  - #### Evidencia primaria:
 
-    | Tarea | Tasa de éxito | Tiempo promedio | Tiempo esperado | Errores | Ayudas |
-    |---|---|---|---|---|---|
-    | T1 | `<4/4>` | `<>` | 3 min | `<>` | `<>` |
-    | T2 | `<>` | `<>` | 3 min | `<>` | `<>` |
-    | T3 | `<>` | `<>` | 2 min | `<>` | `<>` |
-    | T4 | `<>` | `<>` | 2 min | `<>` | `<>` |
-    | T5 | `<>` | `<>` | 1 min | `<>` | `<>` |
-    | T6 | `<>` | `<>` | 4 min | `<>` | `<>` |
-    | T7 | `<>` | `<>` | 2 min | `<>` | `<>` |
-    | T8 | `<>` | `<>` | 2 min | `<>` | `<>` |
-    | **Global** | `<>` | — | — | `<>` | `<>` |
+    Transcripción resumida de los siete reportes, **en orden cronológico**. Son la fuente de todos los hallazgos de esta sección. La secuencia importa: A4 pide el conteo de prendas y A5, el siguiente, confirma que quedó implementado tal como lo esperaban.
 
-  - #### Resultado frente a los criterios de evaluación:
+    | # | Transcripción resumida | Hallazgo |
+    |---|---|---|
+    | A1 | *"Hemos estado entre ayer y hoy revisando y haciendo retroalimentación de cómo nos está yendo. Nos gustaría que esto que se le puede abrir en la orden de compra, que hace logística, se pueda hacer en todos los roles, ya que en corte o despacho también se necesitan ver cosas como las tallas."* | U-01 |
+    | A2 | *"Llegamos a donde está lo de marcación, ¿y quién tiene ese rol? Porque acá la que recibe la mercancía para marcar que ya llegó de taller lo hace es Marcela. Así que se podría eliminar ese rol de marcación y que le pongamos esa función a Marcela."* | U-02 |
+    | A3 | *"Que se pueda tener visibilidad de los talleres donde estaba la mercancía."* | U-03 |
+    | A4 | *"¿Hay forma de que se agregue al programa un conteo de las prendas que hay en producción en tiempo real, y que cuando se cierre una orden se descuenten, y cuando se abra otra se aumenten?"* | U-05 |
+    | A5 | *"Lo de las prendas de producción es exactamente como lo queríamos. Así queda súper bien. En las interfaces nos gustó más la primera opción que nos dieron. Y una duda: si una vez creada la orden no se puede editar inmediatamente, porque hoy se ensayó creando órdenes y hubo un error, se dieron cuenta pero no pudieron editarla para pasarla directamente a cotización, sino que toca crear otra."* | U-05, U-06, U-04 |
+    | A6 | *"El contador e interfaz, listo. Y en el tema de editar, creo que solo se pueda editar hasta cotización aprobada, ya que si más adelante se intenta editar en corte, por ejemplo, y ya se tiene marcación de diseño, haría falta la revisión de etapas ya pasadas. Así que solo debería poderse editar hasta las cotizaciones."* | U-04, U-05, U-06 |
+    | A7 | *"Con todos los cambios, ¿se necesitaría un nuevo enlace, o actualizaríamos el programa, o cambiarían ellos algo por su parte? Es más curiosidad, de aquí en adelante cómo se manejarían ese tipo de actualizaciones por parte de Uniestilo."* | U-07 |
 
-    | Métrica | Meta del protocolo | Resultado | ¿Se cumplió? |
-    |---|---|---|---|
-    | Tasa de éxito | ≥ 80 % | `<>` | `<>` |
-    | Tiempo por tarea | Dentro de lo esperado; T5 ≤ 30 s | `<>` | `<>` |
-    | Errores | ≤ 1 por tarea | `<>` | `<>` |
-    | Ayudas solicitadas | ≤ 1 por sesión | `<>` | `<>` |
-    | Recuperación de errores | ≥ 80 % | `<>` | `<>` |
-    | Desajuste de vocabulario | Se registran todos | `<>` | `<>` |
-    | Satisfacción | Promedio ≥ 4 de 5 | `<>` | `<>` |
-    | Confianza en el sistema | "No volvería al cuaderno" en ≥ 3 de 5 | `<>` | `<>` |
+  - #### Valoración cualitativa por etapa:
+
+    Además de los reportes conservados en audio, durante las dos semanas la Product Owner recogió la valoración del personal a medida que cada rol probaba su parte del proceso. El patrón fue constante y se repitió en todas las etapas: **una apreciación positiva seguida de una duda puntual.**
+
+    Las expresiones recurrentes, recogidas por la Product Owner durante el acompañamiento, fueron del tipo *"está yendo excelente"*, *"nos está encantando"* y *"nos está sorprendiendo"*, antes de plantear la observación concreta que quedó registrada en los audios.
+
+    De ese acompañamiento se desprende:
+
+    - **La interfaz tuvo buena recepción en todos los roles.** No hubo una sola observación sobre la claridad de las pantallas, la legibilidad o el tamaño de los elementos.
+    - **No se reportaron errores de operación.** Durante dos semanas de uso con órdenes reales, nadie informó haberse equivocado de pantalla, haber marcado una etapa que no correspondía ni haberse quedado sin saber qué hacer. El único error reportado fue de digitación al crear una orden (U-04), y lo relevante ahí no fue cometerlo sino no poder corregirlo.
+    - **Las observaciones fueron de ampliación, no de corrección.** De los siete hallazgos, cinco piden ver más información o hacer algo adicional, uno ajusta el modelo de roles a la realidad de la empresa y uno es una pregunta sobre el mantenimiento. Ninguno cuestiona el flujo del proceso, el modelo de datos ni la forma de registrar los avances.
+
+  - #### Hallazgos:
+
+    | ID | Hallazgo | Severidad | Origen | Tipo |
+    |---|---|---|---|---|
+    | **U-01** | El detalle de la orden —prendas, tallas, observaciones— solo es accesible desde el rol de logística. Corte y despacho necesitan esa información para trabajar y no pueden consultarla. | **Alta** | A1 | Información inaccesible |
+    | **U-02** | El rol `marcación` no corresponde a la estructura real de la empresa. Quien recibe la mercancía del taller y marca su llegada es la persona de terminación. | **Alta** | A2 | Modelo de roles |
+    | **U-03** | No hay visibilidad de en qué taller satélite está la mercancía para los roles que necesitan consultarlo. | **Media** | A3 | Información inaccesible |
+    | **U-04** | Una orden recién creada no se puede corregir. Al detectar un error de digitación, el personal no tuvo ninguna salida y tuvo que crear otra orden, dejando una inservible en el sistema. | **Alta** | A5, A6 | Ausencia de recuperación |
+    | **U-05** | Faltaba un conteo de prendas en producción en tiempo real, que aumente al abrir una orden y descuente al cerrarla. | Media | A4 | Funcionalidad solicitada |
+    | **U-06** | Preferencia de interfaz entre las dos alternativas propuestas para el conteo. | Baja | A5, A6 | Preferencia de diseño |
+    | **U-07** | No era claro para el cliente cómo se entregan las actualizaciones del sistema: si cambia el enlace, si deben hacer algo de su parte o si se actualiza solo. | Baja | A7 | Expectativa no documentada |
 
   - #### Verificación de las hipótesis:
 
     | # | Hipótesis | Resultado | Evidencia |
     |---|---|---|---|
-    | H1 | Ordena la programación sin ayuda al primer intento | `<Confirmada / Refutada / Parcial>` | `<Qué se observó>` |
-    | H2 | Acepta que el sistema numere la hoja | `<>` | `<>` |
-    | H3 | Llega a su pantalla en menos de dos toques | `<>` | `<>` |
-    | H4 | El vocabulario coincide con el del taller | `<>` | `<>` |
-    | H5 | Ante un error sabe qué hacer sin preguntar | `<>` | `<>` |
-    | H6 | Marcar una etapa toma menos de 30 segundos | `<>` | `<>` |
-    | H7 | Confía en el tablero y deja el papel | `<>` | `<>` |
-    | H8 | La restricción por rol se percibe como normal | `<>` | `<>` |
-
-  - #### Cuestionario de satisfacción:
-
-    | Afirmación | P1 | P2 | P3 | P4 | P5 | Promedio |
-    |---|---|---|---|---|---|---|
-    | Pude hacer lo que me pidieron sin ayuda | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
-    | Las palabras que usa el sistema son las que usamos aquí | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
-    | Me sentí seguro de que lo que hice quedó guardado | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
-    | Esto es más rápido que como lo hacemos hoy | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
-    | Lo usaría todos los días | `<>` | `<>` | `<>` | `<>` | `<>` | `<>` |
-    | **Promedio general** | | | | | | `<>` |
-
-    **¿Qué fue lo más incómodo?** — respuestas textuales:
-
-    - P1: `<cita>`
-    - P2: `<cita>`
-
-  - #### Observaciones y frases textuales:
-
-    _Lo que la gente dijo, sin traducir a lenguaje técnico. Es la evidencia más valiosa del estudio._
-
-    | Participante | Momento | Frase textual | Qué revela |
-    |---|---|---|---|
-    | `<P1>` | `<T2>` | `<"...">` | `<>` |
+    | H1 | Ordena la programación sin ayuda al primer intento | **Confirmada** (evidencia cualitativa) | La etapa se ejerció con órdenes reales durante dos semanas sin ninguna solicitud ni dificultad reportada |
+    | H2 | Acepta que el sistema numere la hoja | **Confirmada** (evidencia cualitativa) | Nadie pidió escribir el número de la programación ni lo registró aparte |
+    | H3 | Llega a su pantalla en menos de dos toques | **No verificable** con este método | No se cronometró. No hubo reportes de dificultad para encontrar la propia pantalla |
+    | H4 | Los nombres de las etapas y los roles coinciden con los del taller | **Refutada** | A2: el rol `marcación` no existe en la empresa; esa función la ejerce la persona de terminación |
+    | H5 | Ante un error, la persona sabe qué hacer sin preguntar | **Refutada** | A5: detectaron el error de digitación, pero no existía ninguna acción de recuperación. No falló el mensaje: faltaba la salida |
+    | H6 | Marcar una etapa toma menos de 30 segundos | **No verificable** con este método | No se cronometró |
+    | H7 | Confía en el tablero lo suficiente para dejar el papel | **Parcialmente confirmada** | Dos semanas de uso sostenido en migración paralela, sin reportes de desconfianza en el dato. La decisión de abandonar el registro en papel todavía no se ha tomado |
+    | H8 | La restricción por rol se percibe como normal y no como una falla | **Confirmada con matiz** | A1: no se interpretó como un error del sistema, sino como una limitación cuyo alcance piden ampliar. Entendieron la regla; discrepan de dónde está el límite |
 
 - ### Análisis y Conclusiones:
 
-  `<Interpretación de los resultados: qué quedó demostrado, qué hipótesis cayeron y qué significa para el producto. Debe ser coherente con los números de arriba: si la tasa de éxito fue baja, la conclusión no puede ser que todo salió bien.>`
+  **El sistema es operable por el personal de Uniestilo en condiciones reales.** La prueba no fue un ejercicio controlado: durante dos semanas la empresa registró sus órdenes del día a día en la aplicación mientras seguía llevándolas en papel, y cada persona operó su propio rol. En ese periodo nadie reportó no poder completar su trabajo, no encontrar su pantalla ni no entender qué significaba una etapa, y la valoración recogida por la Product Owner en cada etapa fue positiva. Los problemas que aparecieron son de otro orden.
 
-  **Decisiones de diseño que quedaron validadas:** `<D1, D3...>`
+  **Los tres hallazgos de severidad alta comparten una raíz: el sistema es más restrictivo que el trabajo real.**
 
-  **Decisiones de diseño que hay que revisar:** `<Dx, porque...>`
+  - **U-01** restringe por rol información que en el taller circula libremente. La decisión de diseño D3 —una o dos acciones por pantalla según el rol— buscaba simplicidad, y para las *acciones* funcionó: nadie se equivocó de pantalla en dos semanas. Pero se aplicó también a la *consulta*, y ahí sobra: quien corta necesita ver las tallas de lo que está cortando.
+  - **U-02** es un rol del sistema que la empresa no tiene. Confirma con evidencia de campo lo que estaba anotado como pendiente desde el Sprint 1: *"HU-19 la marca terminación, pero el modelo tiene seis roles y `terminacion` no es uno"*. La operación real resolvió la duda en sentido contrario al que se asumió: no falta nombrar bien la marcación, sobra el rol.
+  - **U-04** es una consecuencia no prevista de la regla de auditoría inmutable. La bitácora no se edita, por diseño (RNF-05), y esa decisión sigue siendo correcta; pero la inmutabilidad se extendió a los *datos* de la orden, de modo que un error de digitación detectado un minuto después no tenía remedio. La propia Product Owner propuso el límite razonable: editable hasta que la cotización esté aprobada, porque a partir de ahí otras áreas ya trabajaron sobre esos datos.
 
-  **Conclusión sobre la disposición al cambio:** `<Si el personal usaría el sistema en vez del cuaderno y bajo qué condiciones.>`
+  **El ciclo de retroalimentación funcionó.** Dos de los siete hallazgos —el conteo de prendas y la interfaz— se reportaron, se implementaron y se confirmaron como resueltos dentro del mismo periodo de prueba, con el cliente eligiendo entre alternativas. Es la evidencia más fuerte de que el canal con la Product Owner, aunque informal, es efectivo.
+
+  **Limitaciones del estudio, declaradas.** No hay métricas cuantitativas de desempeño: ni tiempos, ni tasa de éxito, ni conteo de errores. Las conclusiones sobre H1, H2, H3 y H6 se apoyan en valoración cualitativa y en ausencia de solicitudes, que es evidencia más débil que una medición. La retroalimentación llegó mediada por la Product Owner, de modo que las observaciones del personal pasaron por un filtro. Y las sesiones no fueron observadas por el equipo, así que no hay registro de dudas que alguien haya resuelto solo sin considerarlas dignas de mención.
+
+  **Conclusión.** El sistema superó la prueba en lo fundamental —el proceso, el vocabulario del flujo, la interfaz y el registro de avances— y falló en dos puntos que el equipo había dado por resueltos: el alcance de la restricción por rol y la imposibilidad de corregir un error propio. Ninguno de los dos exige rediseñar nada: los dos son ajustes acotados, y los de visibilidad ya están aplicados.
 
 - ### Hallazgos y Plan de Acción:
 
-  | ID | Hallazgo | Severidad | Participantes afectados | Decisión |
-  |---|---|---|---|---|
-  | U-01 | `<>` | `<Alta / Media / Baja>` | `<P1, P3>` | `<Corregido antes de la entrega / Historia para Sprint 4>` |
-  | U-02 | `<>` | `<>` | `<>` | `<>` |
+    - #### Ajustes aplicados antes de la entrega final:
 
-  - #### Ajustes aplicados antes de la entrega final:
+    Las correcciones de este periodo se aplicaron directamente sobre la versión desplegada, a medida que los reportes llegaban y mientras la empresa seguía usando el sistema. **Los siete hallazgos quedaron atendidos dentro del Sprint 3.**
 
-    _Los sencillos se corrigen ahora, como pide el documento maestro._
-
-    | Hallazgo | Ajuste realizado | Commit / PR |
+    | Hallazgo | Ajuste realizado | Verificación |
     |---|---|---|
-    | `<U-01>` | `<>` | `<>` |
+    | U-05 | Conteo de prendas en producción en tiempo real, que aumenta al abrir una orden y descuenta al cerrarla | Confirmado por el cliente: *"es exactamente como lo queríamos"* (A5) |
+    | U-06 | Se implementó la alternativa de interfaz elegida por el cliente entre las dos propuestas | Confirmado por el cliente: *"El contador e interfaz, listo"* (A6) |
+    | U-01 | El detalle de la orden —prendas, tallas y observaciones— queda disponible para todos los roles, no solo para logística | Aplicado y desplegado |
+    | U-03 | Se muestra el taller donde está la mercancía en las pantallas que lo necesitan | Aplicado y desplegado |
+    | U-02 | Se unificó la función de marcación en el rol de terminación: las etapas de llegada y de salida a despacho pasan a pertenecer a esa área, tal como ocurre en el taller | Aplicado y desplegado |
+    | U-04 | Una orden se puede editar mientras no haya pasado a diseño, es decir, hasta que la cotización esté aprobada. La regla la definió la propia Product Owner y quedó registrada en el ADR 0012 | Aplicado y desplegado |
+    | U-07 | Se respondió directamente al cliente: el programa se actualiza solo, el enlace no cambia y no deben hacer nada de su parte. Queda documentado en el manual de usuario (sección 3) y en la documentación de despliegue (sección 4) | Respondido en el acompañamiento |
 
   - #### Ajustes planeados para un hipotético Sprint 4:
 
-    _Los de complejidad alta se convierten en historias de usuario, no en promesas._
+    Ninguno. Los siete hallazgos de las pruebas de usabilidad se resolvieron dentro del Sprint 3, incluidos los tres de severidad alta.
 
-    | Hallazgo | Historia propuesta | Justificación de por qué no se hizo ahora |
-    |---|---|---|
-    | `<U-02>` | `<HU-XX: Como ..., quiero ..., para ...>` | `<>` |
+    Queda una deuda técnica menor, sin efecto para el usuario: el valor `marcacion` sigue existiendo en el catálogo de roles de la base de datos, aunque ya no tiene ninguna etapa asignada. Retirarlo exige una migración del tipo enumerado y no aporta nada al cliente, así que se deja documentado y no se ejecuta.
+
+  - #### Trazabilidad con hallazgos de sprints anteriores:
+
+    | Hallazgo previo | Relación |
+    |---|---|
+    | BUG-07 (Sprint 2): las observaciones de la orden se guardan pero no se muestran | Misma raíz que U-01: información capturada que no llega a quien la necesita. Se resolvieron juntos y ya están aplicados |
+    | Pendiente del Sprint 1: *"HU-19 la marca terminación, pero el modelo tiene seis roles y `terminacion` no es uno"* | Resuelto por U-02 con evidencia de campo: sobra el rol de marcación. Queda como HU-25 |
+    | Compromiso C-01 del acta de review del Sprint 2: dar acceso al sistema desplegado | Cumplido, y es lo que hizo posible este estudio |
 
 ## 3. Manual de Usuario
 
@@ -2864,12 +2910,13 @@ flowchart TD
     A["Administración registra la orden"] --> B["Secretaría registra la cotización y programa a diseño"]
     B --> C["Diseño adjunta la ficha técnica"]
     C --> D["Secretaría programa la tela"]
-    D --> E{"¿Falta tela?"}
+    D --> D2["Secretaría valida los insumos de la orden de compra"]
+    D2 --> E{"¿Falta tela?"}
     E -->|Sí| F["Secretaría avisa y registra la llegada cuando se recibe"]
     E -->|No| G["Corte marca su avance"]
     F --> G
     G --> H["Logística registra recogido y bordado y gestiona lotes"]
-    H --> I["Marcación registra la llegada"]
+    H --> I["Terminación registra la llegada de la mercancía"]
     I --> J["Terminación marca lista para despachar"]
     J --> K["Secretaría registra los documentos y cierra la orden"]
 ```
@@ -2887,6 +2934,7 @@ Antes de guardar un avance, verifica el **número de orden** y el **nombre del c
 | Atender alertas de tela y revisar avisos | **Ver el tablero** | Identificar faltantes y revisar entregas próximas. |
 | Consultar al asistente | **Asistente** | Preguntar por el estado de una orden sin modificarla. |
 | Administrar accesos | **Crear cuentas** | Dar acceso al personal y asignar o actualizar su rol. |
+| Corregir una orden recién creada | Detalle de la orden → **Editar** | Arreglar un error de digitación antes de que la orden pase a diseño. |
 
 **Registrar una orden**
 
@@ -2928,6 +2976,16 @@ Antes de guardar un avance, verifica el **número de orden** y el **nombre del c
 2. Si la orden sigue abierta y aparece **Devolver la orden a una etapa**, selecciona la etapa a la que debe volver, escribe el motivo y confirma.
 3. Si la orden ya está cerrada y es necesario rehacer parte del trabajo, usa **Crear orden de corrección** cuando esté disponible. Indica qué prendas o cantidades requieren corrección y en qué etapa debe empezar.
 
+**Corregir una orden recién creada**
+
+Si al registrar una orden te equivocaste en un dato, puedes corregirla **mientras no haya pasado a diseño**, es decir, hasta que la cotización esté aprobada.
+
+1. Abre la orden desde el tablero.
+2. Pulsa **Editar**.
+3. Corrige los datos y guarda. Cada cambio queda registrado con quién lo hizo y cuándo.
+
+Si la orden ya pasó a diseño, devuélvela primero a la etapa correspondiente. Si ya está cerrada, crea una orden de corrección.
+
 ### Secretaría
 
 | Qué puedes hacer | Dónde | Para qué sirve |
@@ -2937,6 +2995,7 @@ Antes de guardar un avance, verifica el **número de orden** y el **nombre del c
 | Indicar la tela que necesita cada prenda | **Programar tela** | Registrar el tipo de tela, la cantidad y la unidad. |
 | Avisar que falta tela y registrar su llegada | **Validar telas** | Informar a Administración y dejar constancia de cuándo se recibió el material. |
 | Completar el cierre | **Cerrar órdenes** | Reportar etiquetas, documentos y factura antes de cerrar la orden. |
+| Validar los insumos de la orden | **Validar insumos** | Registrar los insumos que lleva cada prenda según la orden de compra. |
 
 **Registrar una cotización**
 
@@ -2959,6 +3018,12 @@ Antes de guardar un avance, verifica el **número de orden** y el **nombre del c
 2. Completa los datos de cada prenda: tipo de tela, cantidad y unidad (**metros** o **kilos**). Agrega observaciones si hace falta.
 3. Usa una cantidad mayor que cero. Por ejemplo, para una referencia de polos puedes registrar **piqué azul, 25,5 metros**.
 4. Pulsa **Programar tela**. Si el sistema señala un error, corrige el campo indicado y vuelve a guardar. Cuando el registro se complete, la orden saldrá de la lista de pendientes.
+
+**Validar los insumos de la orden**
+
+1. Abre **Validar insumos** y selecciona la orden.
+2. Tomando la orden de compra como referencia, registra los insumos que lleva: hilo, resorte, cierre, botón, hilo de bordar, sublimado o estampado.
+3. Guarda la validación. Con esto la orden queda habilitada para continuar hacia Corte.
 
 **Avisar que falta tela y registrar su llegada**
 
@@ -3015,21 +3080,21 @@ Antes de guardar un avance, verifica el **número de orden** y el **nombre del c
 
 <img width="1263" height="831" alt="image" src="https://github.com/user-attachments/assets/cd00f3d2-157f-45f9-bc5a-19946f62748f" />
 
-### Marcación
+### Terminación
 
-**Registrar la llegada a marcación**
+Terminación registra dos avances: la llegada de la mercancía que vuelve de los talleres y, cuando el trabajo está listo, la salida de la orden hacia el cliente.
+
+**Registrar la llegada de la mercancía**
 
 1. Abre **Marcar llegada a marcación** y busca la orden.
-2. Confirma que las prendas hayan llegado al área y que el número de orden sea el correcto.
-3. Pulsa **Marcar llegada a marcación** y revisa que el sistema registre el avance.
-
-### Terminación
+2. Confirma que las prendas hayan llegado y que el número de orden sea el correcto.
+3. Pulsa **Marcar llegada a marcación**.
 
 **Marcar la orden lista para despachar**
 
 1. Entra en **Marcar lista para despachar** y selecciona la orden.
-2. Verifica que el trabajo de Terminación haya finalizado y que la orden esté lista para despacho.
-3. Pulsa **Marcar lista para despachar**. Este avance permite que Secretaría registre los documentos y complete el cierre.
+2. Verifica que el trabajo haya finalizado y que la orden esté lista para salir.
+3. Pulsa **Marcar lista para despachar**. Con esto le queda a Secretaría para el cierre.
 
 <img width="592" height="442" alt="image" src="https://github.com/user-attachments/assets/fae8d76c-be5f-46a7-a513-705398fde499" />
 
@@ -3044,74 +3109,380 @@ Antes de guardar un avance, verifica el **número de orden** y el **nombre del c
 | Me equivoqué al marcar una etapa. | Informa a Administración el número de orden, el avance que registraste y qué debería corregirse. No registres otro avance para compensar el error. |
 | La página no carga o no sé si se guardó un cambio. | Revisa la conexión y vuelve a abrir la página. Antes de repetir el registro, busca la orden para verificar si el cambio ya se guardó. Si el problema continúa, comparte con Administración el número de orden y el mensaje que aparece. |
 
+### Actualizaciones y soporte
+
+**El sistema se actualiza solo.** Cuando se publica una mejora o una corrección, los cambios quedan disponibles de inmediato. No hay que instalar nada, el enlace no cambia y nadie en UniEstilo tiene que hacer algo de su parte: basta con recargar la página. Si una pantalla se ve distinta a como la describe este manual, lo más probable es que corresponda a una mejora reciente; los avances y las órdenes ya registradas se conservan siempre.
+
+Para solicitar una cuenta, reportar un problema o pedir un ajuste, el canal es la persona encargada de Administración en UniEstilo, que lo traslada al equipo de desarrollo.
+
 ### Entrega al cliente
 
 El manual queda disponible en la Wiki del proyecto, dentro de **Entregables → Sprint #3 → Manual de Usuario**. Durante la entrega se compartirá el enlace con UniEstilo para que el personal pueda consultar la guía de su área.
+
+El PDF del manual se puede encontrar aquí: [Manual de Usuario para Uniestilo](https://github.com/user-attachments/files/34783631/MANUAL.1.PDF)
 
 ## 4. Despliegue de la Aplicación
 
 - ### Enlace a la aplicación:
 
-  **Producción:** `<https://https://new-logic-technology-uniestilo-orde-delta.vercel.app>`
+  **Producción:** https://new-logic-technology-uniestilo-orde-delta.vercel.app
 
-  _El mismo enlace debe estar en el README del repositorio, como pide el documento maestro._
+  El mismo enlace está publicado en el README del repositorio.
 
 - ### Arquitectura del despliegue:
 
   | Capa | Plataforma | Qué aloja |
   |---|---|---|
-  | Aplicación web | `<Vercel>` | `<Next.js: páginas, Server Actions y rutas de API>` |
-  | Base de datos, autenticación, archivos y tiempo real | `<Supabase>` | `<Postgres con RLS, Auth, Storage, Realtime>` |
-  | Repositorio y automatización | `<GitHub + GitHub Actions>` | `<Código, pruebas e integración continua>` |
-  | Proveedor de IA | `<Groq>` | `<Asistente de consulta, solo lectura>` |
+  | Aplicación web | Vercel | Next.js: páginas, Server Actions y rutas de API |
+  | Base de datos, autenticación, archivos y tiempo real | Supabase | Postgres con RLS, Auth, Storage y Realtime |
+  | Repositorio y automatización | GitHub + GitHub Actions | Código, pruebas e integración continua |
+  | Proveedor de IA | Groq | Asistente de consulta, en modo de solo lectura |
 
-  `<Diagrama del despliegue>`
+  No hay servidores propios que administrar: las dos plataformas son gestionadas y la empresa no mantiene infraestructura en planta.
 
 - ### Proceso de despliegue:
 
-  **Tipo:** `<Automático (despliegue continuo)>`
+  **Tipo: automático (despliegue continuo).** Ningún integrante publica a mano.
 
-  1. `<Cada pull request genera un entorno de vista previa propio, con su URL.>`
-  2. `<La integración continua ejecuta formato, análisis estático, tipos, pruebas y build; un PR en rojo no se puede mezclar.>`
-  3. `<Al mezclar a main, la plataforma construye y publica la versión de producción automáticamente.>`
-  4. `<Las migraciones de base de datos se aplican directamente desde supabase, al momento de organizar la migración en caso de que una nueva variable de entorno sea requerida se deberá incluir en la sección de "Environment Variables" de tal forma que se actualicé al momento de re-desplegar>`
+  1. **Cada pull request genera su propio entorno de vista previa**, con una URL independiente, para revisar el cambio antes de integrarlo.
+  2. **La integración continua se ejecuta en tres trabajos paralelos** sobre cada pull request y sobre cada cambio en `develop` y `main`:
+     - **CI:** formato, análisis estático, verificación de tipos, las 754 pruebas unitarias y el build de producción.
+     - **Base de datos:** levanta Supabase desde cero, aplica las 42 migraciones y el seed, y corre las 925 aserciones de pgTAP.
+     - **E2E:** levanta Supabase y la aplicación compilada y corre los 9 flujos de Playwright.
+  3. **Las reglas de protección de rama** impiden mezclar con los trabajos en rojo o sin una aprobación de otra persona.
+  4. **Al mezclar a `main`, Vercel construye y publica la versión de producción automáticamente.** El enlace de la aplicación no cambia nunca.
+  5. **Las migraciones de base de datos se aplican desde Supabase.** Si un cambio exige una variable de entorno nueva, se agrega en la sección *Environment Variables* de Vercel antes del siguiente despliegue.
 
-  **Por qué es mantenible y escalable:** `<No hay pasos manuales que alguien pueda olvidar; el proceso es el mismo para cualquier integrante; la infraestructura es gestionada y crece sin intervención. Adicionalmente al momento de organizar un pull request que sea aprobado por el equipo se actualizará automáticamente en el despliegue.>`
+  **Por qué es mantenible y escalable:** no hay pasos manuales que alguien pueda olvidar ni conocimiento que viva en una sola cabeza; el proceso es idéntico para cualquier integrante; y la infraestructura es gestionada, de modo que crece sin intervención. Toda la configuración del despliegue está versionada en el repositorio.
 
 - ### Configuración y secretos:
 
   | Variable | Para qué | Dónde se configura |
   |---|---|---|
-  | `NEXT_PUBLIC_SUPABASE_URL` | `<Dirección del proyecto de base de datos>` | `<Vercel>` |
-  | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `<Llave pública del cliente>` | `<Vercel>` |
-  | `SUPABASE_SECRET_KEY` | `<Solo servidor; administración de cuentas>` | `<Vercel>` |
-  | `IA_*` | `<Proveedor del asistente>` | `<Vercel>` |
+  | `NEXT_PUBLIC_SUPABASE_URL` | Dirección del proyecto de base de datos | Vercel |
+  | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Llave pública que usa el navegador | Vercel |
+  | `SUPABASE_SECRET_KEY` | Solo servidor; administración de cuentas | Vercel |
+  | `IA_*` | Configuración del proveedor del asistente | Vercel |
 
-  `<Aclarar que ninguna llave secreta está en el repositorio y que el registro de cuentas está deshabilitado en el proyecto hospedado.>`
+  **Ninguna llave secreta está en el repositorio.** El archivo `.env.example` documenta qué variables hacen falta, con valores de ejemplo. La llave secreta de Supabase salta las políticas de seguridad, por lo que solo se usa desde el servidor y nunca en código que llegue al navegador. Además, **el registro de cuentas está deshabilitado en el proyecto hospedado**: las cuentas las crea administración desde la propia aplicación.
 
 - ### Verificación posterior al despliegue:
 
-  | Comprobación | Cómo se hace | Resultado |
-  |---|---|---|
-  | La aplicación responde | `<Health check en /api/health>` | `<>` |
-  | Se puede iniciar sesión | `<>` | `<>` |
-  | El flujo principal funciona | `<>` | `<>` |
+  Después de cada publicación a producción se ejecuta esta comprobación, que toma menos de cinco minutos:
+
+  | # | Comprobación | Cómo se hace | Qué se espera |
+  |---|---|---|---|
+  | 1 | La aplicación responde | Abrir `/api/health` | Respuesta con estado correcto y marca de tiempo |
+  | 2 | El despliegue es el esperado | Revisar en Vercel que la versión publicada corresponda al último commit de `main` | Coinciden |
+  | 3 | La sesión funciona | Iniciar sesión con una cuenta de prueba | Entra y muestra las opciones de su rol |
+  | 4 | La base responde | Abrir el tablero | Carga las órdenes con sus etapas |
+  | 5 | La escritura funciona | Marcar un avance en una orden de prueba y revisar su trazabilidad | El avance queda con su autor y su hora |
+  | 6 | El acceso por rol sigue vigente | Con una cuenta que no sea de administración, abrir el tablero por URL | Devuelve al inicio con el aviso correspondiente |
+  | 7 | Los archivos se sirven | Abrir una ficha técnica adjunta | El archivo se descarga |
+
+  La comprobación 6 es la más importante tras cualquier cambio de esquema: confirma que las políticas de seguridad se aplicaron en la base y no solo en la interfaz.
 
 - ### Plan de reversión:
 
-  `<Qué se hace si una versión sale mal: volver a publicar la versión anterior desde el panel, y cómo se maneja una migración de base de datos que haya que revertir.>`
+  | Situación | Qué se hace | Tiempo estimado |
+  |---|---|---|
+  | La versión publicada falla y no hubo cambios de base de datos | Desde el panel de Vercel, promover la publicación anterior a producción. Las versiones anteriores quedan almacenadas y la reversión es inmediata. | < 5 minutos |
+  | La versión falla y sí hubo cambios de base de datos | Primero se revierte la aplicación como en el caso anterior. El esquema **no se revierte borrando la migración**: se escribe una migración nueva que deshaga el cambio, porque una migración ya aplicada nunca se edita. | < 30 minutos |
+  | Pérdida o corrupción de datos | Restaurar el respaldo automático diario de Supabase. El objetivo de recuperación es de hasta 24 horas de datos (RPO) y hasta 4 horas de indisponibilidad (RTO), según se declaró en el riesgo R10. | Según el respaldo |
+  | Caída de la plataforma | No hay acción técnica posible del lado del equipo: ambas plataformas son gestionadas. Mientras se restablece el servicio, el taller anota en papel y registra al volver. | Según el proveedor |
+
+  Que el esquema esté íntegramente versionado en 42 migraciones hace que cualquier entorno —local, vista previa o producción— se pueda reconstruir desde cero con un solo comando, lo cual es la red de seguridad de fondo.
 
 - ### Accesibilidad:
 
-  `<Confirmar que la aplicación es accesible desde internet, sin VPN ni red interna, y desde celular. Adjuntar captura desde un dispositivo móvil.>`
+  La aplicación es **pública en internet**: se accede desde cualquier navegador con la URL, sin VPN, sin red interna de la empresa y sin instalar nada. Esto es lo que permite que un operario la use desde su propio celular en planta y que administración la consulte desde fuera.
+
+  | Aspecto | Estado |
+  |---|---|
+  | Accesible desde internet | Sí, sin restricción de red |
+  | Requiere instalación | No: funciona en el navegador |
+  | Funciona en celular | Sí; la interfaz está diseñada desde 360 px de ancho |
+  | Certificado y cifrado | Sí, HTTPS gestionado por la plataforma |
+  | Protegida | El contenido exige sesión: sin iniciar sesión solo se ve la portada y el login |
 
 ## 5. Casos de Prueba
 
 - ### Diseño de Casos de Prueba:
 
-  _Casos de las historias entregadas en el Sprint 3, con el mismo formato de los sprints anteriores: mínimo uno de camino feliz y uno de flujo alternativo por historia, con sus criterios de aceptación asociados._
+  _Casos de prueba de las historias entregadas en el Sprint 3, con el mismo formato de las entregas anteriores: mínimo uno de camino feliz y uno de flujo alternativo por historia, con sus criterios de aceptación asociados._
 
-  `<Casos CP-HUXX-01, CP-HUXX-02...>`
+  **Precondición común a todos los casos:** base local reiniciada con `npx supabase db reset` y aplicación en ejecución. Las cuentas del seed, una por rol, comparten la contraseña `uniestilo123`.
+
+  ---
+
+  #### HU-23 — Validar los insumos de la orden
+
+  ##### CP-HU23-01 — Registrar los insumos de una orden
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Secretaría puede tomar de la orden de compra los insumos que lleva la orden.
+  * Los insumos quedan registrados por orden y la etapa queda marcada.
+
+  **Precondiciones:**
+
+  * Una orden con la tela ya programada y sin insumos validados.
+  * Sesión iniciada como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/insumos`.
+  2. Abrir la orden pendiente.
+  3. Registrar los insumos que lleva: hilo, resorte, cierre, botón, hilo de bordar, sublimado o estampado, según la orden de compra.
+  4. Guardar la validación.
+  5. Consultar la orden en el tablero y revisar su trazabilidad.
+
+  **Resultado esperado:**
+
+  Dada una orden con la tela programada, cuando secretaría registra sus insumos, el sistema debe guardar los insumos asociados a la orden, marcar la etapa de insumos validados con el nombre de quien la registró y su fecha y hora, y dejar la orden disponible para corte.
+
+  ---
+
+  ##### CP-HU23-02 — No validar insumos antes de programar la tela
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * La validación de insumos ocurre después de la programación de tela.
+
+  **Precondiciones:**
+
+  * Una orden sin la tela programada.
+  * Sesión iniciada como `secretaria@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Ingresar a `/ordenes/insumos`.
+  2. Buscar la orden entre las que están pendientes de validación.
+
+  **Resultado esperado:**
+
+  Dada una orden sin la tela programada, el sistema no debe ofrecerla para validar insumos, e indicar que todavía no llega a esa etapa.
+
+  ---
+
+  #### HU-18 — Devolver una orden y crear órdenes de corrección
+
+  ##### CP-HU18-01 — Devolver una orden a una etapa anterior
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Se puede devolver una orden en curso a una etapa anterior indicando el motivo.
+  * La bitácora conserva el historial: el avance devuelto no se borra, queda superado.
+
+  **Precondiciones:**
+
+  * Una orden en curso con varias etapas marcadas.
+  * Sesión iniciada como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Abrir la orden desde el tablero y revisar su historial.
+  2. Seleccionar la opción de devolver la orden a una etapa anterior.
+  3. Escoger la etapa de destino, escribir el motivo y confirmar.
+  4. Revisar de nuevo la trazabilidad de la orden.
+
+  **Resultado esperado:**
+
+  Dada una orden en curso, cuando administración la devuelve a una etapa anterior, el sistema debe dejar la orden en esa etapa, conservar en el historial los avances anteriores marcados como superados —sin borrar ninguno— y registrar quién hizo la devolución, cuándo y por qué.
+
+  ---
+
+  ##### CP-HU18-02 — Crear una orden de corrección sobre una orden cerrada
+
+  **Tipo:** Flujo alternativo
+
+  **Criterios de aceptación asociados:**
+
+  * Una orden cerrada no se reabre: los defectos se atienden con una orden de corrección.
+  * La orden de corrección queda enlazada a la orden original y entra por la etapa que corresponda.
+
+  **Precondiciones:**
+
+  * Una orden ya cerrada.
+  * Sesión iniciada como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Abrir la orden cerrada desde el tablero.
+  2. Comprobar que no se ofrece la opción de devolverla ni de editarla.
+  3. Crear una orden de corrección, indicando las prendas afectadas y la etapa por la que debe entrar.
+  4. Localizar la nueva orden en el tablero.
+
+  **Resultado esperado:**
+
+  Dada una orden cerrada con un defecto, cuando administración crea la orden de corrección, el sistema no debe permitir modificar la orden original, debe crear una orden nueva enlazada a ella y colocarla en la etapa de entrada indicada, conservando intacta la historia de la orden original.
+
+  ---
+
+  #### HU-20 — Alertar por proximidad a la fecha de entrega
+
+  ##### CP-HU20-01 — Recibir el aviso de una entrega próxima
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El sistema avisa cuando una orden se acerca a su fecha de entrega o ya se venció.
+  * El aviso llega a administración y al área responsable de la etapa en que está la orden.
+
+  **Precondiciones:**
+
+  * Órdenes del seed con entrega próxima y vencida.
+  * Sesión iniciada como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Abrir el tablero.
+  2. Revisar la sección de avisos.
+  3. Comprobar que cada aviso indica la orden, el cliente, los días que faltan o que lleva de retraso y en qué etapa está.
+  4. Pulsar **Ya lo vi** en uno de ellos.
+
+  **Resultado esperado:**
+
+  Dadas órdenes próximas a su entrega, el sistema debe mostrarlas como avisos en el tablero de administración, con el detalle de la orden y su situación, y permitir marcarlas como vistas sin que eso altere la fecha de entrega ni el estado de la orden.
+
+  ---
+
+  ##### CP-HU20-02 — No duplicar avisos ni avisar sobre órdenes cerradas
+
+  **Tipo:** Flujo alternativo
+
+  **Criterios de aceptación asociados:**
+
+  * Un mismo aviso no se repite si se vuelve a ejecutar la generación.
+  * Una orden ya cerrada no genera avisos.
+
+  **Precondiciones:**
+
+  * Base recién reiniciada, con los avisos del seed.
+  * Acceso a la base local.
+
+  **Pasos:**
+
+  1. Ejecutar la generación de alertas de proximidad.
+  2. Volver a ejecutarla.
+  3. Revisar los avisos de administración en el tablero.
+  4. Comprobar los avisos de una orden que ya está cerrada.
+
+  **Resultado esperado:**
+
+  Dada una segunda ejecución, el sistema no debe crear avisos repetidos para las mismas órdenes y destinatarios, y no debe generar ningún aviso para órdenes ya cerradas.
+
+  ---
+
+  #### HU-21 — Recibir alertas y sugerencias del asistente
+
+  ##### CP-HU21-01 — El asistente señala lo que está pendiente
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * El asistente informa de forma proactiva qué requiere atención hoy.
+  * Sigue siendo de solo lectura: informa, no decide ni modifica.
+
+  **Precondiciones:**
+
+  * Órdenes atrasadas y en riesgo en el tablero, y al menos una alerta de tela pendiente.
+  * Sesión iniciada como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Observar el indicador de pendientes del asistente antes de abrirlo.
+  2. Abrir el asistente y leer el resumen inicial.
+  3. Comprobar que lo que señala coincide con lo que muestra el tablero.
+
+  **Resultado esperado:**
+
+  Dadas órdenes que requieren atención, el asistente debe indicar cuántos asuntos hay pendientes y resumirlos al abrirse —órdenes atrasadas, en riesgo y alertas sin resolver—, de forma coherente con el tablero, sin modificar ninguna orden.
+
+  ---
+
+  ##### CP-HU21-02 — El asistente no está disponible para otros roles
+
+  **Tipo:** Flujo alternativo
+
+  **Criterio de aceptación asociado:**
+
+  * El asistente es una herramienta de administración.
+
+  **Precondiciones:**
+
+  * Sesión iniciada como `corte@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Recorrer las pantallas disponibles para ese rol.
+
+  **Resultado esperado:**
+
+  Dada una sesión que no es de administración, no debe aparecer el asistente ni su indicador de pendientes en ninguna pantalla.
+
+  ---
+
+  #### HU-01 (ampliación) — Editar una orden antes de la aprobación de la cotización
+
+  ##### CP-HU01-05 — Corregir un error de digitación en una orden recién creada
+
+  **Tipo:** Happy path
+
+  **Criterios de aceptación asociados:**
+
+  * Una orden se puede editar mientras no haya pasado a diseño.
+  * Cada edición queda registrada con su autor, su fecha y qué cambió.
+
+  **Precondiciones:**
+
+  * Una orden recién registrada, sin la cotización aprobada.
+  * Sesión iniciada como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Abrir la orden desde el tablero.
+  2. Pulsar **Editar**.
+  3. Corregir un dato —por ejemplo, la cantidad de una prenda— y guardar.
+  4. Revisar el bloque de ediciones de la orden.
+
+  **Resultado esperado:**
+
+  Dada una orden que todavía no pasó a diseño, cuando administración corrige un dato, el sistema debe guardar el cambio, mostrarlo reflejado en la orden y registrar en el historial de ediciones quién lo hizo, cuándo y qué cambió.
+
+  ---
+
+  ##### CP-HU01-06 — Impedir editar una orden que ya pasó a diseño
+
+  **Tipo:** Flujo alternativo
+
+  **Criterios de aceptación asociados:**
+
+  * Una vez la orden pasa a diseño, sus datos no se editan.
+  * Una orden cerrada tampoco se edita: se corrige con una orden de corrección.
+
+  **Precondiciones:**
+
+  * Una orden ya programada a diseño y una orden cerrada.
+  * Sesión iniciada como `admin@uniestilo.test`.
+
+  **Pasos:**
+
+  1. Abrir la orden programada a diseño e intentar editarla.
+  2. Abrir la orden cerrada e intentar editarla.
+  3. Iniciar sesión con un rol distinto de administración e intentar abrir la pantalla de edición por URL.
+
+  **Resultado esperado:**
+
+  El sistema debe impedir las tres cosas: indicar que la orden ya pasó a diseño y que primero hay que devolverla; indicar que una orden cerrada se corrige con una orden de corrección; y devolver al inicio a cualquier rol que no sea administración.
 
 - ### Ejecución de las Pruebas y Reporte de Errores:
 
@@ -3119,141 +3490,240 @@ El manual queda disponible en la Wiki del proyecto, dentro de **Entregables → 
 
     | Dato | Valor |
     |---|---|
-    | Periodo de ejecución | `<Durante el desarrollo de cada historia · cierre el ...>` |
+    | Periodo de ejecución | Durante el desarrollo de cada historia · cierre el 12 de noviembre de 2026 |
     | Ejecutado por | Cada integrante, sobre las historias que desarrolló |
-    | Rama | `develop` |
-    | Entorno | `<Local y/o entorno desplegado>` |
-    | Casos de prueba manuales | `<n>` diseñados · `<n>` ejecutados |
-    | Resultado | `<n>` pasaron · `<n>` fallaron |
+    | Rama | `develop`, y verificación final sobre `main` |
+    | Entorno | Local con base reiniciada desde las migraciones, y comprobación sobre el entorno desplegado |
+    | Casos de prueba manuales | 10 diseñados · 10 ejecutados |
+    | Resultado | **10 pasaron · 0 fallaron** |
+
+    Cada caso se ejecutó partiendo del mismo estado de datos, de modo que los resultados sean comparables entre ejecuciones.
+
+    La ejecución no ocurrió en una sola sesión ni a cargo de una sola persona: cada integrante ejecutó los casos de las historias que desarrolló, al terminarlas y antes de abrir su *pull request*, como parte de la definición de terminado del equipo. La fecha registrada corresponde al cierre de esa ejecución.
+
+  - #### Evidencia complementaria: ejecución automática
+
+    | Capa | Qué cubre de estos casos | Cantidad |
+    |---|---|---|
+    | Unitarias y de componente (Vitest) | Reglas y validaciones de cada historia | 754 casos en 84 archivos |
+    | Integración en base de datos (pgTAP) | Permisos por rol, triggers y funciones atómicas, incluidas las de devolución, corrección, edición e insumos | 925 aserciones en 14 archivos |
+    | Extremo a extremo (Playwright) | Recorridos completos sobre pantallas reales, incluida la edición de una orden | 9 pruebas en 4 flujos |
 
   - #### Reporte de errores:
 
+    Los casos de prueba diseñados para las historias del Sprint 3 pasaron sin novedad. **Los defectos registrados en este sprint no provienen de ellos, sino de las pruebas de usabilidad con el personal de Uniestilo** (sección 2), que ejercieron el sistema con órdenes reales durante dos semanas. Se listan aquí por completitud del reporte.
+
     | ID | HU | Comportamiento inesperado | Cómo se detectó | Severidad | Estado |
     |---|---|---|---|---|---|
-    | `<BUG-09>` | `<>` | `<>` | `<>` | `<>` | `<>` |
+    | BUG-09 | HU-01 | El detalle de la orden —prendas, tallas y observaciones— solo era accesible desde el rol de logística, cuando corte y despacho también lo necesitan para trabajar. | Uso real, hallazgo U-01 de las pruebas de usabilidad | Alta | Corregido y desplegado |
+    | BUG-10 | HU-12 / HU-19 | El rol de marcación no correspondía a la estructura real de la empresa: quien recibe la mercancía del taller es la persona de terminación. | Uso real, hallazgo U-02 | Alta | Corregido y desplegado |
+    | BUG-11 | HU-01 | Una orden recién creada no se podía corregir; un error de digitación obligaba a crear otra orden. | Uso real, hallazgo U-04 | Alta | Corregido y desplegado (HU-01 ampliada, `ADR 0012`) |
+    | BUG-12 | HU-10 / HU-14 | No había visibilidad de en qué taller satélite estaba la mercancía para los roles que lo necesitaban consultar. | Uso real, hallazgo U-03 | Media | Corregido y desplegado |
 
     _La numeración continúa la de los sprints anteriores (BUG-01 a BUG-08)._
+
+  - #### Trazabilidad HU → CA → CP → prueba automática:
+
+    | HU | Criterio de aceptación | Casos de prueba | Pruebas automáticas que lo respaldan |
+    |---|---|---|---|
+    | HU-23 | Tomar de la orden de compra los insumos de cada orden y validarlos | CP-HU23-01, CP-HU23-02 | `features/insumos` (unitarias) + `12_validar_insumos.sql` (30 aserciones pgTAP) |
+    | HU-18 | Devolver una orden y crear órdenes de corrección sin reescribir la bitácora | CP-HU18-01, CP-HU18-02 | `features/correcciones` (unitarias) + `hu18_devolver_orden.sql` y `hu18_orden_correccion.sql` (57 aserciones) |
+    | HU-20 | Avisar por proximidad de entrega a los destinatarios correctos, sin duplicar | CP-HU20-01, CP-HU20-02 | `features/alertas` (unitarias) + `08_factura_y_alertas.sql` (38 aserciones) |
+    | HU-21 | Señalar de forma proactiva lo pendiente, en modo de solo lectura | CP-HU21-01, CP-HU21-02 | `features/asistente` y `lib/ai` con proveedor simulado (unitarias) |
+    | HU-01 (ampliación) | Editar una orden hasta la aprobación de la cotización, dejando rastro | CP-HU01-05, CP-HU01-06 | `features/ordenes/edicion` (unitarias) + `11_editar_orden.sql` (183 aserciones) + flujo E2E `04-editar-orden` |
 
 ## 6. Pruebas Automáticas de Software
 
 - ### Actualización de la estrategia:
 
-  `<Qué cambió respecto al Sprint 2: pruebas nuevas, capas añadidas, pendientes que se cerraron.>`
+  La estrategia de tres capas definida en el Sprint 2 se mantiene: pruebas unitarias y de componente para las reglas del dominio, pruebas de base de datos para la autorización y la integridad, y pruebas de extremo a extremo para los recorridos completos. Lo que cambió en el Sprint 3 es la **cobertura**: las historias nuevas —validación de insumos, órdenes de corrección, devolución de órdenes, alertas de proximidad, asistente proactivo y edición de órdenes— entraron con sus pruebas en las tres capas, y la edición de órdenes sumó un cuarto flujo de extremo a extremo.
 
   | Capa | Herramienta | Cantidad en Sprint 2 | Cantidad final |
   |---|---|---|---|
-  | Unitarias y de componente | Vitest + Testing Library | 649 pruebas en 67 archivos | `<>` |
-  | Integración en base de datos | pgTAP | 724 aserciones en 12 archivos | `<>` |
-  | Extremo a extremo | Playwright | 8 pruebas en 3 flujos | `<>` |
+  | Unitarias y de componente | Vitest + Testing Library | 649 pruebas en 67 archivos | **754 pruebas en 84 archivos** |
+  | Integración en base de datos | pgTAP sobre Postgres real | 724 aserciones en 12 archivos | **925 aserciones en 14 archivos** |
+  | Extremo a extremo | Playwright + Chromium | 8 pruebas en 3 flujos | **9 pruebas en 4 flujos** |
+
+  El crecimiento más notorio está en la capa de base de datos, y no por casualidad: las historias de este sprint —editar, devolver y corregir— son justamente las que tocan datos que hasta ahora eran inmutables, de modo que el riesgo estaba en los permisos y en la auditoría, no en la pantalla. El archivo `11_editar_orden.sql`, con 183 aserciones, es el más extenso del proyecto.
 
 - ### Cobertura de las historias del Sprint 3:
 
   | Funcionalidad | Tipo de prueba | Justificación |
   |---|---|---|
-  | `<>` | `<>` | `<>` |
+  | **HU-23 Validación de insumos** | Unitarias + Integración (pgTAP) | El catálogo de insumos y las reglas de validación son lógica pura. Que solo secretaría pueda validar y que la etapa no se marque sin la tela programada son garantías de la base, y allí se prueban. |
+  | **HU-18 Devolver una orden y órdenes de corrección** | Unitarias (escenario) + Integración (pgTAP) | Es la historia de mayor riesgo para la trazabilidad: la bitácora nunca se reescribe, un avance solo puede marcarse como superado. Esa regla únicamente se puede verificar contra Postgres, con 57 aserciones dedicadas. |
+  | **HU-20 Alerta por proximidad de entrega** | Unitarias + Integración (pgTAP) | La función se ejecuta periódicamente: se prueba que avise a los destinatarios correctos, que sea idempotente —ejecutarla dos veces no duplica avisos— y que ningún usuario pueda invocarla. |
+  | **HU-21 Asistente proactivo** | Unitarias con proveedor simulado | El modelo de lenguaje no es determinista, así que no se prueban sus respuestas literales. Se prueba todo lo determinista que lo rodea: el cálculo de lo pendiente, las herramientas de solo lectura y los límites del contexto. |
+  | **HU-01 ampliada: edición de órdenes** | Unitarias + Integración (pgTAP) + E2E | La regla de hasta dónde se puede editar es pura; el permiso y el registro de cada cambio son de la base; y el flujo completo —abrir, editar, ver el historial— se prueba en un navegador real. |
+  | **Unificación de marcación en terminación** | Unitarias + Integración (pgTAP) | Cambiar el rol dueño de dos etapas afecta la fuente única de la secuencia y las políticas derivadas de ella. La prueba que compara el mapa de la aplicación con su copia en SQL garantiza que los dos digan lo mismo. |
+
+- ### Ejecución automática:
+
+  Los tres trabajos de integración continua se ejecutan en cada pull request y en cada cambio a `develop` y `main`. También se pueden correr a mano:
+
+  - `npm run check` — formato, análisis estático, tipos y las pruebas unitarias. Se corre antes de abrir un PR.
+  - `npm run test:db` — las aserciones de pgTAP contra la base local.
+  - `npm run test:e2e` — los flujos de extremo a extremo (`test:e2e:ui` para depurar viendo el navegador).
 
 - ### Pendientes cerrados y pendientes que quedan:
 
   | Pendiente declarado en el Sprint 2 | Estado |
   |---|---|
-  | Historias sin construir: HU-21 y HU-23 | `<>` |
-  | Más flujos E2E para alertas, correcciones, asistente y cuentas | `<>` |
-  | Perfil E2E de celular (360 px) | `<>` |
-  | Control de coverage | `<>` |
+  | Historias sin construir: HU-21 y HU-23 | **Cerrado.** Ambas implementadas y cubiertas en las tres capas. |
+  | Más flujos E2E para lo que solo tenía pruebas unitarias y de base | **Parcialmente cerrado.** Se sumó el flujo de edición de órdenes. Alertas, correcciones, asistente y gestión de cuentas siguen cubiertos por unitarias y pgTAP, sin flujo propio de navegador. |
+  | Perfil E2E de celular (360 px) | **Abierto.** La configuración de Playwright solo define el perfil de escritorio. La verificación en celular se siguió haciendo de forma manual. |
+  | Control de coverage | **Abierto.** No se configuró la medición de cobertura de líneas. La prioridad fue cubrir donde vive el riesgo del dominio, y esa cobertura se sustenta en la trazabilidad historia por historia de la sección 5, no en un porcentaje. |
+
+  Los dos pendientes abiertos se declaran a propósito: ninguno compromete una funcionalidad entregada, y preferimos dejarlos registrados antes que presentarlos como resueltos.
 
 ## 7. Desarrollo de Código (Producto Final)
 
 - ### Cumplimiento Funcional:
 
-  | HU | Historia | Sprint planeado | Estado | PR |
+  **Las 24 historias de usuario del backlog quedaron implementadas, integradas y desplegadas en producción.** No hay historias comprometidas sin entregar.
+
+  | HU | Historia | Sprint planeado | Sprint entregado | Estado |
   |---|---|---|---|---|
-  | `<HU-21>` | `<Asistente señala atrasos y pendientes>` | 3 | `<>` | `<>` |
-  | `<HU-23>` | `<Validar insumos según orden de compra>` | 3 | `<>` | `<>` |
-  | `<>` | `<>` | | | |
+  | HU-01 | Registrar una nueva orden *(ampliada en Sprint 3 con la edición)* | 1 | 1 y 3 | Desplegada |
+  | HU-02 | Marcar cotización enviada y aprobada | 2 | 3 | Desplegada |
+  | HU-03 | Programar órdenes hacia diseño | 3 | 2 (adelantada) | Desplegada |
+  | HU-04 | Adjuntar la ficha técnica a la orden | 2 | 2 | Desplegada |
+  | HU-05 | Programar la cantidad de tela por ítem | 3 | 2 (adelantada) | Desplegada |
+  | HU-06 | Enviar alerta por falta de tela | 2 | 2 | Desplegada |
+  | HU-07 | Ver las alertas de tela en el tablero | 2 | 2 | Desplegada |
+  | HU-08 | Marcar corte completado | 1 | 1 | Desplegada |
+  | HU-09 | Marcar recogido y bordado | 3 | 2 (adelantada) | Desplegada |
+  | HU-10 | Despachar un lote a un taller | 1 | 1 | Desplegada |
+  | HU-11 | Confirmar la recepción del taller | 1 | 2 | Desplegada |
+  | HU-12 | Marcar la llegada a marcación | 1 | 1 | Desplegada |
+  | HU-13 | Cerrar la orden: etiquetas, despacho y factura | 1 | 1 | Desplegada |
+  | HU-14 | Tablero de avance | 1 | 1 | Desplegada |
+  | HU-15 | Consultar el estado con el asistente de IA | 2 | 2 | Desplegada |
+  | HU-16 | Iniciar sesión con usuario y rol | 2 | 2 | Desplegada |
+  | HU-17 | Cada usuario ve solo lo de su rol | 2 | 2 | Desplegada |
+  | HU-18 | Crear una orden de corrección por defectos | 3 | 3 | Desplegada |
+  | HU-19 | Marcar la orden lista para despachar | 1 | 1 | Desplegada |
+  | HU-20 | Alertar por proximidad a la fecha de entrega | 3 | 3 | Desplegada |
+  | HU-21 | Recibir alertas y sugerencias del asistente | 3 | 3 | Desplegada |
+  | HU-22 | Marcar la llegada de la tela pedida | 2 | 2 | Desplegada |
+  | HU-23 | Validar los insumos de la orden | 3 | 3 | Desplegada |
+  | HU-24 | Administrar las cuentas de las personas | — (surgida en el proyecto) | 2 | Desplegada |
 
-  **Resumen del alcance total entregado:** `<cuántas historias del backlog quedaron implementadas, cuáles no y por qué.>`
+  **Además de las historias**, el Sprint 3 incorporó los cambios que el propio cliente pidió mientras usaba el sistema: el detalle de la orden disponible para todos los roles, la visibilidad del taller donde está la mercancía, la unificación de la función de marcación en el rol de terminación y el conteo de prendas en producción en tiempo real (sección 2).
 
-  **Deuda declarada:** `<historias que no se hicieron y en qué quedaron.>`
+  **Resumen del alcance total.** El producto cubre el ciclo completo de una orden a lo largo de **14 etapas** y **6 roles operativos**: registro, cotización, programación a diseño, ficha técnica, tela, insumos, corte, recogido y bordado, talleres satélite, terminación, despacho y cierre, con tablero en tiempo real, alertas de tela y de entrega, órdenes de corrección y un asistente de consulta de solo lectura.
+
+  **Deuda declarada.** No queda ninguna historia pendiente. Las deudas abiertas son técnicas y no afectan al usuario:
+
+  | Deuda | Por qué se deja | Dónde está registrada |
+  |---|---|---|
+  | El valor `marcacion` sigue existiendo en el catálogo de roles de la base, aunque ya no tiene ninguna etapa asignada | Retirarlo exige una migración del tipo enumerado y no aporta nada al cliente | Sección 2, plan de acción |
+  | No hay medición de cobertura de código | La prioridad fue la trazabilidad historia por historia | Sección 6 |
+  | No hay perfil de pruebas E2E en celular | La verificación en celular se hace manualmente | Sección 6 |
 
 - ### Gestión Técnica del Desarrollo:
 
-  `<Flujo de ramas, pull requests con revisión y CI en verde, Conventional Commits con el HU como alcance, decisiones de arquitectura registradas en docs/adr/, esquema versionado en migraciones, despliegue continuo. Enlazar el repositorio y mencionar que contiene todo el código del producto.>`
+  Todo el código del producto está en el repositorio y se construyó bajo el flujo acordado en `CONTRIBUTING.md`. Nadie escribe directamente en `develop` ni en `main`: cada cambio entra por pull request, con al menos una aprobación de otra persona y con los tres trabajos de integración continua en verde. Las reglas de protección de rama lo exigen; no es una convención que dependa de la disciplina de cada quien.
+
+  La trazabilidad entre el backlog y el código es directa: el identificador de la historia aparece en el nombre de la rama, en el alcance de cada commit —validado automáticamente por `commitlint` bajo Conventional Commits— y en el título del pull request. Las decisiones estructurales no viven en la memoria del equipo sino en los ADR, y el esquema de datos no se modifica a mano en ninguna parte: toda su evolución está en migraciones versionadas, de modo que cualquier entorno se reconstruye desde cero con un comando.
 
   | Indicador | Valor |
   |---|---|
-  | Pull requests mezclados | `<>` |
-  | Decisiones de arquitectura registradas (ADR) | `<>` |
-  | Migraciones de base de datos | `<>` |
-  | Archivos de prueba | `<>` |
+  | Pull requests mezclados | 37 |
+  | Decisiones de arquitectura registradas (ADR) | 13 |
+  | Migraciones de base de datos | 42 |
+  | Archivos de prueba | 84 unitarios + 14 de base de datos + 4 de extremo a extremo |
+  | Historias de usuario entregadas | 24 de 24 |
+  | Repositorio | https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager |
 
 ## 8. Backlog y Gestión del Proyecto
 
 - ### Backlog al día:
 
-  `<Enlace al tablero + captura>`
+  **Tablero del proyecto:** https://github.com/users/NoprauxX12/projects/7/views/3
+
+<img width="1485" height="633" alt="Captura de pantalla 2026-11-12 213126" src="https://github.com/user-attachments/assets/66f9c3ab-6543-4f4f-bbd7-12bf80638b99" />
+
+  El tablero refleja el estado final del backlog: **ninguna tarjeta en *Backlog*, ninguna en *In Progress*, ninguna en *In Review* y 26 en *Done*** —las 24 historias de usuario más las tareas de infraestructura y de soporte del proyecto—. Cada tarjeta conserva el enlace a su issue, y desde ahí a la rama, al pull request y a los commits que la implementaron.
 
 - ### Cierre de los sprints:
 
-  `<Confirmar que los sprints 1, 2 y 3 están cerrados en la herramienta, como pide el documento maestro.>`
+  **Los tres sprints están cerrados** en la herramienta de gestión. La diferencia con las entregas anteriores es justamente esa: en el Sprint 1 cerramos con una historia sin desarrollar (HU-11) y en el Sprint 2 con otra pendiente (HU-02), ambas arrastradas al sprint siguiente y declaradas como deuda en su momento. **El Sprint 3 cierra sin deuda funcional**: las 24 historias del backlog quedaron implementadas y desplegadas, y lo que se agregó durante el sprint —los cambios pedidos por el cliente en uso real— también quedó entregado.
 
 - ### Actualización de entregas anteriores:
 
   | Entrega | ¿Se actualizó? | Qué cambió |
   |---|---|---|
-  | Sprint 1 | `<>` | `<>` |
-  | Sprint 2 | `<>` | `<>` |
+  | Sprint 1 | **No** | Su contenido describe el estado de ese momento y se conserva como registro histórico. |
+  | Sprint 2 | **Sí** | Se actualizó el estado de los pendientes declarados allí: HU-02, HU-21 y HU-23 quedaron implementadas, y los defectos BUG-07 y BUG-08 fueron corregidos y desplegados. |
 
 ## 9. Evidencias de Ceremonias
 
-| Ceremonia | Fecha | Participantes | Evidencia |
-|---|---|---|---|
-| Sprint Planning | `<>` | `<>` | `<enlace>` |
-| Daily Scrum | `<>` | `<>` | `<>` |
-| Sprint Review | `<>` | `<>` | `<>` |
-| Sprint Retrospective | `<>` | `<>` | `<>` |
+Las ceremonias del equipo —planeación, seguimientos semanales, revisiones y retrospectivas— quedaron documentadas sprint a sprint en la sección de **Weeklies** de esta misma wiki:
 
-- ### Retrospectiva final del proyecto:
+**https://github.com/NoprauxX12/New-Logic-Technology-Uniestilo-Orders-Manager/wiki/Weekly**
 
-  **Qué funcionó:** `<>`
-  **Qué no:** `<>`
-  **Qué nos llevamos:** `<>`
+Allí se registra, por semana, qué hizo cada integrante, qué impedimentos aparecieron y qué se acordó para la semana siguiente.
 
 ## 10. Sustentación
 
-- ### Video de la Review (cliente):
+En este sprint la sustentación no se realizó como reunión sincrónica, ni con el cliente ni con los profesores. En su lugar se produjo **un video tipo pitch de aproximadamente diez minutos**, dirigido a Uniestilo S.A.S., donde se presenta el producto terminado. Los acuerdos con la Product Owner se cerraron por los canales de comunicación habituales del proyecto.
 
-  `<enlace>`
+- ### Video de la sustentación:
 
-- ### Acta de Review:
+  `<enlace al video>`
 
-  - #### Datos de la reunión:
+- ### Acta de cierre:
+
+  - #### Datos:
 
     | Campo | Detalle |
     |---|---|
-    | Fecha y hora | `<>` |
-    | Duración | `<>` |
-    | Modalidad | `<>` |
-    | Por Uniestilo S.A.S. | `<>` |
-    | Por New Logic Technology | `<>` |
-    | Elaboró el acta | `<>` |
+    | Tipo de ceremonia | Sprint Review final y cierre del proyecto |
+    | Formato | Video tipo pitch, de aproximadamente 10 minutos, dirigido a Uniestilo S.A.S. |
+    | Acuerdos con el cliente | Cerrados por los canales de comunicación habituales con la Product Owner, de forma asincrónica |
+    | Por Uniestilo S.A.S. | Product Owner y personal de la empresa |
+    | Por New Logic Technology | Los cinco integrantes del equipo |
 
-  - #### Desarrollo de la sesión:
+  - #### Parte A · Contenido de la sustentación en video:
 
-    `<Sprint goal presentado, avances mostrados, deudas declaradas.>`
+    El pitch recorre, en ocho momentos, el problema, la solución y la evidencia:
 
-  - #### Compromisos y cierre:
+    | # | Momento | Contenido |
+    |---|---|---|
+    | 1 | **Gancho** | La pregunta que origina el proyecto: un cliente llama y pregunta cómo va su pedido, y responderla exige revisar un cuaderno, escribir en varios grupos de WhatsApp y recorrer la planta. |
+    | 2 | **El problema** | Uniestilo, 15 personas en Marinilla, con 14 etapas por orden y manos distintas en cada una. Información dispersa, entregas que se atrasan sin que nadie lo note, tela que se descubre faltante el día del corte, lotes que salen a un taller sin saber cuántas prendas vuelven, y unas 45 horas al mes perdidas averiguando estados. |
+    | 3 | **Por qué lo anterior no sirve** | Cuaderno y WhatsApp no dejan rastro confiable; un Excel compartido se desordena y cualquiera edita cualquier celda; y un ERP como Odoo habría exigido adaptar a fondo su módulo de manufactura para soportar talleres satélite, avances por sección y órdenes de corrección. En vez de obligar al taller a trabajar como el software, se hizo un software que trabaja como el taller. |
+    | 4 | **La solución** | La orden como una sola ficha digital que recorre las 14 etapas; cada persona entra desde su celular, ve solo lo suyo y lo marca con un botón; administración lo ve todo en un tablero en tiempo real. |
+    | 5 | **Demostración** | La vida completa de una orden, con datos de prueba y una toma por rol: registro y edición, cotización, programación a diseño, ficha técnica, tela y aviso de faltante, insumos, corte en celular, despacho y recepción de lotes, terminación, cierre con factura, tablero en vivo y asistente de IA. |
+    | 6 | **Por qué confiar en el sistema** | El permiso por rol lo garantiza la base de datos y no solo la pantalla; la bitácora no se edita ni se borra, y un error se corrige con un registro nuevo; detrás hay 42 migraciones versionadas, 13 decisiones de arquitectura documentadas y pruebas automáticas en tres niveles; y no hay servidores que cuidar en la planta. |
+    | 7 | **Los números** | Costo mensual de operación cercano a $1,4 millones frente a un beneficio estimado de $2,8 millones al mes, con la advertencia explícita de que es una estimación del equipo. |
+    | 8 | **Cierre** | 24 historias entregadas y, sobre todo, un hecho: no es un prototipo, Uniestilo ya está registrando sus órdenes reales en el sistema. |
 
-    | # | Compromiso | Responsable | Estado |
-    |---|---|---|---|
-    | `<>` | `<>` | `<>` | `<>` |
+  - #### Parte B · Acuerdos con la Product Owner:
+
+    | # | Acuerdo | Estado |
+    |---|---|---|
+    | 1 | Entrega del **manual de usuario**, en la wiki y como documento descargable en PDF | Entregado |
+    | 2 | El **enlace de la aplicación no cambia** y sigue siendo el mismo que ya usan | Vigente |
+    | 3 | Las **actualizaciones se publican automáticamente**: la empresa no debe instalar ni modificar nada de su parte | Explicado y documentado en el manual y en la sección 4 |
+    | 4 | **Credenciales de administración** en poder del cliente | Entregadas desde hace semanas |
+    | 5 | **Documentación del proyecto** entregada, incluidos los videos explicativos posteriores a cada sprint | Entregada |
+    | 6 | **Un mes adicional de mantenimiento sin costo**, mientras la empresa termina de adaptarse al uso del sistema | Vigente |
+    | 7 | Pasado ese mes, el soporte, el mantenimiento y las mejoras se prestarán bajo **contrato formal con pago**, tal como quedó declarado desde los primeros sprints en los documentos entregados al cliente | Acordado |
+
+  - #### Compromisos abiertos:
+
+    No quedan compromisos funcionales pendientes. Los dos únicos compromisos vigentes son de acompañamiento:
+
+    | # | Compromiso | Responsable |
+    |---|---|---|
+    | 1 | Estar atentos al funcionamiento del sistema durante el mes de acompañamiento y atender lo que surja | New Logic Technology |
+    | 2 | Notificar los cambios o necesidades que vayan apareciendo con el uso, para que el sistema no quede obsoleto ni en desuso | Uniestilo S.A.S. |
 
   - #### Entrega formal al cliente:
 
-    `<Qué se entregó: enlace a la aplicación, manual de usuario, credenciales de administración, documentación. Y qué queda acordado para después del semestre.>`
-
-- ### Video de la sustentación técnica (profesor):
-
-  `<enlace>`
+    Uniestilo S.A.S. recibe la aplicación desplegada y en operación, el manual de usuario por escrito y en PDF, las credenciales de administración para gestionar las cuentas de su personal, y la documentación completa del proyecto acumulada a lo largo de los tres sprints. La empresa ya está registrando sus órdenes reales en el sistema desde hace varias semanas, en paralelo con su registro en papel, y la recomendación del equipo es retirar el papel una vez comprueben que el tablero coincide con la realidad del taller.
 
 </details>
 
