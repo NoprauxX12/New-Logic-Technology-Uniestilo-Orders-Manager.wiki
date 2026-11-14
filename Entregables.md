@@ -3671,7 +3671,7 @@ En este sprint la sustentación no se realizó como reunión sincrónica, ni con
 
 - ### Video de la sustentación:
 
-  `<enlace al video>`
+  [Enlace al video](https://eafit-my.sharepoint.com/:v:/r/personal/jcampuzanc_eafit_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjcampuzanc%5Feafit%5Fedu%5Fco%2FDocuments%2FGrabaciones%2FUniestilo%2D20261111%5F151413%2DMeeting%20Recording%2Emp4&share=cQooGQXHwZp5SIHHscBt0gyJEgUCVdUeeUIJan8IVPN2%5FZaxzA)
 
 - ### Acta de cierre:
 
